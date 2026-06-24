@@ -1,1 +1,14 @@
-@AGENTS.md
+## 기술 스택
+
+- React + TypeScript + Vite
+- Tailwind CSS
+- Capacitor (모바일)
+
+## 디자인
+
+- Figma MCP 연동
+- 디자인 토큰/컴포넌트는 Figma 기준으로 구현
+
+## 개발 주의사항
+
+- Capacitor는 아직 연동하지 않음. 웹 완성 후 붙일 예정이므로 지금은 Capacitor 관련 코드 추가하지 말 것
