@@ -1,1 +1,229 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Pretendard", sans-serif;
+}
+
+/* 반응형 루트 스케일링 */
+html {
+  font-size: clamp(14px, 4.1vw, 18px);
+}
+
+/* 배경 꽉 채우기 */
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: var(--font-sans);
+}
+
+.text-title {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #91a8ca;
+  opacity: 0;
+  animation:
+    fadeIn 0.8s ease-out 2s forwards,
+    colorToWhite 0.6s ease-in-out 4s forwards,
+    blurOut 0.8s ease-in-out 6s forwards;
+}
+
+.text-next {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #91a8ca;
+  opacity: 0;
+  white-space: nowrap;
+  animation:
+    fadeIn 0.8s ease-out 6.2s forwards,
+    colorToWhite 0.6s ease-in-out 8.2s forwards,
+    blurOut 0.8s ease-in-out 10.2s forwards;
+}
+
+.text-next-2 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #91a8ca;
+  opacity: 0;
+  line-height: 1.333;
+  text-align: center;
+  animation:
+    fadeIn 0.8s ease-out 10.4s forwards,
+    colorToWhite 0.6s ease-in-out 12.4s forwards;
+}
+
+.action-sheet {
+  opacity: 0;
+  background: rgba(245, 245, 245, 0.6);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  animation: fadeIn 0.6s ease-out 13s forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.8;
+  }
+}
+
+@keyframes colorToWhite {
+  to {
+    color: white;
+    text-shadow: 0px 4px 20px rgba(14, 33, 60, 0.1);
+    opacity: 0.8;
+  }
+}
+
+.text-blurred-prev {
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.333;
+  text-align: center;
+  color: white;
+  opacity: 0.8;
+  animation: blurOutPrev 0.8s ease-in-out forwards;
+}
+
+@keyframes blurOutPrev {
+  from {
+    filter: blur(0px);
+    color: white;
+    transform: translateY(0);
+    opacity: 0.8;
+  }
+  to {
+    filter: blur(5px);
+    color: #0f5cc4;
+    transform: translateY(-14.4vh);
+    opacity: 0;
+  }
+}
+
+.text-appear {
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.333;
+  text-align: center;
+  color: #91a8ca;
+  opacity: 0;
+  animation:
+    fadeIn 0.8s ease-out 0.5s forwards,
+    colorToWhite 0.6s ease-in-out 2.5s forwards,
+    blurOut 0.8s ease-in-out 4.5s forwards;
+}
+
+.text-appear-2 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.333;
+  text-align: center;
+  color: #91a8ca;
+  opacity: 0;
+  animation:
+    fadeIn 0.8s ease-out 4.7s forwards,
+    colorToWhite 0.6s ease-in-out 6.7s forwards;
+}
+
+@keyframes fadeInFull {
+  to {
+    opacity: 1;
+  }
+}
+
+.text-blurred-prev-3 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.333;
+  text-align: center;
+  color: white;
+  opacity: 0.8;
+  animation: blurOutPrev3 0.8s ease-in-out forwards;
+}
+
+@keyframes blurOutPrev3 {
+  from {
+    filter: blur(0px);
+    color: white;
+    transform: translateY(0);
+    opacity: 0.8;
+  }
+  to {
+    filter: blur(5px);
+    color: #0f5cc4;
+    transform: translateY(-20.2vh);
+    opacity: 0.6;
+  }
+}
+
+.onboarding3-card {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow:
+    0 8px 40px 0 rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  opacity: 0;
+  animation: fadeInFull 0.8s ease-out 0.8s forwards;
+}
+
+.onboarding3-dots {
+  border-radius: 296px;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow:
+    0 8px 40px 0 rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  opacity: 0;
+  animation: fadeInFull 0.8s ease-out 0.8s forwards;
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.action-sheet.exiting {
+  animation: fadeOut 0.4s ease-out forwards;
+}
+
+@keyframes sheetSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes blurOut {
+  from {
+    filter: blur(0px);
+    color: white;
+    transform: translateY(0);
+  }
+  to {
+    filter: blur(5px);
+    color: #0f5cc4;
+    transform: translateY(-11vh);
+  }
+}
