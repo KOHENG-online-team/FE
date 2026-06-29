@@ -1,6 +1,13 @@
+import { useState } from "react";
 import ActionSheet from "../../components/ActionSheet";
 
-function Onboarding3() {
+function Onboarding3({ onNext }: { onNext: () => void }) {
+  const [exiting, setExiting] = useState(false);
+
+  const handleNext = () => {
+    setExiting(true);
+    setTimeout(onNext, 400);
+  };
   return (
     <>
       <div className="text-blurred-prev-3 absolute top-[34%] left-1/2 -translate-x-1/2 whitespace-nowrap">
@@ -48,9 +55,10 @@ function Onboarding3() {
 
       <ActionSheet
         animationDelay="2.6s"
+        exiting={exiting}
         buttons={[
-          { label: "코넥트가 뭐야?" },
-          { label: "학교 생활에 적응을 하고싶어" },
+          { label: "코넥트가 뭐야?", onClick: handleNext },
+          { label: "학교 생활에 적응을 하고싶어", onClick: handleNext },
         ]}
       />
     </>
