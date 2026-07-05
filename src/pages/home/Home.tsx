@@ -1,30 +1,16 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import HomeBackground from "../../components/home/HomeBackground";
 import HomeHeader from "../../components/home/HomeHeader";
 import MonthlyMeetups from "./MonthlyMeetups";
 import EmptyMonthState from "./EmptyMonthState";
 import AttendedMonthState from "./AttendedMonthState";
-import Detail from "./Detail";
-import { CURRENT_MONTH, monthlyAttendance, type Meetup } from "./homeData";
+import { CURRENT_MONTH, monthlyAttendance } from "./homeData";
 
 function Home() {
   const [selectedMonth, setSelectedMonth] = useState(CURRENT_MONTH);
-  const [selectedMeetup, setSelectedMeetup] = useState<Meetup | null>(null);
   const monthRefs = useRef<Record<string, HTMLButtonElement | null>>({});
-
-  useEffect(() => {
-    monthRefs.current[selectedMonth]?.scrollIntoView({
-      behavior: "smooth",
-      inline: "center",
-      block: "nearest",
-    });
-  }, [selectedMonth]);
-
-  if (selectedMeetup) {
-    return (
-      <Detail meetup={selectedMeetup} onBack={() => setSelectedMeetup(null)} />
-    );
-  }
+  const navigate = useNavigate();
 
   return (
     <div className="relative w-full h-full bg-white overflow-hidden">
@@ -40,12 +26,15 @@ function Home() {
         className="absolute left-4 top-47.5 bottom-0 w-89.5 pt-5 pb-8 flex flex-col gap-9 items-start overflow-y-auto overflow-x-clip"
         style={{
           WebkitMaskImage:
-            "linear-gradient(to bottom, transparent 0, black 3rem)",
-          maskImage: "linear-gradient(to bottom, transparent 0, black 3rem)",
+            "linear-gradient(to bottom, transparent 0, black 1.25rem)",
+          maskImage:
+            "linear-gradient(to bottom, transparent 0, black 1.25rem)",
         }}
       >
         {selectedMonth === CURRENT_MONTH ? (
-          <MonthlyMeetups onSelectMeetup={setSelectedMeetup} />
+          <MonthlyMeetups
+            onSelectMeetup={(meetup) => navigate(`/home/meetup/${meetup.week}`)}
+          />
         ) : monthlyAttendance[selectedMonth] ? (
           <AttendedMonthState
             month={selectedMonth}

@@ -1,4 +1,4 @@
-import type { RefObject } from "react";
+import { useEffect, useRef, type RefObject } from "react";
 import { months } from "../../pages/home/homeData";
 
 interface HomeHeaderProps {
@@ -8,13 +8,30 @@ interface HomeHeaderProps {
 }
 
 function HomeHeader({ selectedMonth, onSelectMonth, monthRefs }: HomeHeaderProps) {
+  const tabsRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const container = tabsRef.current;
+    const button = monthRefs.current[selectedMonth];
+    if (!container || !button) return;
+
+    container.scrollTo({
+      left:
+        button.offsetLeft - container.clientWidth / 2 + button.offsetWidth / 2,
+      behavior: "smooth",
+    });
+  }, [selectedMonth, monthRefs]);
+
   return (
     <div className="absolute left-4 top-20.5 w-89.5 flex flex-col gap-6">
       <div className="flex items-center gap-4.25 text-[1.875rem] font-bold whitespace-nowrap">
         <p className="text-[#18181a]">소셜링</p>
         <p className="text-[#8d96a3] opacity-60">학교소식</p>
       </div>
-      <div className="month-tabs flex items-center gap-12 w-full overflow-x-auto text-[1.25rem] font-semibold text-center">
+      <div
+        ref={tabsRef}
+        className="month-tabs flex items-center gap-12 w-full overflow-x-auto text-[1.25rem] font-semibold text-center"
+      >
         {months.map((month) => (
           <button
             key={month}

@@ -68,18 +68,21 @@ function MeetupCard({
       </div>
 
       <div className="relative flex flex-col gap-4 items-start">
-        <p className="text-[1.875rem] font-bold text-white whitespace-nowrap">
+        <p className="text-[1.875rem] font-bold text-white/80 whitespace-nowrap mix-blend-lighten">
           {title}
         </p>
         <button
           type="button"
           onClick={button.variant === "primary" ? onApply : undefined}
-          className={`flex items-center justify-center gap-1 w-79.5 h-12 px-5 py-1.5 rounded-[1.25rem] backdrop-blur-[20px] backdrop-saturate-180 text-[1.0625rem] font-medium ${
+          className={`flex items-center justify-center gap-1 w-[19.9rem] h-[3rem] px-[0.38rem] py-1.5 rounded-[1.25rem] border border-white/20 backdrop-blur-[6px] backdrop-saturate-150 text-[1.0625rem] font-medium ${
             button.variant === "primary"
               ? "bg-[rgba(0,145,255,0.85)] text-white"
               : "bg-white/85 text-[#007aff]"
           }`}
-          style={{ boxShadow: "0px 8px 40px 0px rgba(0,0,0,0.12)" }}
+          style={{
+            boxShadow:
+              "0px 8px 40px 0px rgba(0,0,0,0.12), inset 0px 1px 0px rgba(255,255,255,0.3)",
+          }}
         >
           {button.label}
         </button>
