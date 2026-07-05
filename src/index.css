@@ -28,6 +28,7 @@ body,
   font-size: 2.25rem;
   font-weight: 700;
   color: #91a8ca;
+  mix-blend-mode: overlay;
   opacity: 0;
   animation:
     fadeIn 0.8s ease-out 2s forwards,
@@ -39,6 +40,7 @@ body,
   font-size: 2.25rem;
   font-weight: 700;
   color: #91a8ca;
+  mix-blend-mode: overlay;
   opacity: 0;
   white-space: nowrap;
   animation:
@@ -51,6 +53,7 @@ body,
   font-size: 2.25rem;
   font-weight: 700;
   color: #91a8ca;
+  mix-blend-mode: overlay;
   opacity: 0;
   line-height: 1.333;
   text-align: center;
@@ -91,6 +94,7 @@ body,
   line-height: 1.333;
   text-align: center;
   color: white;
+  mix-blend-mode: overlay;
   opacity: 0.8;
   animation: blurOutPrev 0.8s ease-in-out forwards;
 }
@@ -116,6 +120,7 @@ body,
   line-height: 1.333;
   text-align: center;
   color: #91a8ca;
+  mix-blend-mode: overlay;
   opacity: 0;
   animation:
     fadeIn 0.8s ease-out 0.5s forwards,
@@ -129,6 +134,7 @@ body,
   line-height: 1.333;
   text-align: center;
   color: #91a8ca;
+  mix-blend-mode: overlay;
   opacity: 0;
   animation:
     fadeIn 0.8s ease-out 4.7s forwards,
@@ -147,6 +153,7 @@ body,
   line-height: 1.333;
   text-align: center;
   color: white;
+  mix-blend-mode: overlay;
   opacity: 0.8;
   animation: blurOutPrev3 0.8s ease-in-out forwards;
 }
@@ -201,13 +208,13 @@ body,
   animation: fadeOut 0.4s ease-out forwards;
 }
 
-
 .text4-appear {
   font-size: 2.25rem;
   font-weight: 700;
   line-height: 1.333;
   text-align: center;
   color: #91a8ca;
+  mix-blend-mode: overlay;
   opacity: 0;
   animation:
     fadeIn 0.8s ease-out 0.5s forwards,
@@ -221,6 +228,7 @@ body,
   line-height: 1.333;
   text-align: center;
   color: #91a8ca;
+  mix-blend-mode: overlay;
   opacity: 0;
   animation:
     fadeIn 0.8s ease-out 5.2s forwards,
@@ -243,6 +251,7 @@ body,
   line-height: 1.333;
   text-align: center;
   color: #91a8ca;
+  mix-blend-mode: overlay;
   opacity: 0;
   animation:
     fadeIn 0.8s ease-out 0.5s forwards,
@@ -255,6 +264,7 @@ body,
   line-height: 1.333;
   text-align: center;
   color: white;
+  mix-blend-mode: overlay;
   opacity: 0.8;
   animation: blurOutWord 0.8s ease-in-out forwards;
 }
@@ -265,6 +275,7 @@ body,
   line-height: 1.333;
   text-align: center;
   color: #91a8ca;
+  mix-blend-mode: overlay;
   opacity: 0;
   animation:
     fadeIn 0.8s ease-out 0.8s forwards,
