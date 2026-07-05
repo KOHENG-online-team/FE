@@ -1,0 +1,91 @@
+import { cardVignette, type Meetup } from "../../pages/home/homeData";
+
+interface MeetupCardProps extends Meetup {
+  onApply?: () => void;
+}
+
+function MeetupCard({
+  week,
+  image,
+  tint,
+  badge,
+  title,
+  button,
+  onApply,
+}: MeetupCardProps) {
+  return (
+    <div
+      className="relative flex flex-col justify-between items-start w-full h-89.5 p-5 rounded-[1.875rem] shrink-0"
+      style={{
+        boxShadow: "0px 4px 8px rgba(0,0,0,0.15), 0px 4px 6px rgba(0,0,0,0.05)",
+      }}
+    >
+      <div
+        aria-hidden
+        className="absolute inset-0 rounded-[1.875rem] overflow-hidden pointer-events-none"
+      >
+        <div className="absolute inset-0 bg-[#d9d9d9]" />
+        <img
+          src={image}
+          alt=""
+          className="absolute inset-0 size-full object-cover"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            backgroundImage: `${cardVignette}, linear-gradient(180deg, ${tint})`,
+          }}
+        />
+      </div>
+
+      <div className="relative flex justify-between items-start w-78.5">
+        <div
+          className="grid text-white font-bold"
+          style={{
+            textShadow:
+              "4px 8px 20px rgba(0,0,0,0.1), 0px 0px 40px rgba(0,0,0,0.1), 0px 0px 60px rgba(0,0,0,0.05)",
+          }}
+        >
+          <p className="col-start-1 row-start-1 text-[1rem] w-11.5">Week</p>
+          <p className="col-start-1 row-start-1 mt-3.5 text-[3rem] w-11.5">
+            {week}
+          </p>
+        </div>
+        {badge.variant === "open" ? (
+          <div className="flex gap-1 items-center px-2.5 py-2 rounded-xl bg-[#480701] backdrop-blur-sm">
+            <div className="size-1 rounded-full bg-[#ff5a4b]" />
+            <p className="text-[0.875rem] font-bold text-[#ff5a4b] whitespace-nowrap">
+              {badge.label}
+            </p>
+          </div>
+        ) : (
+          <div className="flex items-center px-2.5 py-2 rounded-xl bg-white/20 backdrop-blur-sm">
+            <p className="text-[0.875rem] font-bold text-white/60 whitespace-nowrap">
+              {badge.label}
+            </p>
+          </div>
+        )}
+      </div>
+
+      <div className="relative flex flex-col gap-4 items-start">
+        <p className="text-[1.875rem] font-bold text-white whitespace-nowrap">
+          {title}
+        </p>
+        <button
+          type="button"
+          onClick={button.variant === "primary" ? onApply : undefined}
+          className={`flex items-center justify-center gap-1 w-79.5 h-12 px-5 py-1.5 rounded-[1.25rem] backdrop-blur-[20px] backdrop-saturate-180 text-[1.0625rem] font-medium ${
+            button.variant === "primary"
+              ? "bg-[rgba(0,145,255,0.85)] text-white"
+              : "bg-white/85 text-[#007aff]"
+          }`}
+          style={{ boxShadow: "0px 8px 40px 0px rgba(0,0,0,0.12)" }}
+        >
+          {button.label}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+export default MeetupCard;

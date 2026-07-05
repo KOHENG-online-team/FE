@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import partyImg from "../../assets/imgs/onboarding-party.png";
+import partyImg from "../../assets/imgs/onboarding/onboarding-party.png";
 import partyConfetti from "../../assets/gifs/party-confetti.gif";
 
 function Onboarding6({ onNext }: { onNext: () => void }) {

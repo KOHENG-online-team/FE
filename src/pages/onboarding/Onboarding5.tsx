@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import karaokeImg from "../../assets/imgs/onboarding-karaoke.png";
+import karaokeImg from "../../assets/imgs/onboarding/onboarding-karaoke.png";
 import karaokeConfetti from "../../assets/gifs/karaoke-confetti.gif";
 
 function Onboarding5({ onNext }: { onNext: () => void }) {

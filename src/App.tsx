@@ -33,7 +33,7 @@ const preloadByStep: Record<number, () => Promise<unknown>> = {
 };
 
 function App() {
-  const [step, setStep] = useState(1);
+  const [step, setStep] = useState(9);
 
   useEffect(() => {
     preloadByStep[step]?.();

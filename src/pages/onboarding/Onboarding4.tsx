@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import boardgameImg from '../../assets/imgs/onboarding-boardgame.png';
+import boardgameImg from '../../assets/imgs/onboarding/onboarding-boardgame.png';
 import boardgameConfetti from '../../assets/gifs/boardgame-confetti.gif';
 
 function Onboarding4({ onNext }: { onNext: () => void }) {
