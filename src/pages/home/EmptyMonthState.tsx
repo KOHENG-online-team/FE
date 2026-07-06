@@ -1,11 +1,14 @@
-import profile from "../../assets/imgs/home/profile.png";
-import country from "../../assets/imgs/home/country.png";
+import { useState } from "react";
+import { getRandomExperienceReview } from "./review";
 
 interface EmptyMonthStateProps {
   month: string;
+  onJoinCurrentMonth: () => void;
 }
 
-function EmptyMonthState({ month }: EmptyMonthStateProps) {
+function EmptyMonthState({ month, onJoinCurrentMonth }: EmptyMonthStateProps) {
+  const [review] = useState(getRandomExperienceReview);
+
   return (
     <div className="flex flex-col gap-10 items-center w-full">
       {/* 다른 사람들 경험 카드 */}
@@ -17,23 +20,24 @@ function EmptyMonthState({ month }: EmptyMonthStateProps) {
           <div className="flex gap-1 items-center">
             <div className="relative shrink-0 size-10">
               <img
-                src={profile}
+                src={review.avatar}
                 alt=""
                 className="absolute inset-0 size-full rounded-full object-cover"
               />
               <img
-                src={country}
+                src={review.flag}
                 alt=""
                 className="absolute left-6.5 top-5 size-5 rounded-full"
               />
             </div>
             <p className="text-[0.875rem] font-medium text-[#535a67]">
-              Sofia Rossi
+              {review.name}
             </p>
           </div>
           <div className="text-[0.875rem] leading-5 font-medium text-black">
-            <p>처음엔 조금 긴장했는데 다들 먼저 말을 걸어줘서 편하게</p>
-            <p>대화할 수 있었어요. 모임 끝나고 지금도 연락하고 있어요!</p>
+            {review.lines.map((line, i) => (
+              <p key={i}>{line}</p>
+            ))}
           </div>
         </div>
       </div>
@@ -47,6 +51,8 @@ function EmptyMonthState({ month }: EmptyMonthStateProps) {
           <p className="font-normal text-[#8d96a3] w-full">모임에 참여해보렴</p>
         </div>
         <button
+          type="button"
+          onClick={onJoinCurrentMonth}
           className="flex items-center justify-center gap-1 w-50 h-12 px-5 py-1.5 rounded-[1.25rem] bg-[rgba(0,145,255,0.85)] backdrop-blur-[20px] backdrop-saturate-180 text-white text-[1.0625rem] font-medium"
           style={{ boxShadow: "0px 8px 40px 0px rgba(0,0,0,0.12)" }}
         >

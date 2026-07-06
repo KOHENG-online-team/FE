@@ -216,6 +216,20 @@ body,
   display: none;
 }
 
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.badge-blink {
+  animation: blink 1.5s ease-in-out infinite;
+}
+
 .text4-appear {
   font-size: 2.25rem;
   font-weight: 700;

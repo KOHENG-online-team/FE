@@ -19,6 +19,7 @@ function Home() {
         selectedMonth={selectedMonth}
         onSelectMonth={setSelectedMonth}
         monthRefs={monthRefs}
+        onOpenMyPage={() => navigate("/mypage")}
       />
 
       {/* 컨텐츠: 이번 달 요약/카드 또는 빈 상태 */}
@@ -41,7 +42,10 @@ function Home() {
             {...monthlyAttendance[selectedMonth]}
           />
         ) : (
-          <EmptyMonthState month={selectedMonth} />
+          <EmptyMonthState
+            month={selectedMonth}
+            onJoinCurrentMonth={() => setSelectedMonth(CURRENT_MONTH)}
+          />
         )}
       </div>
     </div>

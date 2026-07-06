@@ -52,14 +52,14 @@ function MeetupCard({
           </p>
         </div>
         {badge.variant === "open" ? (
-          <div className="flex gap-1 items-center px-2.5 py-2 rounded-xl bg-[#480701] backdrop-blur-sm">
+          <div className="flex gap-1 items-center px-[0.6rem] py-[0.5rem] rounded-[0.75rem] bg-[#480701] backdrop-blur-sm badge-blink">
             <div className="size-1 rounded-full bg-[#ff5a4b]" />
             <p className="text-[0.875rem] font-bold text-[#ff5a4b] whitespace-nowrap">
               {badge.label}
             </p>
           </div>
         ) : (
-          <div className="flex items-center px-2.5 py-2 rounded-xl bg-white/20 backdrop-blur-sm">
+          <div className="flex items-center px-[0.6rem] py-[0.5rem] rounded-[0.75rem] bg-white/20 backdrop-blur-sm">
             <p className="text-[0.875rem] font-bold text-white/60 whitespace-nowrap">
               {badge.label}
             </p>

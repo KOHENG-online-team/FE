@@ -19,6 +19,7 @@ const loadOnboarding7 = () => import("./pages/onboarding/Onboarding7");
 const loadOnboarding8 = () => import("./pages/onboarding/Onboarding8");
 const loadHome = () => import("./pages/home/Home");
 const loadMeetupDetail = () => import("./pages/home/MeetupDetailRoute");
+const loadMyPage = () => import("./pages/mypage/MyPage");
 
 const Onboarding = lazy(loadOnboarding);
 const Onboarding2 = lazy(loadOnboarding2);
@@ -30,6 +31,7 @@ const Onboarding7 = lazy(loadOnboarding7);
 const Onboarding8 = lazy(loadOnboarding8);
 const Home = lazy(loadHome);
 const MeetupDetailRoute = lazy(loadMeetupDetail);
+const MyPage = lazy(loadMyPage);
 
 const onboardingSteps = [
   Onboarding,
@@ -108,6 +110,7 @@ function App() {
             <Route path="/onboarding/:step" element={<OnboardingRoute />} />
             <Route path="/home" element={<Home />} />
             <Route path="/home/meetup/:week" element={<MeetupDetailRoute />} />
+            <Route path="/mypage" element={<MyPage />} />
             <Route path="*" element={<Navigate to="/onboarding/1" replace />} />
           </Routes>
         </Suspense>
