@@ -79,9 +79,7 @@ function OnboardingRoute() {
   const goNext = () => {
     startTransition(() => {
       navigate(
-        step === TOTAL_ONBOARDING_STEPS
-          ? "/home"
-          : `/onboarding/${step + 1}`
+        step === TOTAL_ONBOARDING_STEPS ? "/home" : `/onboarding/${step + 1}`,
       );
     });
   };

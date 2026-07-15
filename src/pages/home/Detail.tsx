@@ -1,5 +1,7 @@
+import { useState } from "react";
 import type { Meetup } from "./homeData";
 import InfoCard from "../../components/home/InfoCard";
+import Login from "../login/Login";
 import chevronLeft from "../../assets/imgs/home/chevron-left.svg";
 
 interface DetailProps {
@@ -9,6 +11,7 @@ interface DetailProps {
 
 function Detail({ meetup, onBack }: DetailProps) {
   const detail = meetup.detail;
+  const [showLogin, setShowLogin] = useState(false);
 
   return (
     <div className="relative w-full h-full bg-[#3f2b9a] overflow-hidden">
@@ -60,14 +63,14 @@ function Detail({ meetup, onBack }: DetailProps) {
             </div>
 
             {meetup.badge.variant === "open" ? (
-              <div className="flex gap-1 items-center px-2.5 py-2 rounded-xl bg-[#480701]">
+              <div className="flex gap-1 items-center px-[0.7rem] py-[0.5rem] rounded-xl bg-[#480701]">
                 <div className="size-1 rounded-full bg-[#ff5a4b]" />
                 <p className="text-[0.875rem] font-bold text-[#ff5a4b] whitespace-nowrap">
                   {meetup.badge.label}
                 </p>
               </div>
             ) : (
-              <div className="flex items-center px-2.5 py-2 rounded-xl bg-white/20 backdrop-blur-sm">
+              <div className="flex items-center px-[0.7rem] py-[0.5rem] rounded-xl bg-white/20 backdrop-blur-sm">
                 <p className="text-[0.875rem] font-bold text-white/60 whitespace-nowrap">
                   {meetup.badge.label}
                 </p>
@@ -93,20 +96,20 @@ function Detail({ meetup, onBack }: DetailProps) {
                   <div className="relative shrink-0 size-10">
                     <img
                       src={detail.host.avatar}
-                      alt=""
+                      alt={`${detail.host.name}`}
                       className="absolute inset-0 size-full rounded-full object-cover"
                     />
                     <img
                       src={detail.host.flag}
-                      alt=""
+                      alt={`${detail.host.flag}`}
                       className="absolute left-6.5 top-5 size-5 rounded-full"
                     />
                   </div>
-                  <p className="text-[0.875rem] font-medium text-white">
+                  <p className="text-[0.875rem] font-medium font-weight-500 text-white">
                     {detail.host.name}
                   </p>
                 </div>
-                <p className="text-[0.875rem] font-normal text-white">
+                <p className="text-[0.875rem] font-normal font-weight-400 text-white">
                   {detail.host.message}
                 </p>
               </div>
@@ -147,20 +150,35 @@ function Detail({ meetup, onBack }: DetailProps) {
         <div className="flex gap-2 items-center w-full">
           <button
             type="button"
-            className="flex-1 flex items-center justify-center gap-1 px-5 py-1.5 rounded-full bg-white/70 text-[#1a1a1a] text-[1.0625rem] font-medium"
+            className="relative w-[8.5rem] h-[3rem] flex items-center justify-center gap-1 px-5 py-1.5 rounded-full overflow-hidden backdrop-blur-[20px] backdrop-saturate-180 text-[1.0625rem] font-medium"
             style={{ boxShadow: "0px 8px 40px 0px rgba(0,0,0,0.12)" }}
           >
-            친구에게 공유
+            <div className="absolute inset-0 bg-white/65" />
+            <div className="absolute inset-0 bg-[#dddddd] mix-blend-color-burn" />
+            <div className="absolute inset-0 bg-[#f7f7f7] mix-blend-darken" />
+            <span className="relative text-[1.0625rem] leading-none font-medium not-italic text-center text-[#1a1a1a] mix-blend-plus-darker">
+              친구에게 공유
+            </span>
           </button>
           <button
             type="button"
-            className="w-44 flex items-center justify-center gap-1 px-4 py-1.5 rounded-full bg-[rgba(0,145,255,0.85)] backdrop-blur-[20px] backdrop-saturate-180 text-white text-[1.0625rem] font-medium"
+            onClick={() => setShowLogin(true)}
+            className="relative isolate w-[13.5rem] h-[3rem] flex items-center justify-center gap-1 px-4 py-1.5 rounded-[62.5rem] overflow-hidden backdrop-blur-[20px] backdrop-saturate-180 text-[1.0625rem] font-medium"
             style={{ boxShadow: "0px 8px 40px 0px rgba(0,0,0,0.12)" }}
           >
-            참가 신청하기
+            <div className="absolute inset-0 bg-white/75" />
+            <div className="absolute inset-0 bg-white mix-blend-saturation" />
+            <div className="absolute inset-0 bg-white mix-blend-plus-lighter" />
+            <div className="absolute inset-0 bg-[#999999] mix-blend-overlay" />
+            <div className="absolute inset-0 bg-[#0091ff] mix-blend-plus-darker" />
+            <span className="relative leading-none text-white">
+              참가 신청하기
+            </span>
           </button>
         </div>
       </div>
+
+      {showLogin && <Login onBack={() => setShowLogin(false)} />}
     </div>
   );
 }
