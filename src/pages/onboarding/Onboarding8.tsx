@@ -42,7 +42,11 @@ function Onboarding8() {
         animationDelay={returning ? "0s" : "3.1s"}
         exiting={exiting}
         buttons={[
-          { label: "로그인하고 모임 신청하기", onClick: handleShowLogin },
+          {
+            label: "로그인하고 모임 신청하기",
+            onClick: handleShowLogin,
+            variant: "primary",
+          },
           { label: "둘러보기", onClick: handleShowLogin },
         ]}
       />

@@ -1,6 +1,9 @@
+import { useState } from "react";
 import { Navigate, useParams } from "react-router-dom";
 import BackButton from "../../components/BackButton";
 import GlassButton from "../../components/GlassButton";
+import ActionSheet from "../../components/ActionSheet";
+import { useToast } from "../../components/ToastProvider";
 import moreIcon from "../../assets/imgs/community/more.svg";
 import heartIcon from "../../assets/imgs/community/heart.svg";
 import commentIcon from "../../assets/imgs/community/comment.svg";
@@ -9,6 +12,8 @@ import { communityPosts } from "./communityData";
 function CommunityPostDetail() {
   const { id } = useParams();
   const post = communityPosts.find((p) => p.id === Number(id));
+  const [showMenu, setShowMenu] = useState(false);
+  const { showToast } = useToast();
 
   if (!post) {
     return <Navigate to="/home/community" replace />;
@@ -19,7 +24,7 @@ function CommunityPostDetail() {
       <BackButton className="absolute left-4 top-13.75" />
       <button
         type="button"
-        // TODO: 게시글 신고/삭제 등 메뉴 연동
+        onClick={() => setShowMenu(true)}
         className="absolute right-4 top-13.75 flex items-center justify-center size-10"
       >
         <img src={moreIcon} alt="더보기" className="size-6" />
@@ -53,11 +58,9 @@ function CommunityPostDetail() {
           <p className="text-[1rem] font-bold leading-5 text-gray-90 w-full">
             {post.title}
           </p>
-          <div className="text-[0.875rem] leading-normal font-normal text-gray-80 w-full">
-            {post.body.map((line, i) => (
-              <p key={i}>{line}</p>
-            ))}
-          </div>
+          <p className="text-[0.875rem] leading-normal font-normal text-gray-80 w-full">
+            {post.body}
+          </p>
         </div>
 
         <div className="flex gap-4 items-center">
@@ -70,19 +73,64 @@ function CommunityPostDetail() {
           <div className="flex gap-1 items-center">
             <img src={commentIcon} alt="" className="size-5" />
             <p className="text-[0.875rem] font-medium text-gray-60">
-              {post.comments}
+              {post.comments.length}
             </p>
           </div>
         </div>
       </div>
 
-      <div className="absolute left-1/2 -translate-x-1/2 top-121.75 flex flex-col gap-4 items-center">
-        <p className="text-[1rem] font-medium text-gray-80 text-center whitespace-nowrap">
-          가장먼저 댓글을 남겨보세요!
-        </p>
-        {/* TODO: 댓글 작성 화면/기능 연동 */}
-        <GlassButton label="댓글 남기기" className="h-10 px-5" />
-      </div>
+      {post.comments.length === 0 ? (
+        <div className="absolute left-1/2 -translate-x-1/2 top-121.75 flex flex-col gap-4 items-center">
+          <p className="text-[1rem] font-medium text-gray-80 text-center whitespace-nowrap">
+            가장먼저 댓글을 남겨보세요!
+          </p>
+          {/* TODO: 댓글 작성 화면/기능 연동 */}
+          <GlassButton label="댓글 남기기" className="h-10 px-5" />
+        </div>
+      ) : (
+        <>
+          <div className="absolute inset-x-0 top-112.75 h-3 bg-gray-30" />
+          <div className="absolute left-4 top-121.75 w-89.5 flex flex-col gap-6">
+            {post.comments.map((comment, i) => (
+              <div key={i} className="flex flex-col gap-2 items-start w-full">
+                <div className="flex flex-col gap-1 items-start w-full">
+                  <div className="flex items-center justify-between w-full">
+                    <div className="flex gap-1 items-center">
+                      <div className="relative shrink-0 size-8">
+                        <img
+                          src={comment.author.avatar}
+                          alt=""
+                          className="absolute inset-0 size-full rounded-full object-cover"
+                        />
+                        <img
+                          src={comment.author.flag}
+                          alt=""
+                          className="absolute left-5.25 top-4 size-4 rounded-full"
+                        />
+                      </div>
+                      <p className="text-[0.875rem] font-medium text-gray-80">
+                        {comment.author.name}
+                      </p>
+                    </div>
+                    <p className="text-[0.75rem] font-normal text-gray-70">
+                      {comment.timestamp}
+                    </p>
+                  </div>
+                  <p className="text-[0.875rem] leading-normal font-normal text-gray-80 w-full">
+                    {comment.body}
+                  </p>
+                </div>
+                <div className="flex gap-1 items-center">
+                  <img src={heartIcon} alt="" className="size-5" />
+                  <p className="text-[0.875rem] font-medium text-gray-60">
+                    {comment.likes}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
 
       <div className="absolute inset-x-0 bottom-0 h-26.5 bg-white/60 backdrop-blur flex flex-col justify-end items-center pt-5 pb-12 px-4">
         <button
@@ -99,6 +147,36 @@ function CommunityPostDetail() {
           </span>
         </button>
       </div>
+
+      {showMenu && (
+        <>
+          <button
+            type="button"
+            aria-label="닫기"
+            onClick={() => setShowMenu(false)}
+            className="absolute inset-0"
+          />
+          <ActionSheet
+            instant
+            buttons={[
+              {
+                label: "신고하기",
+                variant: "destructive",
+                // TODO: 게시글 신고 기능 연동
+                onClick: () => {
+                  setShowMenu(false);
+                  showToast("신고가 완료되었어요");
+                },
+              },
+              {
+                label: "취소",
+                variant: "default",
+                onClick: () => setShowMenu(false),
+              },
+            ]}
+          />
+        </>
+      )}
     </div>
   );
 }

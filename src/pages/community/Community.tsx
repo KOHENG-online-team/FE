@@ -14,7 +14,7 @@ function Community() {
   const navigate = useNavigate();
 
   return (
-    <div className="relative w-full h-full bg-white overflow-hidden">
+    <div className="relative isolate w-full h-full bg-white overflow-hidden">
       <HomeBackground />
 
       <div className="absolute left-4 top-20.5 w-89.5">

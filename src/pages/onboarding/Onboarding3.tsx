@@ -23,7 +23,7 @@ function Onboarding3({ onNext }: { onNext: () => void }) {
         animationDelay="3.1s"
         exiting={exiting}
         buttons={[
-          { label: "그래 맞아", onClick: handleNext },
+          { label: "그래 맞아", onClick: handleNext, variant: "primary" },
           { label: "어쩌라고! 인사는 받아줄게", onClick: handleNext },
         ]}
       />

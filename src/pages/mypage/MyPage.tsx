@@ -1,9 +1,13 @@
+import { useState } from "react";
 import BackButton from "../../components/BackButton";
+import ActionSheet from "../../components/ActionSheet";
 import chevronLeft from "../../assets/imgs/home/chevron-left.svg";
 import profileImg from "../../assets/imgs/home/profile.png";
 import countryImg from "../../assets/imgs/home/country.png";
 
 function MyPage() {
+  const [showMenu, setShowMenu] = useState(false);
+
   return (
     <div className="relative w-full h-full bg-gray-10 overflow-hidden">
       <BackButton className="absolute left-4 top-13.75" />
@@ -24,10 +28,13 @@ function MyPage() {
           </div>
           <p className="text-[1rem] font-medium text-gray-80">Sofia Rossi</p>
         </div>
-        {/* TODO: 프로필 편집 화면 연동 */}
-        <p className="text-[0.875rem] font-normal text-gray-70 underline">
+        <button
+          type="button"
+          onClick={() => setShowMenu(true)}
+          className="text-[0.875rem] font-normal text-gray-70 underline"
+        >
           편집
-        </p>
+        </button>
       </div>
 
       <div className="absolute left-4 top-59.5 w-89.5 flex flex-col items-center bg-white rounded-[1.625rem] overflow-hidden">
@@ -60,6 +67,39 @@ function MyPage() {
           />
         </button>
       </div>
+
+      {showMenu && (
+        <>
+          <button
+            type="button"
+            aria-label="닫기"
+            onClick={() => setShowMenu(false)}
+            className="absolute inset-0"
+          />
+          <ActionSheet
+            instant
+            buttons={[
+              {
+                label: "사진 업로드",
+                variant: "default",
+                // TODO: 프로필 사진 업로드 기능 연동
+                onClick: () => setShowMenu(false),
+              },
+              {
+                label: "닉네임 변경",
+                variant: "default",
+                // TODO: 닉네임 변경 화면 연동
+                onClick: () => setShowMenu(false),
+              },
+              {
+                label: "취소",
+                variant: "destructive",
+                onClick: () => setShowMenu(false),
+              },
+            ]}
+          />
+        </>
+      )}
     </div>
   );
 }

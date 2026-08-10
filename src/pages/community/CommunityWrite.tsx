@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import BackButton from "../../components/BackButton";
 import CircleGlassButton from "../../components/CircleGlassButton";
+import { useToast } from "../../components/ToastProvider";
 import checkIcon from "../../assets/imgs/community/check.svg";
 
 const MAX_LENGTH = 2000;
@@ -10,10 +11,12 @@ function CommunityWrite() {
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
   const navigate = useNavigate();
+  const { showToast } = useToast();
 
   const handleSubmit = () => {
     // TODO: 실제 게시글 생성 API 연동. 백엔드 연동 전까지 임시로 커뮤니티 목록으로 이동시킴
     navigate("/home/community");
+    showToast("작성이 완료되었어요");
   };
 
   return (
@@ -21,7 +24,7 @@ function CommunityWrite() {
       <BackButton className="absolute left-4 top-13.75" />
 
       <p className="absolute left-1/2 -translate-x-1/2 top-16.75 text-[1.125rem] font-normal text-gray-60 whitespace-nowrap">
-        {title.length + body.length}/{MAX_LENGTH}
+        {body.length}/{MAX_LENGTH}
       </p>
 
       <CircleGlassButton
@@ -32,22 +35,19 @@ function CommunityWrite() {
         <img src={checkIcon} alt="" className="size-6" />
       </CircleGlassButton>
 
-      <div className="absolute left-4 top-34.75 w-89.5 flex flex-col gap-2">
+      <div className="absolute left-4 top-34.75 bottom-8 w-89.5 flex flex-col gap-2">
         <input
           value={title}
-          onChange={(e) => setTitle(e.target.value.slice(0, MAX_LENGTH))}
+          onChange={(e) => setTitle(e.target.value)}
           placeholder="제목"
-          className="text-[1.25rem] font-bold leading-5 text-gray-90 placeholder:text-gray-60 w-full outline-none"
+          className="shrink-0 text-[1.25rem] font-bold leading-5 text-gray-90 placeholder:text-gray-60 w-full outline-none"
         />
-        <div className="bg-gray-30 h-px w-full" />
+        <div className="shrink-0 bg-gray-30 h-px w-full" />
         <textarea
           value={body}
-          onChange={(e) =>
-            setBody(e.target.value.slice(0, MAX_LENGTH - title.length))
-          }
+          onChange={(e) => setBody(e.target.value.slice(0, MAX_LENGTH))}
           placeholder="글쓰기..."
-          rows={10}
-          className="text-[1.125rem] font-normal leading-normal text-gray-90 placeholder:text-gray-60 w-full outline-none resize-none"
+          className="flex-1 min-h-0 text-[1.125rem] font-normal leading-normal text-gray-90 placeholder:text-gray-60 w-full outline-none resize-none"
         />
       </div>
     </div>

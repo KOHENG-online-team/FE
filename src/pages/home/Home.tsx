@@ -13,7 +13,7 @@ function Home() {
   const navigate = useNavigate();
 
   return (
-    <div className="relative w-full h-full bg-white overflow-hidden">
+    <div className="relative isolate w-full h-full bg-white overflow-hidden">
       <HomeBackground />
       <HomeHeader
         selectedMonth={selectedMonth}

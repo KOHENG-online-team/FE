@@ -9,6 +9,7 @@ import {
 } from "react-router-dom";
 import bgVideo from "./assets/videos/bg.mp4";
 import { AppliedMeetupsProvider } from "./pages/home/AppliedMeetupsContext";
+import { ToastProvider } from "./components/ToastProvider";
 
 const loadOnboarding = () => import("./pages/onboarding/Onboarding");
 const loadOnboarding2 = () => import("./pages/onboarding/Onboarding2");
@@ -118,35 +119,40 @@ function App() {
       <HashRouter>
         <div className="relative w-screen h-screen overflow-hidden">
           {/* TODO: 폴리시 단계에서 라우트 전환 애니메이션 추가 (Capacitor는 웹뷰라 자동으로 안 생김, 직접 구현해야 배포 시에도 보임) */}
-          <Suspense fallback={null}>
-            <Routes>
-              <Route path="/onboarding/:step" element={<OnboardingRoute />} />
-              <Route path="/home" element={<Home />} />
-              <Route
-                path="/home/meetup/:id"
-                element={<MeetupDetailRoute />}
-              />
-              <Route path="/home/community" element={<Community />} />
-              <Route
-                path="/home/community/write"
-                element={<CommunityWrite />}
-              />
-              <Route
-                path="/home/community/:id"
-                element={<CommunityPostDetail />}
-              />
-              <Route path="/mypage" element={<MyPage />} />
-              <Route path="/verify" element={<SchoolVerify />} />
-              <Route
-                path="/verify-complete"
-                element={<SchoolVerifyComplete />}
-              />
-              <Route
-                path="*"
-                element={<Navigate to="/onboarding/1" replace />}
-              />
-            </Routes>
-          </Suspense>
+          <ToastProvider>
+            <Suspense fallback={null}>
+              <Routes>
+                <Route
+                  path="/onboarding/:step"
+                  element={<OnboardingRoute />}
+                />
+                <Route path="/home" element={<Home />} />
+                <Route
+                  path="/home/meetup/:id"
+                  element={<MeetupDetailRoute />}
+                />
+                <Route path="/home/community" element={<Community />} />
+                <Route
+                  path="/home/community/write"
+                  element={<CommunityWrite />}
+                />
+                <Route
+                  path="/home/community/:id"
+                  element={<CommunityPostDetail />}
+                />
+                <Route path="/mypage" element={<MyPage />} />
+                <Route path="/verify" element={<SchoolVerify />} />
+                <Route
+                  path="/verify-complete"
+                  element={<SchoolVerifyComplete />}
+                />
+                <Route
+                  path="*"
+                  element={<Navigate to="/onboarding/1" replace />}
+                />
+              </Routes>
+            </Suspense>
+          </ToastProvider>
         </div>
       </HashRouter>
     </AppliedMeetupsProvider>

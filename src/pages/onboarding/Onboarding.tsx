@@ -19,7 +19,7 @@ function Onboarding({ onNext }: { onNext: () => void }) {
         animationDelay="3.1s"
         exiting={exiting}
         buttons={[
-          { label: "Hi! Nice to meet you!", onClick: handleNext },
+          { label: "Hi! Nice to meet you!", onClick: handleNext, variant: "primary" },
           { label: "안녕하세요", onClick: handleNext },
         ]}
       />
