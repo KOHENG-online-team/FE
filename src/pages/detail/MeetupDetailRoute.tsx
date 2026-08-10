@@ -3,9 +3,9 @@ import { meetups } from "../home/homeData";
 import Detail from "./Detail";
 
 function MeetupDetailRoute() {
-  const { week } = useParams();
+  const { id } = useParams();
   const navigate = useNavigate();
-  const meetup = meetups.find((m) => m.week === Number(week));
+  const meetup = meetups.find((m) => m.id === id);
 
   if (!meetup) {
     return <Navigate to="/home" replace />;

@@ -44,6 +44,7 @@ export interface MeetupDetail {
 }
 
 export interface Meetup {
+  id: string;
   week: number;
   image: string;
   tint: string;
@@ -55,6 +56,7 @@ export interface Meetup {
 
 export const meetups: Meetup[] = [
   {
+    id: "2026-06-1",
     week: 1,
     image: week1Img,
     tint: "rgba(63, 43, 154, 0) 50%, rgb(63, 43, 154) 87.849%",
@@ -82,6 +84,7 @@ export const meetups: Meetup[] = [
     },
   },
   {
+    id: "2026-06-2",
     week: 2,
     image: week2Img,
     tint: "rgba(68, 68, 68, 0) 50%, rgb(29, 47, 36) 86.732%",

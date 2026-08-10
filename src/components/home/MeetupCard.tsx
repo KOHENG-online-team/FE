@@ -1,10 +1,12 @@
 import { cardVignette, type Meetup } from "../../pages/home/homeData";
+import { useAppliedMeetups } from "../../pages/home/AppliedMeetupsContext";
 
 interface MeetupCardProps extends Meetup {
   onApply?: () => void;
 }
 
 function MeetupCard({
+  id,
   week,
   image,
   tint,
@@ -13,6 +15,9 @@ function MeetupCard({
   button,
   onApply,
 }: MeetupCardProps) {
+  const { isApplied } = useAppliedMeetups();
+  const applied = button.variant === "primary" && isApplied(id);
+
   return (
     <div
       className="relative flex flex-col justify-between items-start w-full h-89.5 p-5 rounded-[1.875rem] shrink-0"
@@ -84,7 +89,9 @@ function MeetupCard({
               "0px 8px 40px 0px rgba(0,0,0,0.12), inset 0px 1px 0px rgba(255,255,255,0.3)",
           }}
         >
-          {button.label}
+          <span className={applied ? "opacity-60" : ""}>
+            {applied ? "신청 완료" : button.label}
+          </span>
         </button>
       </div>
     </div>

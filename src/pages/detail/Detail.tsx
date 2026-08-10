@@ -1,8 +1,8 @@
-import { useState } from "react";
 import type { Meetup } from "../home/homeData";
 import MeetupInfoCards from "./MeetupInfoCards";
-import Login from "../login/Login";
+// import Login from "../login/Login"; // 참가 신청 시 로그인 유도가 다시 필요해지면 복구
 import chevronLeft from "../../assets/imgs/home/chevron-left.svg";
+import { useAppliedMeetups } from "../home/AppliedMeetupsContext";
 
 interface DetailProps {
   meetup: Meetup;
@@ -11,7 +11,16 @@ interface DetailProps {
 
 function Detail({ meetup, onBack }: DetailProps) {
   const detail = meetup.detail;
-  const [showLogin, setShowLogin] = useState(false);
+  // 참가 신청 시 로그인 오버레이를 띄우던 부분. 지금은 임시로 꺼둠 — 되돌리려면
+  // 아래 주석 처리된 useState/Login 관련 줄들과 "react"의 useState import를 복구할 것
+  // const [showLogin, setShowLogin] = useState(false);
+  const { isApplied, applyToMeetup } = useAppliedMeetups();
+  const applied = isApplied(meetup.id);
+
+  const handleApply = () => {
+    applyToMeetup(meetup.id);
+    // setShowLogin(true); // 참가 신청과 함께 로그인을 다시 유도하고 싶으면 주석 해제
+  };
 
   return (
     <div className="relative w-full h-full bg-[#3f2b9a] overflow-hidden">
@@ -100,7 +109,8 @@ function Detail({ meetup, onBack }: DetailProps) {
           </button>
           <button
             type="button"
-            onClick={() => setShowLogin(true)}
+            onClick={applied ? undefined : handleApply}
+            disabled={applied}
             className="relative isolate w-[13.5rem] h-[3rem] flex items-center justify-center gap-1 px-4 py-1.5 rounded-[62.5rem] overflow-hidden backdrop-blur-[20px] backdrop-saturate-180 text-[1.0625rem] font-medium"
             style={{ boxShadow: "0px 8px 40px 0px rgba(0,0,0,0.12)" }}
           >
@@ -109,14 +119,16 @@ function Detail({ meetup, onBack }: DetailProps) {
             <div className="absolute inset-0 bg-white mix-blend-plus-lighter" />
             <div className="absolute inset-0 bg-[#999999] mix-blend-overlay" />
             <div className="absolute inset-0 bg-[#0091ff] mix-blend-plus-darker" />
-            <span className="relative leading-none text-white">
-              참가 신청하기
+            <span
+              className={`relative leading-none text-white ${applied ? "opacity-60" : ""}`}
+            >
+              {applied ? "신청 완료" : "참가 신청하기"}
             </span>
           </button>
         </div>
       </div>
 
-      {showLogin && <Login onBack={() => setShowLogin(false)} />}
+      {/* {showLogin && <Login onBack={() => setShowLogin(false)} />} */}
     </div>
   );
 }

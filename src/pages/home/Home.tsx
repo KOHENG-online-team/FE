@@ -34,7 +34,7 @@ function Home() {
       >
         {selectedMonth === CURRENT_MONTH ? (
           <MonthlyMeetups
-            onSelectMeetup={(meetup) => navigate(`/home/meetup/${meetup.week}`)}
+            onSelectMeetup={(meetup) => navigate(`/home/meetup/${meetup.id}`)}
           />
         ) : monthlyAttendance[selectedMonth] ? (
           <AttendedMonthState
