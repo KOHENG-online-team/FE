@@ -8,15 +8,15 @@ interface MonthlyMeetupsProps {
 function MonthlyMeetups({ onSelectMeetup }: MonthlyMeetupsProps) {
   return (
     <>
-      <div className="text-[1.5rem] leading-8.5 font-bold text-[#18181a]">
+      <div className="text-[1.5rem] leading-8.5 font-bold text-gray-100">
         <p>
-          <span className="text-[#8d96a3]">6월에 새로 만난 친구는 </span>
+          <span className="text-gray-60">6월에 새로 만난 친구는 </span>
           <span>12명,</span>
         </p>
         <p>
-          <span className="text-[#8d96a3]">다시 만난 친구는 </span>
+          <span className="text-gray-60">다시 만난 친구는 </span>
           <span>4명</span>
-          <span className="text-[#8d96a3]">이에요</span>
+          <span className="text-gray-60">이에요</span>
         </p>
       </div>
 

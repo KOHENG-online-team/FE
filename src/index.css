@@ -2,9 +2,22 @@
 
 @theme {
   --font-sans: "Pretendard", sans-serif;
+
+  /* Figma Swatches (node 245:422) */
+  --color-gray-10: #f8fafc;
+  --color-gray-20: #eef2f7;
+  --color-gray-30: #e1e7ed;
+  --color-gray-40: #cdd1da;
+  --color-gray-50: #b0b6c0;
+  --color-gray-60: #8d96a3;
+  --color-gray-70: #737b87;
+  --color-gray-80: #535a67;
+  --color-gray-90: #383d47;
+  --color-gray-100: #18181a;
 }
 
-/* 반응형 루트 스케일링 */
+/* 반응형 루트 스케일링 (너비 기준) */
+/* TODO: 폴리시 단계에서 세로로 짧은 기종(iPhone SE 등) 레이아웃 겹침 여부와 노치/홈 인디케이터 safe-area(env(safe-area-inset-*)) 처리 점검 */
 html {
   font-size: clamp(14px, 4.1vw, 18px);
 }
@@ -22,44 +35,6 @@ body,
 * {
   box-sizing: border-box;
   font-family: var(--font-sans);
-}
-
-.text-title {
-  font-size: 2.25rem;
-  font-weight: 700;
-  color: #91a8ca;
-  mix-blend-mode: overlay;
-  opacity: 0;
-  animation:
-    fadeIn 0.8s ease-out 2s forwards,
-    colorToWhite 0.6s ease-in-out 4s forwards,
-    blurOut 0.8s ease-in-out 6s forwards;
-}
-
-.text-next {
-  font-size: 2.25rem;
-  font-weight: 700;
-  color: #91a8ca;
-  mix-blend-mode: overlay;
-  opacity: 0;
-  white-space: nowrap;
-  animation:
-    fadeIn 0.8s ease-out 6.2s forwards,
-    colorToWhite 0.6s ease-in-out 8.2s forwards,
-    blurOut 0.8s ease-in-out 10.2s forwards;
-}
-
-.text-next-2 {
-  font-size: 2.25rem;
-  font-weight: 700;
-  color: #91a8ca;
-  mix-blend-mode: overlay;
-  opacity: 0;
-  line-height: 1.333;
-  text-align: center;
-  animation:
-    fadeIn 0.8s ease-out 10.4s forwards,
-    colorToWhite 0.6s ease-in-out 12.4s forwards;
 }
 
 .action-sheet {
@@ -88,114 +63,10 @@ body,
   }
 }
 
-.text-blurred-prev {
-  font-size: 2.25rem;
-  font-weight: 700;
-  line-height: 1.333;
-  text-align: center;
-  color: white;
-  mix-blend-mode: overlay;
-  opacity: 0.8;
-  animation: blurOutPrev 0.8s ease-in-out forwards;
-}
-
-@keyframes blurOutPrev {
-  from {
-    filter: blur(0px);
-    color: white;
-    transform: translateY(0);
-    opacity: 0.8;
-  }
-  to {
-    filter: blur(5px);
-    color: #0f5cc4;
-    transform: translateY(-14.4vh);
-    opacity: 0;
-  }
-}
-
-.text-appear {
-  font-size: 2.25rem;
-  font-weight: 700;
-  line-height: 1.333;
-  text-align: center;
-  color: #91a8ca;
-  mix-blend-mode: overlay;
-  opacity: 0;
-  animation:
-    fadeIn 0.8s ease-out 0.5s forwards,
-    colorToWhite 0.6s ease-in-out 2.5s forwards,
-    blurOut 0.8s ease-in-out 4.5s forwards;
-}
-
-.text-appear-2 {
-  font-size: 2.25rem;
-  font-weight: 700;
-  line-height: 1.333;
-  text-align: center;
-  color: #91a8ca;
-  mix-blend-mode: overlay;
-  opacity: 0;
-  animation:
-    fadeIn 0.8s ease-out 4.7s forwards,
-    colorToWhite 0.6s ease-in-out 6.7s forwards;
-}
-
 @keyframes fadeInFull {
   to {
     opacity: 1;
   }
-}
-
-.text-blurred-prev-3 {
-  font-size: 2.25rem;
-  font-weight: 700;
-  line-height: 1.333;
-  text-align: center;
-  color: white;
-  mix-blend-mode: overlay;
-  opacity: 0.8;
-  animation: blurOutPrev3 0.8s ease-in-out forwards;
-}
-
-@keyframes blurOutPrev3 {
-  from {
-    filter: blur(0px);
-    color: white;
-    transform: translateY(0);
-    opacity: 0.8;
-  }
-  to {
-    filter: blur(5px);
-    color: #0f5cc4;
-    transform: translateY(-20.2vh);
-    opacity: 0.6;
-  }
-}
-
-.onboarding3-card {
-  background: rgba(255, 255, 255, 0.6);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  box-shadow:
-    0 8px 40px 0 rgba(0, 0, 0, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.7);
-  opacity: 0;
-  animation: fadeInFull 0.8s ease-out 0.8s forwards;
-}
-
-.onboarding3-dots {
-  border-radius: 296px;
-  background: rgba(255, 255, 255, 0.6);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  box-shadow:
-    0 8px 40px 0 rgba(0, 0, 0, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.7);
-  opacity: 0;
-  animation: fadeInFull 0.8s ease-out 0.8s forwards;
 }
 
 @keyframes fadeOut {
@@ -239,9 +110,9 @@ body,
   mix-blend-mode: overlay;
   opacity: 0;
   animation:
-    fadeIn 0.8s ease-out 0.5s forwards,
-    colorToWhite 0.6s ease-in-out 2.5s forwards,
-    blurOut4 0.8s ease-in-out 4.5s forwards;
+    fadeIn 0.8s ease-out 0.8s forwards,
+    colorToWhite 0.6s ease-in-out 2.8s forwards,
+    blurOut4 0.8s ease-in-out 4.8s forwards;
 }
 
 .text4-word {
@@ -253,18 +124,56 @@ body,
   mix-blend-mode: overlay;
   opacity: 0;
   animation:
-    fadeIn 0.8s ease-out 5.2s forwards,
-    colorToWhite 0.6s ease-in-out 7.2s forwards;
+    fadeIn 0.8s ease-out 5.5s forwards,
+    colorToWhite 0.6s ease-in-out 7.5s forwards;
 }
 
 .onboarding4-photo {
   opacity: 0;
-  animation: fadeInFull 0.8s ease-out 5.2s forwards;
+  animation: fadeInFull 0.8s ease-out 5.5s forwards;
 }
 
 .onboarding4-confetti {
   opacity: 0;
-  animation: fadeInFull 0.8s ease-out 5.2s forwards;
+  animation: fadeInFull 0.8s ease-out 5.5s forwards;
+}
+
+.text4-prev {
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.333;
+  text-align: center;
+  color: white;
+  mix-blend-mode: overlay;
+  opacity: 0.8;
+  animation: blurOutWordThenFade 5.6s ease-in-out forwards;
+}
+
+@keyframes blurOutWordThenFade {
+  0% {
+    filter: blur(0px);
+    color: white;
+    transform: translateY(0);
+    opacity: 0.8;
+  }
+  14.3% {
+    filter: blur(5px);
+    color: #0f5cc4;
+    transform: translateY(-11vh);
+    opacity: 0.6;
+  }
+  85.7% {
+    filter: blur(5px);
+    color: #0f5cc4;
+    transform: translateY(-11vh);
+    opacity: 0.6;
+  }
+  100% {
+    filter: blur(5px);
+    color: #0f5cc4;
+    transform: translateY(-11vh);
+    opacity: 0;
+  }
 }
 
 .text8-appear {
@@ -278,6 +187,52 @@ body,
   animation:
     fadeIn 0.8s ease-out 0.5s forwards,
     colorToWhite 0.6s ease-in-out 2.5s forwards;
+}
+
+.text123-appear {
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.333;
+  text-align: center;
+  color: #91a8ca;
+  mix-blend-mode: overlay;
+  opacity: 0;
+  animation:
+    fadeIn 0.8s ease-out 0.5s forwards,
+    colorToWhite 0.6s ease-in-out 2.5s forwards,
+    blurOutFade 0.8s ease-in-out 4.5s forwards;
+}
+
+.text123-static {
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.333;
+  text-align: center;
+  color: #91a8ca;
+  mix-blend-mode: overlay;
+  opacity: 0;
+  animation:
+    fadeIn 0.8s ease-out 0.5s forwards,
+    colorToWhite 0.6s ease-in-out 2.5s forwards;
+}
+
+.text123-static.exiting {
+  animation: blurOutFade 0.8s ease-in-out forwards;
+}
+
+@keyframes blurOutFade {
+  from {
+    filter: blur(0px);
+    color: white;
+    transform: translateY(0);
+    opacity: 0.8;
+  }
+  to {
+    filter: blur(5px);
+    color: #0f5cc4;
+    transform: translateY(-14.4vh);
+    opacity: 0;
+  }
 }
 
 .text5-prev {
@@ -344,15 +299,3 @@ body,
   }
 }
 
-@keyframes blurOut {
-  from {
-    filter: blur(0px);
-    color: white;
-    transform: translateY(0);
-  }
-  to {
-    filter: blur(5px);
-    color: #0f5cc4;
-    transform: translateY(-11vh);
-  }
-}

@@ -15,3 +15,4 @@
 - Capacitor는 아직 연동하지 않음. 웹 완성 후 붙일 예정이므로 지금은 Capacitor 관련 코드 추가하지 말 것
 - Capacitor 연동 고려하여 구현할 것.
 - git commit은 한줄로 간결하게.
+- 페이지 이동은 hash router로 만들 것

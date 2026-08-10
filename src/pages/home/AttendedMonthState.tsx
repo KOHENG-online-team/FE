@@ -15,15 +15,15 @@ function AttendedMonthState({
 }: AttendedMonthStateProps) {
   return (
     <>
-      <div className="text-[1.5rem] leading-8.5 font-bold text-[#18181a]">
+      <div className="text-[1.5rem] leading-8.5 font-bold text-gray-100">
         <p>
-          <span className="text-[#8d96a3]">{month}에 새로 만난 친구는 </span>
+          <span className="text-gray-60">{month}에 새로 만난 친구는 </span>
           <span>{newFriends}명,</span>
         </p>
         <p>
-          <span className="text-[#8d96a3]">다시 만난 친구는 </span>
+          <span className="text-gray-60">다시 만난 친구는 </span>
           <span>{reconnectedFriends}명</span>
-          <span className="text-[#8d96a3]">이에요</span>
+          <span className="text-gray-60">이에요</span>
         </p>
       </div>
 
@@ -42,7 +42,7 @@ function AttendedMonthState({
                 className="absolute left-9.25 top-7 size-6 rounded-full"
               />
             </div>
-            <p className="text-[0.9375rem] leading-5 font-medium text-[#535a67]">
+            <p className="text-[0.9375rem] leading-5 font-medium text-gray-80">
               {attendee.name}
             </p>
           </div>

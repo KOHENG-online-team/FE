@@ -1,23 +1,36 @@
-import { useState } from 'react';
-import ActionSheet from '../../components/ActionSheet';
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import ActionSheet from "../../components/ActionSheet";
+import Login from "../login/Login";
 
-function Onboarding8({ onNext }: { onNext: () => void }) {
+function Onboarding8() {
   const [exiting, setExiting] = useState(false);
+  const [showLogin, setShowLogin] = useState(false);
+  const [returning, setReturning] = useState(false);
+  const navigate = useNavigate();
 
-  const handleNext = () => {
+  const handleShowLogin = () => {
     setExiting(true);
-    setTimeout(onNext, 400);
+    setTimeout(() => setShowLogin(true), 400);
   };
+
+  const handleBackFromLogin = () => {
+    setShowLogin(false);
+    setExiting(false);
+    setReturning(true);
+  };
+
   return (
     <>
       <div
         className="absolute pointer-events-none rounded-full"
         style={{
-          left: '-9.4375rem',
-          top: '-0.25rem',
-          width: '43.25rem',
-          height: '43.25rem',
-          background: 'radial-gradient(circle, rgba(255,255,255,0.4) 0%, rgba(200,230,255,0.2) 40%, transparent 70%)',
+          left: "-9.4375rem",
+          top: "-0.25rem",
+          width: "43.25rem",
+          height: "43.25rem",
+          background:
+            "radial-gradient(circle, rgba(255,255,255,0.4) 0%, rgba(200,230,255,0.2) 40%, transparent 70%)",
         }}
       />
 
@@ -26,13 +39,25 @@ function Onboarding8({ onNext }: { onNext: () => void }) {
       </p>
 
       <ActionSheet
-        animationDelay="3.1s"
+        animationDelay={returning ? "0s" : "3.1s"}
         exiting={exiting}
         buttons={[
-          { label: '이번주 모임 신청하기', onClick: handleNext },
-          { label: '학교 생활에 적응을 하고싶어', onClick: handleNext },
+          { label: "로그인하고 모임 신청하기", onClick: handleShowLogin },
+          { label: "둘러보기", onClick: handleShowLogin },
         ]}
       />
+
+      {showLogin && (
+        <Login
+          onBack={handleBackFromLogin}
+          // TODO: 실제 로그인 성공 콜백으로 교체. 백엔드 인증 연동 전까지 임시로 학교 인증 화면으로 이동시킴
+          onGoogleLogin={() => navigate("/verify")}
+          onAppleLogin={() => navigate("/verify")}
+          googleLabel="구글 로그인"
+          titleLines={["지금 로그인하고", "유학생 커뮤니티를 이용해보세요"]}
+          showAppleLogin
+        />
+      )}
     </>
   );
 }

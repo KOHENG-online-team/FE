@@ -33,8 +33,8 @@ function HomeHeader({
     <div className="absolute left-4 top-20.5 w-89.5 flex flex-col gap-6">
       <div className="flex items-center justify-between w-full">
         <div className="flex items-center gap-4.25 text-[1.875rem] font-bold whitespace-nowrap">
-          <p className="text-[#18181a]">소셜링</p>
-          <p className="text-[#8d96a3] opacity-60">학교소식</p>
+          <p className="text-gray-100">소셜링</p>
+          <p className="text-gray-60 opacity-60">학교소식</p>
         </div>
         <button
           type="button"
@@ -57,7 +57,7 @@ function HomeHeader({
             }}
             onClick={() => onSelectMonth(month)}
             className={`shrink-0 whitespace-nowrap ${
-              month === selectedMonth ? "text-[#18181a]" : "text-[#cdd1da]"
+              month === selectedMonth ? "text-gray-100" : "text-gray-40"
             }`}
           >
             {month}

@@ -27,7 +27,7 @@ function Onboarding6({ onNext }: { onNext: () => void }) {
 
       <img
         src={partyConfetti}
-        alt=""
+        alt="개강파티 컨페티"
         className="onboarding5-confetti absolute inset-0 w-full h-full object-cover pointer-events-none"
       />
     </>

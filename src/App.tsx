@@ -20,6 +20,9 @@ const loadOnboarding8 = () => import("./pages/onboarding/Onboarding8");
 const loadHome = () => import("./pages/home/Home");
 const loadMeetupDetail = () => import("./pages/home/MeetupDetailRoute");
 const loadMyPage = () => import("./pages/mypage/MyPage");
+const loadSchoolVerify = () => import("./pages/login/SchoolVerify");
+const loadSchoolVerifyComplete = () =>
+  import("./pages/login/SchoolVerifyComplete");
 
 const Onboarding = lazy(loadOnboarding);
 const Onboarding2 = lazy(loadOnboarding2);
@@ -32,6 +35,8 @@ const Onboarding8 = lazy(loadOnboarding8);
 const Home = lazy(loadHome);
 const MeetupDetailRoute = lazy(loadMeetupDetail);
 const MyPage = lazy(loadMyPage);
+const SchoolVerify = lazy(loadSchoolVerify);
+const SchoolVerifyComplete = lazy(loadSchoolVerifyComplete);
 
 const onboardingSteps = [
   Onboarding,
@@ -103,12 +108,18 @@ function App() {
   return (
     <HashRouter>
       <div className="relative w-screen h-screen overflow-hidden">
+        {/* TODO: 폴리시 단계에서 라우트 전환 애니메이션 추가 (Capacitor는 웹뷰라 자동으로 안 생김, 직접 구현해야 배포 시에도 보임) */}
         <Suspense fallback={null}>
           <Routes>
             <Route path="/onboarding/:step" element={<OnboardingRoute />} />
             <Route path="/home" element={<Home />} />
             <Route path="/home/meetup/:week" element={<MeetupDetailRoute />} />
             <Route path="/mypage" element={<MyPage />} />
+            <Route path="/verify" element={<SchoolVerify />} />
+            <Route
+              path="/verify-complete"
+              element={<SchoolVerifyComplete />}
+            />
             <Route path="*" element={<Navigate to="/onboarding/1" replace />} />
           </Routes>
         </Suspense>
