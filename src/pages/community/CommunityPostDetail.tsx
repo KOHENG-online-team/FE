@@ -1,0 +1,106 @@
+import { Navigate, useParams } from "react-router-dom";
+import BackButton from "../../components/BackButton";
+import GlassButton from "../../components/GlassButton";
+import moreIcon from "../../assets/imgs/community/more.svg";
+import heartIcon from "../../assets/imgs/community/heart.svg";
+import commentIcon from "../../assets/imgs/community/comment.svg";
+import { communityPosts } from "./communityData";
+
+function CommunityPostDetail() {
+  const { id } = useParams();
+  const post = communityPosts.find((p) => p.id === Number(id));
+
+  if (!post) {
+    return <Navigate to="/home/community" replace />;
+  }
+
+  return (
+    <div className="relative w-full h-full bg-gray-10 overflow-hidden">
+      <BackButton className="absolute left-4 top-13.75" />
+      <button
+        type="button"
+        // TODO: 게시글 신고/삭제 등 메뉴 연동
+        className="absolute right-4 top-13.75 flex items-center justify-center size-10"
+      >
+        <img src={moreIcon} alt="더보기" className="size-6" />
+      </button>
+
+      <div className="absolute left-4 top-31.75 w-89.5 flex flex-col gap-6">
+        <div className="flex h-10 items-center justify-between w-full">
+          <div className="flex gap-1 items-center">
+            <div className="relative shrink-0 size-10">
+              <img
+                src={post.author.avatar}
+                alt=""
+                className="absolute inset-0 size-full rounded-full object-cover"
+              />
+              <img
+                src={post.author.flag}
+                alt=""
+                className="absolute left-6.5 top-5 size-5 rounded-full"
+              />
+            </div>
+            <p className="text-[0.875rem] font-medium text-gray-80">
+              {post.author.name}
+            </p>
+          </div>
+          <p className="text-[0.75rem] font-normal text-gray-70">
+            {post.timestamp}
+          </p>
+        </div>
+
+        <div className="flex flex-col gap-1 items-start w-full">
+          <p className="text-[1rem] font-bold leading-5 text-gray-90 w-full">
+            {post.title}
+          </p>
+          <div className="text-[0.875rem] leading-normal font-normal text-gray-80 w-full">
+            {post.body.map((line, i) => (
+              <p key={i}>{line}</p>
+            ))}
+          </div>
+        </div>
+
+        <div className="flex gap-4 items-center">
+          <div className="flex gap-1 items-center">
+            <img src={heartIcon} alt="" className="size-5" />
+            <p className="text-[0.875rem] font-medium text-gray-60">
+              {post.likes}
+            </p>
+          </div>
+          <div className="flex gap-1 items-center">
+            <img src={commentIcon} alt="" className="size-5" />
+            <p className="text-[0.875rem] font-medium text-gray-60">
+              {post.comments}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div className="absolute left-1/2 -translate-x-1/2 top-121.75 flex flex-col gap-4 items-center">
+        <p className="text-[1rem] font-medium text-gray-80 text-center whitespace-nowrap">
+          가장먼저 댓글을 남겨보세요!
+        </p>
+        {/* TODO: 댓글 작성 화면/기능 연동 */}
+        <GlassButton label="댓글 남기기" className="h-10 px-5" />
+      </div>
+
+      <div className="absolute inset-x-0 bottom-0 h-26.5 bg-white/60 backdrop-blur flex flex-col justify-end items-center pt-5 pb-12 px-4">
+        <button
+          type="button"
+          // TODO: 댓글 입력 화면/기능 연동
+          className="relative flex items-center w-full h-9 px-5 rounded-full overflow-hidden text-left"
+          style={{ boxShadow: "0px 8px 40px 0px rgba(0,0,0,0.12)" }}
+        >
+          <div className="absolute inset-0 bg-white/65" />
+          <div className="absolute inset-0 bg-[#dddddd] mix-blend-color-burn" />
+          <div className="absolute inset-0 bg-[#f7f7f7] mix-blend-darken" />
+          <span className="relative text-[1.0625rem] text-gray-60">
+            댓글을 남겨주세요
+          </span>
+        </button>
+      </div>
+    </div>
+  );
+}
+
+export default CommunityPostDetail;

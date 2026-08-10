@@ -18,7 +18,11 @@ const loadOnboarding6 = () => import("./pages/onboarding/Onboarding6");
 const loadOnboarding7 = () => import("./pages/onboarding/Onboarding7");
 const loadOnboarding8 = () => import("./pages/onboarding/Onboarding8");
 const loadHome = () => import("./pages/home/Home");
-const loadMeetupDetail = () => import("./pages/home/MeetupDetailRoute");
+const loadMeetupDetail = () => import("./pages/detail/MeetupDetailRoute");
+const loadCommunity = () => import("./pages/community/Community");
+const loadCommunityPostDetail = () =>
+  import("./pages/community/CommunityPostDetail");
+const loadCommunityWrite = () => import("./pages/community/CommunityWrite");
 const loadMyPage = () => import("./pages/mypage/MyPage");
 const loadSchoolVerify = () => import("./pages/login/SchoolVerify");
 const loadSchoolVerifyComplete = () =>
@@ -34,6 +38,9 @@ const Onboarding7 = lazy(loadOnboarding7);
 const Onboarding8 = lazy(loadOnboarding8);
 const Home = lazy(loadHome);
 const MeetupDetailRoute = lazy(loadMeetupDetail);
+const Community = lazy(loadCommunity);
+const CommunityPostDetail = lazy(loadCommunityPostDetail);
+const CommunityWrite = lazy(loadCommunityWrite);
 const MyPage = lazy(loadMyPage);
 const SchoolVerify = lazy(loadSchoolVerify);
 const SchoolVerifyComplete = lazy(loadSchoolVerifyComplete);
@@ -114,12 +121,15 @@ function App() {
             <Route path="/onboarding/:step" element={<OnboardingRoute />} />
             <Route path="/home" element={<Home />} />
             <Route path="/home/meetup/:week" element={<MeetupDetailRoute />} />
+            <Route path="/home/community" element={<Community />} />
+            <Route path="/home/community/write" element={<CommunityWrite />} />
+            <Route
+              path="/home/community/:id"
+              element={<CommunityPostDetail />}
+            />
             <Route path="/mypage" element={<MyPage />} />
             <Route path="/verify" element={<SchoolVerify />} />
-            <Route
-              path="/verify-complete"
-              element={<SchoolVerifyComplete />}
-            />
+            <Route path="/verify-complete" element={<SchoolVerifyComplete />} />
             <Route path="*" element={<Navigate to="/onboarding/1" replace />} />
           </Routes>
         </Suspense>

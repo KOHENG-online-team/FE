@@ -1,5 +1,5 @@
 import { Navigate, useNavigate, useParams } from "react-router-dom";
-import { meetups } from "./homeData";
+import { meetups } from "../home/homeData";
 import Detail from "./Detail";
 
 function MeetupDetailRoute() {
