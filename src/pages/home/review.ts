@@ -8,7 +8,7 @@ export interface ExperienceReview {
   lines: string[];
 }
 
-// TODO: API 연동 후 목데이터 제거, 서버에서 랜덤 리뷰 하나를 받아오도록 교체
+// 랜덤 리뷰는 API 연동 없이 mockData를 계속 랜덤으로 보이게함.
 export const experienceReviews: ExperienceReview[] = [
   {
     name: "Sofia Rossi",
@@ -33,7 +33,7 @@ export const experienceReviews: ExperienceReview[] = [
     lines: ["혼자 참가했는데도 전혀 어색하지 않았고 분위기가 정말 편했어요."],
   },
   {
-    name: "Emma Dubois",
+    name: "Anna Kowalski",
     avatar: profileImg,
     flag: countryImg,
     lines: [
@@ -41,13 +41,13 @@ export const experienceReviews: ExperienceReview[] = [
     ],
   },
   {
-    name: "Emma Dubois",
+    name: "Valentina Silva",
     avatar: profileImg,
     flag: countryImg,
     lines: ["혼자 온 사람들이 많아서 부담 없었고 금방 친해질 수 있었어요."],
   },
   {
-    name: "Emma Dubois",
+    name: "Wei Chen",
     avatar: profileImg,
     flag: countryImg,
     lines: ["좋은 사람들을 많이 만나 한국 생활이 훨씬 즐거워졌어요."],
