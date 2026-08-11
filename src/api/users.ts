@@ -1,0 +1,88 @@
+import { request } from "./client";
+import type { ContactMethodInput } from "./auth";
+import type {
+  AppLanguage,
+  EnrollmentStatus,
+  LanguageLevel,
+  PublicUser,
+  ResidenceType,
+  StudentType,
+  StudentVerificationEvidenceType,
+  StudentVerificationStatus,
+  UserNextStep,
+} from "./types";
+
+export interface UpdateProfileInput {
+  name?: string;
+  nationalityCode?: string;
+  department?: string;
+  schoolName?: string;
+  studentType?: StudentType;
+  enrollmentStatus?: EnrollmentStatus;
+  admissionYear?: number;
+  admissionMonth?: number;
+  interestTags?: string[];
+  languages?: string[];
+  selectedLanguage?: AppLanguage;
+}
+
+export interface UpdateOnboardingInput {
+  hasSeenIntro?: boolean;
+  residenceType?: ResidenceType;
+  residenceOtherText?: string;
+  koreanLevel?: LanguageLevel;
+  englishLevel?: LanguageLevel;
+}
+
+export interface StudentVerification {
+  id: string;
+  userId: string;
+  evidenceType: StudentVerificationEvidenceType;
+  evidenceImageUrl: string;
+  status: StudentVerificationStatus;
+  reviewNote: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type SubmitStudentVerificationResult = StudentVerification & {
+  nextStep: UserNextStep;
+};
+
+export function getMe(): Promise<PublicUser> {
+  return request("/users/me");
+}
+
+export function updateProfile(
+  input: UpdateProfileInput,
+): Promise<PublicUser> {
+  return request("/users/me", { method: "PATCH", body: input });
+}
+
+export function replaceContactMethods(
+  contactMethods: ContactMethodInput[],
+): Promise<PublicUser> {
+  return request("/users/me/contact-methods", {
+    method: "PUT",
+    body: { contactMethods },
+  });
+}
+
+export function updateOnboarding(
+  input: UpdateOnboardingInput,
+): Promise<PublicUser> {
+  return request("/users/me/onboarding", { method: "PATCH", body: input });
+}
+
+export function submitStudentVerification(
+  evidenceType: StudentVerificationEvidenceType,
+  image: File,
+): Promise<SubmitStudentVerificationResult> {
+  const formData = new FormData();
+  formData.append("evidenceType", evidenceType);
+  formData.append("image", image);
+  return request("/users/me/student-verifications", {
+    method: "POST",
+    body: formData,
+  });
+}
