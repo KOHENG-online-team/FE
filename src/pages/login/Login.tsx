@@ -1,10 +1,15 @@
 import googleLogo from "../../assets/imgs/login/google-logo.svg";
 import appleLogo from "../../assets/imgs/login/apple-logo.svg";
 import glowEllipse from "../../assets/imgs/login/glow-ellipse.svg";
+import GoogleLoginButton from "../../components/login/GoogleLoginButton";
+import { useAuth } from "../../context/AuthContext";
+import { useToast } from "../../components/ToastProvider";
+import { ApiError } from "../../api";
+import type { SocialLoginResult } from "../../api/auth";
 
 interface LoginProps {
   onBack: () => void;
-  onGoogleLogin?: () => void;
+  onGoogleLogin?: (result: SocialLoginResult) => void;
   onAppleLogin?: () => void;
   titleLines?: [string, string];
   googleLabel?: string;
@@ -19,6 +24,22 @@ function Login({
   googleLabel = "Google로 계속하기",
   showAppleLogin = false,
 }: LoginProps) {
+  const { loginWithGoogle } = useAuth();
+  const { showToast } = useToast();
+
+  const handleGoogleCredential = async (idToken: string) => {
+    try {
+      const result = await loginWithGoogle({ identityToken: idToken });
+      onGoogleLogin?.(result);
+    } catch (error) {
+      showToast(
+        error instanceof ApiError
+          ? error.message
+          : "구글 로그인에 실패했어요. 다시 시도해주세요.",
+      );
+    }
+  };
+
   return (
     <div
       className="absolute inset-0 z-20 flex flex-col items-center justify-end gap-12 overflow-hidden pt-[19.0625rem] pb-20 pl-[2.6875rem] pr-[2.75rem]"
@@ -44,16 +65,18 @@ function Login({
       </div>
 
       <div className="relative flex w-full flex-col items-start gap-2.5">
-        <button
-          type="button"
-          onClick={onGoogleLogin}
-          className="flex h-13 w-full items-center justify-center gap-[0.9375rem] rounded-[1.25rem] border border-[#ccced3] bg-white p-[0.9375rem]"
-        >
-          <img src={googleLogo} alt="" className="size-5" />
-          <span className="text-[1rem] font-medium text-[#0f0f0f]">
-            {googleLabel}
-          </span>
-        </button>
+        <GoogleLoginButton className="w-full" onCredential={handleGoogleCredential}>
+          <button
+            type="button"
+            tabIndex={-1}
+            className="flex h-13 w-full items-center justify-center gap-[0.9375rem] rounded-[1.25rem] border border-[#ccced3] bg-white p-[0.9375rem]"
+          >
+            <img src={googleLogo} alt="" className="size-5" />
+            <span className="text-[1rem] font-medium text-[#0f0f0f]">
+              {googleLabel}
+            </span>
+          </button>
+        </GoogleLoginButton>
         {showAppleLogin && (
           <button
             type="button"

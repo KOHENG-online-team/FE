@@ -54,8 +54,10 @@ function Onboarding8() {
       {showLogin && (
         <Login
           onBack={handleBackFromLogin}
-          // TODO: 실제 로그인 성공 콜백으로 교체. 백엔드 인증 연동 전까지 임시로 학교 인증 화면으로 이동시킴
-          onGoogleLogin={() => navigate("/verify")}
+          onGoogleLogin={(result) =>
+            navigate(result.nextStep === "COMPLETE" ? "/home" : "/verify")
+          }
+          // TODO: 애플 Client ID 준비되면 구글과 동일하게 실제 로그인으로 교체
           onAppleLogin={() => navigate("/verify")}
           googleLabel="구글 로그인"
           titleLines={["지금 로그인하고", "유학생 커뮤니티를 이용해보세요"]}
