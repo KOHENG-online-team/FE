@@ -1,11 +1,13 @@
 import week1Img from "../../assets/imgs/home/week1.jpg";
-import week2Img from "../../assets/imgs/home/week2.png";
+// import week2Img from "../../assets/imgs/home/week2.png"; // 더미 meetups 배열 주석 처리하며 같이 보류
 import profileImg from "../../assets/imgs/home/profile.png";
 import countryImg from "../../assets/imgs/home/country.png";
 import mapImg from "../../assets/imgs/home/map.png";
+import type { Meetup as ApiMeetup } from "../../api/meetups";
 
 export const months = Array.from({ length: 12 }, (_, i) => `${i + 1}월`);
-export const CURRENT_MONTH = "6월";
+// export const CURRENT_MONTH = "6월"; // 하드코딩 - 실제 오늘 날짜 기준으로 계산하도록 교체
+export const CURRENT_MONTH = `${new Date().getMonth() + 1}월`;
 
 export interface Attendee {
   name: string;
@@ -54,42 +56,107 @@ export interface Meetup {
   detail?: MeetupDetail;
 }
 
-export const meetups: Meetup[] = [
-  {
-    id: "2026-06-1",
-    week: 1,
-    image: week1Img,
-    tint: "rgba(63, 43, 154, 0) 50%, rgb(63, 43, 154) 87.849%",
-    badge: { variant: "open", label: "모집중" },
-    title: "K-POP 노래방 파티",
-    button: { label: "참가 신청하기", variant: "primary" },
+// 더미 데이터 - API 연동 완료 후 실제 사용처 없음. 만약을 대비해 삭제 대신 주석 처리.
+// export const meetups: Meetup[] = [
+//   {
+//     id: "2026-06-1",
+//     week: 1,
+//     image: week1Img,
+//     tint: "rgba(63, 43, 154, 0) 50%, rgb(63, 43, 154) 87.849%",
+//     badge: { variant: "open", label: "모집중" },
+//     title: "K-POP 노래방 파티",
+//     button: { label: "참가 신청하기", variant: "primary" },
+//     detail: {
+//       intro: [
+//         "🎤 K-POP을 함께 부르며 새로운 친구를 만나는 즐거운",
+//         "노래방 파티입니다!",
+//       ],
+//       host: {
+//         name: "Sofia Rossi",
+//         avatar: profileImg,
+//         flag: countryImg,
+//         message: "안녕하세요!",
+//       },
+//       content: [
+//         "🎤 K-POP을 함께 부르며 새로운 친구를 만나는 즐거운",
+//         "노래방 파티입니다!",
+//       ],
+//       price: "가격 :15,000원",
+//       location: "전북대학교 전주캠퍼스",
+//       mapImage: mapImg,
+//     },
+//   },
+//   {
+//     id: "2026-06-2",
+//     week: 2,
+//     image: week2Img,
+//     tint: "rgba(68, 68, 68, 0) 50%, rgb(29, 47, 36) 86.732%",
+//     badge: { variant: "upcoming", label: "모집예정" },
+//     title: "보드게임 & 스낵",
+//     button: { label: "오픈 알림 받기", variant: "secondary" },
+//   },
+// ];
+
+/** 매달 1주차, 2주차 개념 - 시작일이 그 달의 며칠인지로 계산 */
+function getWeekOfMonth(startsAt: string): number {
+  return Math.ceil(new Date(startsAt).getDate() / 7);
+}
+
+function getBadge(canApply: boolean): Meetup["badge"] {
+  // 정원 마감 상태는 없어서 신청 가능 여부만으로 모집중/모집예정 구분
+  return canApply
+    ? { variant: "open", label: "모집중" }
+    : { variant: "upcoming", label: "모집예정" };
+}
+
+function getButton(canApply: boolean): Meetup["button"] {
+  return canApply
+    ? { label: "참가 신청하기", variant: "primary" }
+    : { label: "오픈 알림 받기", variant: "secondary" };
+}
+
+// TODO: 디자이너가 사진 기준으로 팔레트를 매핑해준 부분이라 확정 로직 아님. 순환 임시 처리, 디자이너 확인 후 교체
+const TINT_PALETTE = [
+  "rgba(63, 43, 154, 0) 50%, rgb(63, 43, 154) 87.849%",
+  "rgba(68, 68, 68, 0) 50%, rgb(29, 47, 36) 86.732%",
+];
+
+function getTint(index: number): string {
+  return TINT_PALETTE[index % TINT_PALETTE.length];
+}
+
+function formatPrice(priceAmount: number, currency: string): string {
+  const amount = priceAmount.toLocaleString();
+  return currency === "KRW" ? `가격 : ${amount}원` : `가격 : ${amount} ${currency}`;
+}
+
+/** 홈/모임 상세 API 응답을 화면용 Meetup 카드 데이터로 변환 */
+export function mapApiMeetupToCard(meetup: ApiMeetup, index: number): Meetup {
+  const bodyLines = meetup.description ? meetup.description.split("\n") : [];
+
+  return {
+    id: meetup.id,
+    week: getWeekOfMonth(meetup.startsAt),
+    // TODO: 기본 이미지 - API imageUrl 없을 때 임시 플레이스홀더
+    image: meetup.imageUrl || week1Img,
+    tint: getTint(index),
+    badge: getBadge(meetup.canApply),
+    title: meetup.title,
+    button: getButton(meetup.canApply),
     detail: {
-      intro: [
-        "🎤 K-POP을 함께 부르며 새로운 친구를 만나는 즐거운",
-        "노래방 파티입니다!",
-      ],
+      intro: bodyLines,
       host: {
-        name: "Sofia Rossi",
+        name: meetup.hostName,
+        // TODO: 호스트 아바타/국기 이미지 - API에 없어서 플레이스홀더로 대체
         avatar: profileImg,
         flag: countryImg,
-        message: "안녕하세요!",
+        message: meetup.hostDescription ?? "",
       },
-      content: [
-        "🎤 K-POP을 함께 부르며 새로운 친구를 만나는 즐거운",
-        "노래방 파티입니다!",
-      ],
-      price: "가격 :15,000원",
-      location: "전북대학교 전주캠퍼스",
+      content: bodyLines,
+      price: formatPrice(meetup.priceAmount, meetup.currency),
+      location: meetup.locationName,
+      // TODO: 지도 이미지 - API에 없어서 플레이스홀더로 대체, 추후 실제 지도 연동 필요
       mapImage: mapImg,
     },
-  },
-  {
-    id: "2026-06-2",
-    week: 2,
-    image: week2Img,
-    tint: "rgba(68, 68, 68, 0) 50%, rgb(29, 47, 36) 86.732%",
-    badge: { variant: "upcoming", label: "모집예정" },
-    title: "보드게임 & 스낵",
-    button: { label: "오픈 알림 받기", variant: "secondary" },
-  },
-];
+  };
+}
