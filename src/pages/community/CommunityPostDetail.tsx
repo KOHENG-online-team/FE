@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Navigate, useParams } from "react-router-dom";
 import BackButton from "../../components/BackButton";
 import GlassButton from "../../components/GlassButton";
@@ -7,16 +7,65 @@ import { useToast } from "../../components/ToastProvider";
 import moreIcon from "../../assets/imgs/community/more.svg";
 import heartIcon from "../../assets/imgs/community/heart.svg";
 import commentIcon from "../../assets/imgs/community/comment.svg";
-import { communityPosts } from "./communityData";
+// import { communityPosts } from "./communityData"; // 더미 데이터 - 이제 id로 API 단건 조회
+import { mapApiCommentToUi, mapApiPostToUi, type CommunityPost } from "./communityData";
+import { communityApi, ApiError } from "../../api";
 
 function CommunityPostDetail() {
   const { id } = useParams();
-  const post = communityPosts.find((p) => p.id === Number(id));
+  const [post, setPost] = useState<CommunityPost | null>(null);
+  const [notFound, setNotFound] = useState(false);
+  const [commentBody, setCommentBody] = useState("");
   const [showMenu, setShowMenu] = useState(false);
   const { showToast } = useToast();
 
-  if (!post) {
+  useEffect(() => {
+    if (!id) return;
+    let cancelled = false;
+
+    communityApi
+      .getCommunityPost(id)
+      .then((res) => {
+        if (!cancelled) setPost(mapApiPostToUi(res));
+      })
+      .catch((error) => {
+        if (cancelled) return;
+        console.error("[CommunityPostDetail] getCommunityPost 실패", error);
+        setNotFound(true);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [id]);
+
+  const handleSubmitComment = async () => {
+    if (!id || !commentBody.trim()) return;
+    try {
+      const created = await communityApi.createCommunityComment(id, {
+        body: commentBody.trim(),
+      });
+      setCommentBody("");
+      setPost((prev) =>
+        prev
+          ? { ...prev, comments: [...prev.comments, mapApiCommentToUi(created)] }
+          : prev,
+      );
+    } catch (error) {
+      showToast(
+        error instanceof ApiError
+          ? error.message
+          : "댓글 작성에 실패했어요. 다시 시도해주세요.",
+      );
+    }
+  };
+
+  if (notFound) {
     return <Navigate to="/home/community" replace />;
+  }
+
+  if (!post) {
+    return null;
   }
 
   return (
@@ -84,15 +133,20 @@ function CommunityPostDetail() {
           <p className="text-[1rem] font-medium text-gray-80 text-center whitespace-nowrap">
             가장먼저 댓글을 남겨보세요!
           </p>
-          {/* TODO: 댓글 작성 화면/기능 연동 */}
-          <GlassButton label="댓글 남기기" className="h-10 px-5" />
+          <GlassButton
+            label="댓글 남기기"
+            className="h-10 px-5"
+            onClick={() =>
+              document.getElementById("comment-input")?.focus()
+            }
+          />
         </div>
       ) : (
         <>
           <div className="absolute inset-x-0 top-112.75 h-3 bg-gray-30" />
           <div className="absolute left-4 top-121.75 w-89.5 flex flex-col gap-6">
-            {post.comments.map((comment, i) => (
-              <div key={i} className="flex flex-col gap-2 items-start w-full">
+            {post.comments.map((comment) => (
+              <div key={comment.id} className="flex flex-col gap-2 items-start w-full">
                 <div className="flex flex-col gap-1 items-start w-full">
                   <div className="flex items-center justify-between w-full">
                     <div className="flex gap-1 items-center">
@@ -133,19 +187,24 @@ function CommunityPostDetail() {
       )}
 
       <div className="absolute inset-x-0 bottom-0 h-26.5 bg-white/60 backdrop-blur flex flex-col justify-end items-center pt-5 pb-12 px-4">
-        <button
-          type="button"
-          // TODO: 댓글 입력 화면/기능 연동
+        <div
           className="relative flex items-center w-full h-9 px-5 rounded-full overflow-hidden text-left"
           style={{ boxShadow: "0px 8px 40px 0px rgba(0,0,0,0.12)" }}
         >
           <div className="absolute inset-0 bg-white/65" />
           <div className="absolute inset-0 bg-[#dddddd] mix-blend-color-burn" />
           <div className="absolute inset-0 bg-[#f7f7f7] mix-blend-darken" />
-          <span className="relative text-[1.0625rem] text-gray-60">
-            댓글을 남겨주세요
-          </span>
-        </button>
+          <input
+            id="comment-input"
+            value={commentBody}
+            onChange={(e) => setCommentBody(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") handleSubmitComment();
+            }}
+            placeholder="댓글을 남겨주세요"
+            className="relative flex-1 bg-transparent text-[1.0625rem] text-gray-90 placeholder:text-gray-60 outline-none"
+          />
+        </div>
       </div>
 
       {showMenu && (

@@ -1,7 +1,13 @@
 import profileImg from "../../assets/imgs/home/profile.png";
 import countryImg from "../../assets/imgs/home/country.png";
+import type {
+  CommunityPost as ApiCommunityPost,
+  CommunityComment as ApiCommunityComment,
+} from "../../api/community";
+import type { PublicUser } from "../../api/types";
 
 export interface Comment {
+  id: string;
   author: { name: string; avatar: string; flag: string };
   timestamp: string;
   body: string;
@@ -9,49 +15,88 @@ export interface Comment {
 }
 
 export interface CommunityPost {
-  id: number;
+  id: string;
   author: { name: string; avatar: string; flag: string };
   timestamp: string;
   title: string;
-  body: string[];
+  body: string;
   likes: number;
   comments: Comment[];
 }
 
-export const communityPosts: CommunityPost[] = [
-  {
-    id: 1,
-    author: { name: "Sofia Rossi", avatar: profileImg, flag: countryImg },
-    timestamp: "8/4 12:23",
-    title: "제목 위치입니다",
-    body: [
-      "처음엔 조금 긴장했는데 다들 먼저 말을 걸어줘서 편하게 대화할 수 있었어요. 모임 끝나고 지금도 연락하고처음엔 조금 긴장했는데 다들 먼저 말을 걸어줘서 편하게 대화할 수 있었어요. 모임 끝나고 지금도 연락하고처음엔 조금 긴장했는데 다들 먼저 말을 걸어줘서 편하게 대화할 수 있었어요. 모임 끝나고 지금도 연락하고처음엔 조금 긴장했는데 다들 먼저 말을 걸어줘서 편하게 대화할 수 있었어요. 모임 끝나고 지금도 연락하고",
-    ],
+// 더미 데이터 - API 연동 완료 후 실제 사용처 없음. 만약을 대비해 삭제 대신 주석 처리.
+// export const communityPosts: CommunityPost[] = [
+//   {
+//     id: 1,
+//     author: { name: "Sofia Rossi", avatar: profileImg, flag: countryImg },
+//     timestamp: "8/4 12:23",
+//     title: "제목 위치입니다",
+//     body: [
+//       "처음엔 조금 긴장했는데 다들 먼저 말을 걸어줘서 편하게 대화할 수 있었어요. 모임 끝나고 지금도 연락하고",
+//     ],
+//     likes: 0,
+//     comments: [
+//       {
+//         author: { name: "Sofia Rossi", avatar: profileImg, flag: countryImg },
+//         timestamp: "8/4 12:23",
+//         body: "댓글내용이 보여집니다.",
+//         likes: 0,
+//       },
+//       {
+//         author: { name: "Sofia Rossi", avatar: profileImg, flag: countryImg },
+//         timestamp: "8/4 12:23",
+//         body: "댓글내용이 보여집니다.",
+//         likes: 0,
+//       },
+//     ],
+//   },
+//   {
+//     id: 2,
+//     author: { name: "Sofia Rossi", avatar: profileImg, flag: countryImg },
+//     timestamp: "8/4 12:23",
+//     title: "제목 위치입니다",
+//     body: ["두 번째 더미 게시글입니다."],
+//     likes: 0,
+//     comments: [],
+//   },
+// ];
+
+/** "8/4 12:23" 형식으로 변환 */
+function formatTimestamp(iso: string): string {
+  const d = new Date(iso);
+  const hh = String(d.getHours()).padStart(2, "0");
+  const mm = String(d.getMinutes()).padStart(2, "0");
+  return `${d.getMonth() + 1}/${d.getDate()} ${hh}:${mm}`;
+}
+
+// TODO: PublicUser에 프로필/국기 이미지 필드가 없어서 전부 같은 플레이스홀더 사용 중
+function mapAuthor(author: PublicUser): CommunityPost["author"] {
+  return {
+    name: author.name ?? "익명",
+    avatar: profileImg,
+    flag: countryImg,
+  };
+}
+
+export function mapApiCommentToUi(comment: ApiCommunityComment): Comment {
+  return {
+    id: comment.id,
+    author: mapAuthor(comment.author),
+    timestamp: formatTimestamp(comment.createdAt),
+    body: comment.body,
+    // 백엔드에 댓글 좋아요 기능 자체가 없어서 항상 0
     likes: 0,
-    comments: [
-      {
-        author: { name: "Sofia Rossi", avatar: profileImg, flag: countryImg },
-        timestamp: "8/4 12:23",
-        body: "댓글내용이 보여집니다.",
-        likes: 0,
-      },
-      {
-        author: { name: "Sofia Rossi", avatar: profileImg, flag: countryImg },
-        timestamp: "8/4 12:23",
-        body: "댓글내용이 보여집니다.",
-        likes: 0,
-      },
-    ],
-  },
-  {
-    id: 2,
-    author: { name: "Sofia Rossi", avatar: profileImg, flag: countryImg },
-    timestamp: "8/4 12:23",
-    title: "제목 위치입니다",
-    body: [
-      "처음엔 조금 긴장했는데 다들 먼저 말을 걸어줘서 편하게 대화할 수 있었어요. 모임 끝나고 지금도 연락하고처음엔 조금 긴장했는데 다들 먼저 말을 걸어줘서 편하게 대화할 수 있었어요. 모임 끝나고 지금도 연락하고처음엔 조금 긴장했는데 다들 먼저 말을 걸어줘서 편하게 대화할 수 있었어요. 모임 끝나고 지금도 연락하고처음엔 조금 긴장했는데 다들 먼저 말을 걸어줘서 편하게 대화할 수 있었어요. 모임 끝나고 지금도 연락하고",
-    ],
-    likes: 0,
-    comments: [],
-  },
-];
+  };
+}
+
+export function mapApiPostToUi(post: ApiCommunityPost): CommunityPost {
+  return {
+    id: post.id,
+    author: mapAuthor(post.author),
+    timestamp: formatTimestamp(post.createdAt),
+    title: post.title,
+    body: post.body,
+    likes: post.likeCount,
+    comments: (post.comments ?? []).map(mapApiCommentToUi),
+  };
+}

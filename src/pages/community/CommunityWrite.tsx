@@ -4,19 +4,33 @@ import BackButton from "../../components/BackButton";
 import CircleGlassButton from "../../components/CircleGlassButton";
 import { useToast } from "../../components/ToastProvider";
 import checkIcon from "../../assets/imgs/community/check.svg";
+import { communityApi, ApiError } from "../../api";
 
 const MAX_LENGTH = 2000;
 
 function CommunityWrite() {
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const navigate = useNavigate();
   const { showToast } = useToast();
 
-  const handleSubmit = () => {
-    // TODO: 실제 게시글 생성 API 연동. 백엔드 연동 전까지 임시로 커뮤니티 목록으로 이동시킴
-    navigate("/home/community");
-    showToast("작성이 완료되었어요");
+  const handleSubmit = async () => {
+    if (!title.trim() || !body.trim() || submitting) return;
+    setSubmitting(true);
+    try {
+      await communityApi.createCommunityPost({ title: title.trim(), body });
+      navigate("/home/community");
+      showToast("작성이 완료되었어요");
+    } catch (error) {
+      showToast(
+        error instanceof ApiError
+          ? error.message
+          : "작성에 실패했어요. 다시 시도해주세요.",
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
