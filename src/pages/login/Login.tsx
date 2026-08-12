@@ -1,16 +1,25 @@
+import { SocialLogin } from "@capgo/capacitor-social-login";
 import googleLogo from "../../assets/imgs/login/google-logo.svg";
 import appleLogo from "../../assets/imgs/login/apple-logo.svg";
 import glowEllipse from "../../assets/imgs/login/glow-ellipse.svg";
-import GoogleLoginButton from "../../components/login/GoogleLoginButton";
 import { useAuth } from "../../context/AuthContext";
 import { useToast } from "../../components/ToastProvider";
 import { ApiError } from "../../api";
 import type { SocialLoginResult } from "../../api/auth";
 
+/** 사용자가 소셜 로그인 창을 직접 닫거나 취소한 경우 에러 토스트를 띄우지 않기 위한 판별. */
+function isUserCancelled(error: unknown): boolean {
+  return (
+    error instanceof Error &&
+    "code" in error &&
+    (error as { code?: string }).code === "USER_CANCELLED"
+  );
+}
+
 interface LoginProps {
   onBack: () => void;
   onGoogleLogin?: (result: SocialLoginResult) => void;
-  onAppleLogin?: () => void;
+  onAppleLogin?: (result: SocialLoginResult) => void;
   titleLines?: [string, string];
   googleLabel?: string;
   showAppleLogin?: boolean;
@@ -24,18 +33,49 @@ function Login({
   googleLabel = "Google로 계속하기",
   showAppleLogin = false,
 }: LoginProps) {
-  const { loginWithGoogle } = useAuth();
+  const { loginWithGoogle, loginWithApple } = useAuth();
   const { showToast } = useToast();
 
-  const handleGoogleCredential = async (idToken: string) => {
+  const handleGoogleLogin = async () => {
     try {
-      const result = await loginWithGoogle({ identityToken: idToken });
-      onGoogleLogin?.(result);
+      const { result } = await SocialLogin.login({
+        provider: "google",
+        options: { scopes: ["email", "profile"] },
+      });
+      const idToken = result.responseType === "online" ? result.idToken : null;
+      console.log("[SocialLogin] Google idToken:", idToken);
+      if (!idToken) throw new Error("Google idToken을 받지 못했어요.");
+
+      const authResult = await loginWithGoogle({ identityToken: idToken });
+      onGoogleLogin?.(authResult);
     } catch (error) {
+      if (isUserCancelled(error)) return;
       showToast(
         error instanceof ApiError
           ? error.message
           : "구글 로그인에 실패했어요. 다시 시도해주세요.",
+      );
+    }
+  };
+
+  const handleAppleLogin = async () => {
+    try {
+      const { result } = await SocialLogin.login({
+        provider: "apple",
+        options: { scopes: ["email", "name"] },
+      });
+      const idToken = result.idToken;
+      console.log("[SocialLogin] Apple idToken:", idToken);
+      if (!idToken) throw new Error("Apple idToken을 받지 못했어요.");
+
+      const authResult = await loginWithApple({ identityToken: idToken });
+      onAppleLogin?.(authResult);
+    } catch (error) {
+      if (isUserCancelled(error)) return;
+      showToast(
+        error instanceof ApiError
+          ? error.message
+          : "애플 로그인에 실패했어요. 다시 시도해주세요.",
       );
     }
   };
@@ -65,22 +105,20 @@ function Login({
       </div>
 
       <div className="relative flex w-full flex-col items-start gap-2.5">
-        <GoogleLoginButton className="w-full" onCredential={handleGoogleCredential}>
-          <button
-            type="button"
-            tabIndex={-1}
-            className="flex h-13 w-full items-center justify-center gap-[0.9375rem] rounded-[1.25rem] border border-[#ccced3] bg-white p-[0.9375rem]"
-          >
-            <img src={googleLogo} alt="" className="size-5" />
-            <span className="text-[1rem] font-medium text-[#0f0f0f]">
-              {googleLabel}
-            </span>
-          </button>
-        </GoogleLoginButton>
+        <button
+          type="button"
+          onClick={handleGoogleLogin}
+          className="flex h-13 w-full items-center justify-center gap-[0.9375rem] rounded-[1.25rem] border border-[#ccced3] bg-white p-[0.9375rem]"
+        >
+          <img src={googleLogo} alt="" className="size-5" />
+          <span className="text-[1rem] font-medium text-[#0f0f0f]">
+            {googleLabel}
+          </span>
+        </button>
         {showAppleLogin && (
           <button
             type="button"
-            onClick={onAppleLogin}
+            onClick={handleAppleLogin}
             className="flex h-13 w-full items-center justify-center gap-[0.9375rem] rounded-[1.25rem] border border-[#ccced3] bg-white p-[0.9375rem]"
           >
             <img src={appleLogo} alt="" className="size-5.5" />

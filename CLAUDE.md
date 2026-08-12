@@ -2,7 +2,7 @@
 
 - React + TypeScript + Vite
 - Tailwind CSS
-- Capacitor (모바일, 추후 연동 예정)
+- Capacitor (모바일, 연동 진행 중)
 
 ## 디자인
 
@@ -17,7 +17,8 @@
 
 ## 개발 주의사항
 
-- Capacitor는 웹 완성 후 붙일 예정. 지금은 관련 플러그인/코드를 추가하지 말되, 나중에 쉽게 씌울 수 있도록 구조(라우팅, 파일 접근 등)는 고려해서 구현할 것
+- Capacitor 연동 시작함 (네이티브 설정은 konnect-capacitor 레포에서 진행). 여기서는 관련 플러그인(@capacitor/core, @capgo/capacitor-social-login 등) 추가 및 초기화 코드 작성 가능. 플러그인 초기화 코드는 `src/lib/`에 모듈로 두고 `main.tsx`에서 앱 시작 시 한 번만 호출할 것
 - git commit은 한 줄로 간결하게
 - 페이지 이동은 hash router로 만들 것
 - API 연동 시 `docs/api/` 참고. 전체를 읽지 말고 작업 중인 도메인 파일 + `common.md`만 읽을 것
+- 주석은 한글로 작성할 것

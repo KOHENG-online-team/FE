@@ -57,8 +57,9 @@ function Onboarding8() {
           onGoogleLogin={(result) =>
             navigate(result.nextStep === "COMPLETE" ? "/home" : "/verify")
           }
-          // TODO: 애플 Client ID 준비되면 구글과 동일하게 실제 로그인으로 교체
-          onAppleLogin={() => navigate("/verify")}
+          onAppleLogin={(result) =>
+            navigate(result.nextStep === "COMPLETE" ? "/home" : "/verify")
+          }
           googleLabel="구글 로그인"
           titleLines={["지금 로그인하고", "유학생 커뮤니티를 이용해보세요"]}
           showAppleLogin
