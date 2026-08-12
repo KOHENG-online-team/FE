@@ -4,9 +4,11 @@ import ActionSheet from "../../components/ActionSheet";
 import chevronLeft from "../../assets/imgs/home/chevron-left.svg";
 import profileImg from "../../assets/imgs/home/profile.png";
 import countryImg from "../../assets/imgs/home/country.png";
+import { useAuth } from "../../context/AuthContext";
 
 function MyPage() {
   const [showMenu, setShowMenu] = useState(false);
+  const { user } = useAuth();
 
   return (
     <div className="relative w-full h-full bg-gray-10 overflow-hidden">
@@ -26,7 +28,9 @@ function MyPage() {
               className="absolute left-9 top-9 size-6 rounded-full"
             />
           </div>
-          <p className="text-[1rem] font-medium text-gray-80">Sofia Rossi</p>
+          <p className="text-[1rem] font-medium text-gray-80">
+            {user?.name || "이름 미설정"}
+          </p>
         </div>
         <button
           type="button"
@@ -45,7 +49,9 @@ function MyPage() {
         >
           <span className="text-[1.0625rem] text-black">국가/ 언어 선택</span>
           <span className="flex items-center gap-4">
-            <span className="text-[1.0625rem] text-black/60">나라이름</span>
+            <span className="text-[1.0625rem] text-black/60">
+              {user?.nationalityName || "국가 미선택"}
+            </span>
             <img
               src={chevronLeft}
               alt=""
