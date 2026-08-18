@@ -1,9 +1,47 @@
+import { useRef, useState, type ChangeEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import BackButton from "../../components/BackButton";
 import GlassButton from "../../components/GlassButton";
+import { useToast } from "../../components/ToastProvider";
+import { usersApi, ApiError } from "../../api";
+
+const EVIDENCE_TYPE = "ENROLLMENT_OR_ADMISSION_CERTIFICATE";
+const MAX_FILE_SIZE = 5 * 1024 * 1024;
 
 function SchoolVerify() {
   const navigate = useNavigate();
+  const { showToast } = useToast();
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [submitting, setSubmitting] = useState(false);
+
+  async function handleFileChange(e: ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      showToast("이미지 파일만 업로드할 수 있어요.");
+      return;
+    }
+    if (file.size > MAX_FILE_SIZE) {
+      showToast("이미지 용량은 5MB 이하여야 해요.");
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      await usersApi.submitStudentVerification(EVIDENCE_TYPE, file);
+      navigate("/verify-complete");
+    } catch (error) {
+      showToast(
+        error instanceof ApiError
+          ? error.message
+          : "업로드에 실패했어요. 다시 시도해주세요.",
+      );
+    } finally {
+      setSubmitting(false);
+    }
+  }
 
   return (
     <div className="absolute inset-0 z-30 bg-gray-10 overflow-hidden">
@@ -20,10 +58,17 @@ function SchoolVerify() {
         </div>
       </div>
 
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept="image/*"
+        className="hidden"
+        onChange={handleFileChange}
+      />
+
       <GlassButton
-        label="사진 업로드 하기"
-        // TODO: 실제 사진 업로드/학교 인증 연동으로 교체. 백엔드 연동 전까지 임시로 완료 화면으로 이동시킴
-        onClick={() => navigate("/verify-complete")}
+        label={submitting ? "업로드 중..." : "사진 업로드 하기"}
+        onClick={() => !submitting && fileInputRef.current?.click()}
         className="absolute left-4 right-4 bottom-12 h-12"
       />
     </div>
