@@ -4,6 +4,7 @@ import BackButton from "../../components/BackButton";
 import GlassButton from "../../components/GlassButton";
 import ActionSheet from "../../components/ActionSheet";
 import { useToast } from "../../components/ToastProvider";
+import { useAuth } from "../../context/AuthContext";
 import moreIcon from "../../assets/imgs/community/more.svg";
 import heartIcon from "../../assets/imgs/community/heart.svg";
 import commentIcon from "../../assets/imgs/community/comment.svg";
@@ -18,6 +19,7 @@ function CommunityPostDetail() {
   const [commentBody, setCommentBody] = useState("");
   const [showMenu, setShowMenu] = useState(false);
   const { showToast } = useToast();
+  const { user } = useAuth();
 
   useEffect(() => {
     if (!id) return;
@@ -46,11 +48,20 @@ function CommunityPostDetail() {
         body: commentBody.trim(),
       });
       setCommentBody("");
-      setPost((prev) =>
-        prev
-          ? { ...prev, comments: [...prev.comments, mapApiCommentToUi(created)] }
-          : prev,
-      );
+      // 작성 응답에는 author가 없음(조회 시에만 포함) - 로그인한 내 정보로 채워서 반영
+      if (user) {
+        setPost((prev) =>
+          prev
+            ? {
+                ...prev,
+                comments: [
+                  ...prev.comments,
+                  mapApiCommentToUi({ ...created, author: user }),
+                ],
+              }
+            : prev,
+        );
+      }
     } catch (error) {
       showToast(
         error instanceof ApiError
