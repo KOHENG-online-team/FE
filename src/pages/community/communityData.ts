@@ -7,6 +7,7 @@ import type { PublicUser } from "../../api/types";
 
 export interface Comment {
   id: string;
+  authorId: string;
   author: { name: string; avatar: string; nationalityCode: string | null };
   timestamp: string;
   body: string;
@@ -15,6 +16,7 @@ export interface Comment {
 
 export interface CommunityPost {
   id: string;
+  authorId: string;
   author: { name: string; avatar: string; nationalityCode: string | null };
   timestamp: string;
   title: string;
@@ -80,6 +82,7 @@ function mapAuthor(author: PublicUser): CommunityPost["author"] {
 export function mapApiCommentToUi(comment: ApiCommunityComment): Comment {
   return {
     id: comment.id,
+    authorId: comment.authorId,
     author: mapAuthor(comment.author),
     timestamp: formatTimestamp(comment.createdAt),
     body: comment.body,
@@ -91,6 +94,7 @@ export function mapApiCommentToUi(comment: ApiCommunityComment): Comment {
 export function mapApiPostToUi(post: ApiCommunityPost): CommunityPost {
   return {
     id: post.id,
+    authorId: post.authorId,
     author: mapAuthor(post.author),
     timestamp: formatTimestamp(post.createdAt),
     title: post.title,

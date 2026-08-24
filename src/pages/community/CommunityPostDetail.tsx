@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { Navigate, useParams } from "react-router-dom";
+import { Navigate, useNavigate, useParams } from "react-router-dom";
 import BackButton from "../../components/BackButton";
 import GlassButton from "../../components/GlassButton";
 import ActionSheet from "../../components/ActionSheet";
+import Alert from "../../components/Alert";
 import CountryFlag from "../../components/CountryFlag";
 import { useToast } from "../../components/ToastProvider";
 import { useAuth } from "../../context/AuthContext";
@@ -19,8 +20,14 @@ function CommunityPostDetail() {
   const [notFound, setNotFound] = useState(false);
   const [commentBody, setCommentBody] = useState("");
   const [showMenu, setShowMenu] = useState(false);
+  const [showDeletePostConfirm, setShowDeletePostConfirm] = useState(false);
+  const [deletingCommentId, setDeletingCommentId] = useState<string | null>(null);
+  // API 응답에 "내가 좋아요 눌렀는지" 필드가 없어서 세션 내에서만 추적 - 새로고침하면 초기화됨
+  const [liked, setLiked] = useState(false);
   const { showToast } = useToast();
   const { user } = useAuth();
+  const navigate = useNavigate();
+  const isOwnPost = !!user && user.id === post?.authorId;
 
   useEffect(() => {
     if (!id) return;
@@ -72,6 +79,69 @@ function CommunityPostDetail() {
     }
   };
 
+  const handleToggleLike = async () => {
+    if (!post) return;
+    const wasLiked = liked;
+
+    // 낙관적으로 먼저 반영
+    setLiked(!wasLiked);
+    setPost((prev) =>
+      prev ? { ...prev, likes: prev.likes + (wasLiked ? -1 : 1) } : prev,
+    );
+
+    try {
+      const result = wasLiked
+        ? await communityApi.unlikeCommunityPost(post.id)
+        : await communityApi.likeCommunityPost(post.id);
+      setLiked(result.liked);
+      setPost((prev) => (prev ? { ...prev, likes: result.likeCount } : prev));
+    } catch (error) {
+      // 실패 시 되돌리기
+      setLiked(wasLiked);
+      setPost((prev) =>
+        prev ? { ...prev, likes: prev.likes + (wasLiked ? 1 : -1) } : prev,
+      );
+      showToast(
+        error instanceof ApiError
+          ? error.message
+          : "좋아요 처리에 실패했어요. 다시 시도해주세요.",
+      );
+    }
+  };
+
+  const handleDeletePost = async () => {
+    if (!post) return;
+    setShowDeletePostConfirm(false);
+    try {
+      await communityApi.deleteCommunityPost(post.id);
+      navigate("/home/community");
+    } catch (error) {
+      showToast(
+        error instanceof ApiError
+          ? error.message
+          : "게시글 삭제에 실패했어요. 다시 시도해주세요.",
+      );
+    }
+  };
+
+  const handleDeleteComment = async (commentId: string) => {
+    setDeletingCommentId(null);
+    try {
+      await communityApi.deleteCommunityComment(commentId);
+      setPost((prev) =>
+        prev
+          ? { ...prev, comments: prev.comments.filter((c) => c.id !== commentId) }
+          : prev,
+      );
+    } catch (error) {
+      showToast(
+        error instanceof ApiError
+          ? error.message
+          : "댓글 삭제에 실패했어요. 다시 시도해주세요.",
+      );
+    }
+  };
+
   if (notFound) {
     return <Navigate to="/home/community" replace />;
   }
@@ -82,121 +152,160 @@ function CommunityPostDetail() {
 
   return (
     <div className="relative w-full h-full bg-gray-10 overflow-hidden">
-      <BackButton className="absolute left-4 top-13.75" />
+      <BackButton className="absolute z-10 left-4 top-13.75" />
       <button
         type="button"
         onClick={() => setShowMenu(true)}
-        className="absolute right-4 top-13.75 flex items-center justify-center size-10"
+        className="absolute z-10 right-4 top-13.75 flex items-center justify-center size-10"
       >
         <img src={moreIcon} alt="더보기" className="size-6" />
       </button>
 
-      <div className="absolute left-4 top-31.75 w-89.5 flex flex-col gap-6">
-        <div className="flex h-10 items-center justify-between w-full">
-          <div className="flex gap-1 items-center">
-            <div className="relative shrink-0 size-10">
-              <img
-                src={post.author.avatar}
-                alt=""
-                className="absolute inset-0 size-full rounded-full object-cover"
-              />
-              <CountryFlag
-                nationalityCode={post.author.nationalityCode}
-                size={20}
-                className="absolute left-6.5 top-5"
-              />
+      <div
+        className="absolute inset-x-0 top-0 bottom-26.5 pt-31.75 pb-8 flex flex-col items-center overflow-y-auto overflow-x-clip"
+        style={{
+          WebkitMaskImage:
+            "linear-gradient(to bottom, transparent 0, black 1.25rem)",
+          maskImage:
+            "linear-gradient(to bottom, transparent 0, black 1.25rem)",
+        }}
+      >
+        <div className="w-89.5 shrink-0 flex flex-col gap-6">
+          <div className="flex h-10 items-center justify-between w-full">
+            <div className="flex gap-2 items-center">
+              <div className="relative shrink-0 size-10">
+                <img
+                  src={post.author.avatar}
+                  alt=""
+                  className="absolute inset-0 size-full rounded-full object-cover"
+                />
+                <CountryFlag
+                  nationalityCode={post.author.nationalityCode}
+                  size={20}
+                  className="absolute left-6.5 top-5"
+                />
+              </div>
+              <p className="text-[0.875rem] font-medium text-gray-80">
+                {post.author.name}
+              </p>
             </div>
-            <p className="text-[0.875rem] font-medium text-gray-80">
-              {post.author.name}
+            <p className="text-[0.75rem] font-normal text-gray-70">
+              {post.timestamp}
             </p>
           </div>
-          <p className="text-[0.75rem] font-normal text-gray-70">
-            {post.timestamp}
-          </p>
-        </div>
 
-        <div className="flex flex-col gap-1 items-start w-full">
-          <p className="text-[1rem] font-bold leading-5 text-gray-90 w-full">
-            {post.title}
-          </p>
-          <p className="text-[0.875rem] leading-normal font-normal text-gray-80 w-full">
-            {post.body}
-          </p>
-        </div>
-
-        <div className="flex gap-4 items-center">
-          <div className="flex gap-1 items-center">
-            <img src={heartIcon} alt="" className="size-5" />
-            <p className="text-[0.875rem] font-medium text-gray-60">
-              {post.likes}
+          <div className="flex flex-col gap-1 items-start w-full">
+            <p className="text-[1rem] font-bold leading-5 text-gray-90 w-full">
+              {post.title}
+            </p>
+            <p className="text-[0.875rem] leading-normal font-normal text-gray-80 w-full">
+              {post.body}
             </p>
           </div>
-          <div className="flex gap-1 items-center">
-            <img src={commentIcon} alt="" className="size-5" />
-            <p className="text-[0.875rem] font-medium text-gray-60">
-              {post.comments.length}
-            </p>
+
+          <div className="flex gap-4 items-center">
+            <button
+              type="button"
+              onClick={handleToggleLike}
+              className="flex gap-1 items-center"
+            >
+              <svg width="20" height="20" viewBox="0 0 16 16" fill="none">
+                <path
+                  fillRule="evenodd"
+                  clipRule="evenodd"
+                  d="M7.99542 3.42387C6.66249 1.8656 4.43979 1.44643 2.76975 2.87334C1.09971 4.30025 0.864601 6.686 2.17609 8.3736C3.2665 9.77673 6.56647 12.7361 7.64802 13.6939C7.76902 13.8011 7.82955 13.8546 7.90009 13.8757C7.96169 13.8941 8.02909 13.8941 8.09069 13.8757C8.16122 13.8546 8.22175 13.8011 8.34275 13.6939C9.42429 12.7361 12.7243 9.77673 13.8147 8.3736C15.1262 6.686 14.9198 4.28525 13.221 2.87334C11.5223 1.46144 9.32829 1.8656 7.99542 3.42387Z"
+                  fill={liked ? "#ff3b30" : "none"}
+                  stroke={liked ? "#ff3b30" : "#737B87"}
+                  strokeWidth="1.33333"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              <p
+                className={`text-[0.875rem] font-medium ${liked ? "text-[#ff3b30]" : "text-gray-60"}`}
+              >
+                {post.likes}
+              </p>
+            </button>
+            <div className="flex gap-1 items-center">
+              <img src={commentIcon} alt="" className="size-5" />
+              <p className="text-[0.875rem] font-medium text-gray-60">
+                {post.comments.length}
+              </p>
+            </div>
           </div>
         </div>
-      </div>
 
-      {post.comments.length === 0 ? (
-        <div className="absolute left-1/2 -translate-x-1/2 top-121.75 flex flex-col gap-4 items-center">
-          <p className="text-[1rem] font-medium text-gray-80 text-center whitespace-nowrap">
-            가장먼저 댓글을 남겨보세요!
-          </p>
-          <GlassButton
-            label="댓글 남기기"
-            className="h-10 px-5"
-            onClick={() =>
-              document.getElementById("comment-input")?.focus()
-            }
-          />
-        </div>
-      ) : (
-        <>
-          <div className="absolute inset-x-0 top-112.75 h-3 bg-gray-30" />
-          <div className="absolute left-4 top-121.75 w-89.5 flex flex-col gap-6">
-            {post.comments.map((comment) => (
-              <div key={comment.id} className="flex flex-col gap-2 items-start w-full">
-                <div className="flex flex-col gap-1 items-start w-full">
-                  <div className="flex items-center justify-between w-full">
-                    <div className="flex gap-1 items-center">
-                      <div className="relative shrink-0 size-8">
-                        <img
-                          src={comment.author.avatar}
-                          alt=""
-                          className="absolute inset-0 size-full rounded-full object-cover"
-                        />
-                        <CountryFlag
-                          nationalityCode={comment.author.nationalityCode}
-                          size={16}
-                          className="absolute left-5.25 top-4"
-                        />
+        {post.comments.length === 0 ? (
+          <div className="mt-9 shrink-0 flex flex-col gap-4 items-center">
+            <p className="text-[1rem] font-medium text-gray-80 text-center whitespace-nowrap">
+              가장먼저 댓글을 남겨보세요!
+            </p>
+            <GlassButton
+              label="댓글 남기기"
+              className="h-10 px-5"
+              onClick={() =>
+                document.getElementById("comment-input")?.focus()
+              }
+            />
+          </div>
+        ) : (
+          <>
+            <div className="w-full h-3 mt-9 shrink-0 bg-gray-30" />
+            <div className="w-89.5 mt-6 shrink-0 flex flex-col gap-6">
+              {post.comments.map((comment) => (
+                <div key={comment.id} className="flex flex-col gap-2 items-start w-full">
+                  <div className="flex flex-col gap-1 items-start w-full">
+                    <div className="flex items-center justify-between w-full">
+                      <div className="flex gap-2 items-center">
+                        <div className="relative shrink-0 size-8">
+                          <img
+                            src={comment.author.avatar}
+                            alt=""
+                            className="absolute inset-0 size-full rounded-full object-cover"
+                          />
+                          <CountryFlag
+                            nationalityCode={comment.author.nationalityCode}
+                            size={16}
+                            className="absolute left-5.25 top-4"
+                          />
+                        </div>
+                        <p className="text-[0.875rem] font-medium text-gray-80">
+                          {comment.author.name}
+                        </p>
                       </div>
-                      <p className="text-[0.875rem] font-medium text-gray-80">
-                        {comment.author.name}
-                      </p>
+                      <div className="flex gap-2 items-center">
+                        <p className="text-[0.75rem] font-normal text-gray-70">
+                          {comment.timestamp}
+                        </p>
+                        {user && user.id === comment.authorId && (
+                          <button
+                            type="button"
+                            onClick={() => setDeletingCommentId(comment.id)}
+                            className="text-[0.75rem] font-normal text-gray-70 underline"
+                          >
+                            삭제
+                          </button>
+                        )}
+                      </div>
                     </div>
-                    <p className="text-[0.75rem] font-normal text-gray-70">
-                      {comment.timestamp}
+                    <p className="text-[0.875rem] leading-normal font-normal text-gray-80 w-full">
+                      {comment.body}
                     </p>
                   </div>
-                  <p className="text-[0.875rem] leading-normal font-normal text-gray-80 w-full">
-                    {comment.body}
-                  </p>
+                  {/* TODO: 댓글 좋아요 API 연동 - 백엔드에 댓글 좋아요 엔드포인트/likeCount 필드 자체가 없어 항상 0, 클릭 불가 */}
+                  <div className="flex gap-1 items-center">
+                    <img src={heartIcon} alt="" className="size-5" />
+                    <p className="text-[0.875rem] font-medium text-gray-60">
+                      {comment.likes}
+                    </p>
+                  </div>
                 </div>
-                <div className="flex gap-1 items-center">
-                  <img src={heartIcon} alt="" className="size-5" />
-                  <p className="text-[0.875rem] font-medium text-gray-60">
-                    {comment.likes}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </>
-      )}
+              ))}
+            </div>
+          </>
+        )}
+      </div>
 
       <div className="absolute inset-x-0 bottom-0 h-26.5 bg-white/60 backdrop-blur flex flex-col justify-end items-center pt-5 pb-12 px-4">
         <div
@@ -229,20 +338,91 @@ function CommunityPostDetail() {
           />
           <ActionSheet
             instant
+            buttons={
+              isOwnPost
+                ? [
+                    {
+                      label: "삭제하기",
+                      variant: "destructive",
+                      onClick: () => {
+                        setShowMenu(false);
+                        setShowDeletePostConfirm(true);
+                      },
+                    },
+                    {
+                      label: "취소",
+                      variant: "default",
+                      onClick: () => setShowMenu(false),
+                    },
+                  ]
+                : [
+                    {
+                      label: "신고하기",
+                      variant: "destructive",
+                      // TODO: 게시글 신고 기능 연동
+                      onClick: () => {
+                        setShowMenu(false);
+                        showToast("신고가 완료되었어요");
+                      },
+                    },
+                    {
+                      label: "취소",
+                      variant: "default",
+                      onClick: () => setShowMenu(false),
+                    },
+                  ]
+            }
+          />
+        </>
+      )}
+
+      {showDeletePostConfirm && (
+        <>
+          <button
+            type="button"
+            aria-label="닫기"
+            onClick={() => setShowDeletePostConfirm(false)}
+            className="absolute inset-0"
+          />
+          <Alert
+            title="게시글을 삭제할까요?"
+            description="삭제하면 복구할 수 없어요"
             buttons={[
               {
-                label: "신고하기",
-                variant: "destructive",
-                // TODO: 게시글 신고 기능 연동
-                onClick: () => {
-                  setShowMenu(false);
-                  showToast("신고가 완료되었어요");
-                },
+                label: "삭제하기",
+                variant: "neutral",
+                onClick: handleDeletePost,
               },
               {
                 label: "취소",
-                variant: "default",
-                onClick: () => setShowMenu(false),
+                variant: "primary",
+                onClick: () => setShowDeletePostConfirm(false),
+              },
+            ]}
+          />
+        </>
+      )}
+
+      {deletingCommentId && (
+        <>
+          <button
+            type="button"
+            aria-label="닫기"
+            onClick={() => setDeletingCommentId(null)}
+            className="absolute inset-0"
+          />
+          <Alert
+            title="댓글을 삭제할까요?"
+            buttons={[
+              {
+                label: "삭제하기",
+                variant: "neutral",
+                onClick: () => handleDeleteComment(deletingCommentId),
+              },
+              {
+                label: "취소",
+                variant: "primary",
+                onClick: () => setDeletingCommentId(null),
               },
             ]}
           />

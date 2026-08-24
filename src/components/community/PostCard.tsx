@@ -24,7 +24,7 @@ function PostCard({
     >
       <div className="flex flex-col gap-2.5 items-start w-full">
         <div className="flex items-center justify-between w-full">
-          <div className="flex gap-1 items-center">
+          <div className="flex gap-2 items-center">
             <div className="relative shrink-0 size-10">
               <img
                 src={author.avatar}
