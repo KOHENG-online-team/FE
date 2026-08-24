@@ -1,7 +1,11 @@
+import type { ReactNode } from "react";
+
 interface ActionSheetButton {
   label: string;
   onClick?: () => void;
   variant?: "primary" | "default" | "destructive";
+  /** 지정하면 버튼 대신 이 내용을 같은 자리에 렌더링 (예: 닉네임 인라인 편집 input) */
+  renderCustom?: () => ReactNode;
 }
 
 interface ActionSheetProps {
@@ -35,17 +39,23 @@ function ActionSheet({
             : undefined
       }
     >
-      {buttons.map((btn, i) => (
-        <button
-          key={i}
-          onClick={btn.onClick}
-          className={`h-[3rem] w-full rounded-full bg-[rgba(120,120,128,0.16)] text-[1.0625rem] font-medium ${
-            buttonTextColor[btn.variant ?? "default"]
-          }`}
-        >
-          {btn.label}
-        </button>
-      ))}
+      {buttons.map((btn, i) =>
+        btn.renderCustom ? (
+          <div key={i} className="h-[3rem] w-full">
+            {btn.renderCustom()}
+          </div>
+        ) : (
+          <button
+            key={i}
+            onClick={btn.onClick}
+            className={`h-[3rem] w-full rounded-full bg-[rgba(120,120,128,0.16)] text-[1.0625rem] font-medium ${
+              buttonTextColor[btn.variant ?? "default"]
+            }`}
+          >
+            {btn.label}
+          </button>
+        ),
+      )}
     </div>
   );
 }

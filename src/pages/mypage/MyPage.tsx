@@ -1,18 +1,25 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { Camera, CameraResultType, CameraSource } from "@capacitor/camera";
 import BackButton from "../../components/BackButton";
 import ActionSheet from "../../components/ActionSheet";
 import Alert from "../../components/Alert";
 import CountryFlag from "../../components/CountryFlag";
+import { useToast } from "../../components/ToastProvider";
 import chevronLeft from "../../assets/imgs/home/chevron-left.svg";
 import profileImg from "../../assets/imgs/home/profile.png";
 import { useAuth } from "../../context/AuthContext";
+import { usersApi, ApiError } from "../../api";
 
 function MyPage() {
   const [showMenu, setShowMenu] = useState(false);
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
   const [showWithdrawConfirm, setShowWithdrawConfirm] = useState(false);
-  const { user, logout } = useAuth();
+  const [editingNickname, setEditingNickname] = useState(false);
+  const [nicknameInput, setNicknameInput] = useState("");
+  const [previewPhoto, setPreviewPhoto] = useState<string | null>(null);
+  const { user, logout, refreshUser } = useAuth();
+  const { showToast } = useToast();
   const navigate = useNavigate();
 
   const handleLogout = () => {
@@ -25,6 +32,42 @@ function MyPage() {
     setShowWithdrawConfirm(false);
   };
 
+  // TODO: 프로필 사진 업로드 API 연동 (백엔드에 프로필 사진 저장 엔드포인트 아직 없어 미리보기만 반영)
+  const handlePhotoUpload = async () => {
+    setShowMenu(false);
+    try {
+      const photo = await Camera.getPhoto({
+        resultType: CameraResultType.Uri,
+        source: CameraSource.Photos, // 카메라 선택지 없이 바로 앨범으로 이동
+        quality: 90,
+      });
+      if (photo.webPath) setPreviewPhoto(photo.webPath);
+    } catch {
+      // 사용자가 선택을 취소한 경우 - 에러로 취급하지 않음
+    }
+  };
+
+  const closeMenu = () => {
+    setShowMenu(false);
+    setEditingNickname(false);
+  };
+
+  const handleSaveNickname = async () => {
+    setEditingNickname(false);
+    const trimmed = nicknameInput.trim();
+    if (!trimmed || trimmed === user?.name) return;
+    try {
+      await usersApi.updateProfile({ name: trimmed });
+      await refreshUser();
+    } catch (error) {
+      showToast(
+        error instanceof ApiError
+          ? error.message
+          : "닉네임 변경에 실패했어요. 다시 시도해주세요.",
+      );
+    }
+  };
+
   return (
     <div className="relative w-full h-full bg-gray-10 overflow-hidden">
       <BackButton className="absolute left-4 top-13.75" />
@@ -33,7 +76,7 @@ function MyPage() {
         <div className="flex gap-4 items-center">
           <div className="relative shrink-0 size-15">
             <img
-              src={profileImg}
+              src={previewPhoto ?? profileImg}
               alt=""
               className="absolute inset-0 size-full rounded-full object-cover"
             />
@@ -152,7 +195,7 @@ function MyPage() {
           <button
             type="button"
             aria-label="닫기"
-            onClick={() => setShowMenu(false)}
+            onClick={closeMenu}
             className="absolute inset-0"
           />
           <ActionSheet
@@ -161,19 +204,37 @@ function MyPage() {
               {
                 label: "사진 업로드",
                 variant: "default",
-                // TODO: 프로필 사진 업로드 기능 연동
-                onClick: () => setShowMenu(false),
+                onClick: handlePhotoUpload,
               },
-              {
-                label: "닉네임 변경",
-                variant: "default",
-                // TODO: 닉네임 변경 화면 연동
-                onClick: () => setShowMenu(false),
-              },
+              editingNickname
+                ? {
+                    label: "닉네임 변경",
+                    renderCustom: () => (
+                      <input
+                        autoFocus
+                        value={nicknameInput}
+                        onChange={(e) => setNicknameInput(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") e.currentTarget.blur();
+                        }}
+                        onBlur={handleSaveNickname}
+                        placeholder="닉네임을 입력해주세요"
+                        className="h-[3rem] w-full rounded-full bg-[rgba(120,120,128,0.16)] text-[1.0625rem] font-medium text-black text-center px-4 outline-none"
+                      />
+                    ),
+                  }
+                : {
+                    label: "닉네임 변경",
+                    variant: "default",
+                    onClick: () => {
+                      setNicknameInput(user?.name ?? "");
+                      setEditingNickname(true);
+                    },
+                  },
               {
                 label: "취소",
                 variant: "destructive",
-                onClick: () => setShowMenu(false),
+                onClick: closeMenu,
               },
             ]}
           />
