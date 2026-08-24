@@ -26,7 +26,8 @@ function Community() {
       })
       // 사용자에게는 노출하지 않고 개발자 확인용으로만 콘솔에 기록
       .catch((error) => {
-        if (!cancelled) console.error("[Community] getCommunityPosts 실패", error);
+        if (!cancelled)
+          console.error("[Community] getCommunityPosts 실패", error);
       });
 
     return () => {
@@ -36,9 +37,7 @@ function Community() {
 
   // API에 인기순 정렬 파라미터가 없어서 받아온 목록을 프론트에서 정렬
   const communityPosts =
-    sort === "popular"
-      ? [...posts].sort((a, b) => b.likes - a.likes)
-      : posts;
+    sort === "popular" ? [...posts].sort((a, b) => b.likes - a.likes) : posts;
 
   return (
     <div className="relative isolate w-full h-full bg-white overflow-hidden">
@@ -55,8 +54,10 @@ function Community() {
         <button
           type="button"
           onClick={() => setSort("latest")}
-          className={`px-2.5 py-2 rounded-xl text-[0.875rem] font-bold ${
-            sort === "latest" ? "bg-gray-90 text-white" : "bg-gray-20 text-gray-50"
+          className={`px-2.5 py-1.5 rounded-xl text-[0.875rem] font-bold ${
+            sort === "latest"
+              ? "bg-gray-90 text-white"
+              : "bg-gray-20 text-gray-50"
           }`}
         >
           최신순
@@ -64,8 +65,10 @@ function Community() {
         <button
           type="button"
           onClick={() => setSort("popular")}
-          className={`px-2.5 py-2 rounded-xl text-[0.875rem] font-bold ${
-            sort === "popular" ? "bg-gray-90 text-white" : "bg-gray-20 text-gray-50"
+          className={`px-2.5 py-1.5 rounded-xl text-[0.875rem] font-bold ${
+            sort === "popular"
+              ? "bg-gray-90 text-white"
+              : "bg-gray-20 text-gray-50"
           }`}
         >
           인기순
@@ -77,8 +80,7 @@ function Community() {
         style={{
           WebkitMaskImage:
             "linear-gradient(to bottom, transparent 0, black 1.25rem)",
-          maskImage:
-            "linear-gradient(to bottom, transparent 0, black 1.25rem)",
+          maskImage: "linear-gradient(to bottom, transparent 0, black 1.25rem)",
         }}
       >
         {communityPosts.map((post) => (
