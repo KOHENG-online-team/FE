@@ -5,12 +5,20 @@ import HomeHeader from "../../components/home/HomeHeader";
 import MonthlyMeetups from "./MonthlyMeetups";
 import EmptyMonthState from "./EmptyMonthState";
 import AttendedMonthState from "./AttendedMonthState";
-import { CURRENT_MONTH, mapApiMeetupToCard, monthlyAttendance, type Meetup } from "./homeData";
-import { homeApi } from "../../api";
+import {
+  CURRENT_MONTH,
+  mapApiMeetupToCard,
+  mapMonthlyFriendToAttendee,
+  type Meetup,
+} from "./homeData";
+import { homeApi, friendsApi } from "../../api";
+import type { GetMonthlyFriendsResponse } from "../../api/friends";
 
 function Home() {
   const [selectedMonth, setSelectedMonth] = useState(CURRENT_MONTH);
   const [meetups, setMeetups] = useState<Meetup[]>([]);
+  const [monthlyFriends, setMonthlyFriends] =
+    useState<GetMonthlyFriendsResponse | null>(null);
   const monthRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const navigate = useNavigate();
 
@@ -32,6 +40,28 @@ function Home() {
       cancelled = true;
     };
   }, []);
+
+  useEffect(() => {
+    if (selectedMonth === CURRENT_MONTH) return;
+
+    let cancelled = false;
+    setMonthlyFriends(null);
+
+    // 화면에 연도 선택 UI가 없어 항상 현재 연도 기준으로 조회
+    friendsApi
+      .getMonthlyFriends(new Date().getFullYear(), parseInt(selectedMonth, 10))
+      .then((res) => {
+        if (!cancelled) setMonthlyFriends(res);
+      })
+      // 사용자에게는 노출하지 않고 개발자 확인용으로만 콘솔에 기록
+      .catch((error) => {
+        if (!cancelled) console.error("[Home] getMonthlyFriends 실패", error);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedMonth]);
 
   return (
     <div className="relative isolate w-full h-full bg-white overflow-hidden">
@@ -58,10 +88,16 @@ function Home() {
             meetups={meetups}
             onSelectMeetup={(meetup) => navigate(`/home/meetup/${meetup.id}`)}
           />
-        ) : monthlyAttendance[selectedMonth] ? (
+        ) : !monthlyFriends ? null : monthlyFriends.newFriendCount > 0 ||
+          monthlyFriends.reunitedFriendCount > 0 ? (
           <AttendedMonthState
             month={selectedMonth}
-            {...monthlyAttendance[selectedMonth]}
+            newFriends={monthlyFriends.newFriendCount}
+            reconnectedFriends={monthlyFriends.reunitedFriendCount}
+            attendees={[
+              ...monthlyFriends.newFriends,
+              ...monthlyFriends.reunitedFriends,
+            ].map(mapMonthlyFriendToAttendee)}
           />
         ) : (
           <EmptyMonthState

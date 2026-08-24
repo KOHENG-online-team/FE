@@ -8,4 +8,5 @@ export * as communityApi from "./community";
 export * as applicationsApi from "./applications";
 export * as countriesApi from "./countries";
 export * as homeApi from "./home";
+export * as friendsApi from "./friends";
 export * from "./types";
