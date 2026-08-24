@@ -42,8 +42,6 @@ function Home() {
   }, []);
 
   useEffect(() => {
-    if (selectedMonth === CURRENT_MONTH) return;
-
     let cancelled = false;
     setMonthlyFriends(null);
 
@@ -86,6 +84,8 @@ function Home() {
         {selectedMonth === CURRENT_MONTH ? (
           <MonthlyMeetups
             meetups={meetups}
+            newFriendCount={monthlyFriends?.newFriendCount}
+            reunitedFriendCount={monthlyFriends?.reunitedFriendCount}
             onSelectMeetup={(meetup) => navigate(`/home/meetup/${meetup.id}`)}
           />
         ) : !monthlyFriends ? null : monthlyFriends.newFriendCount > 0 ||

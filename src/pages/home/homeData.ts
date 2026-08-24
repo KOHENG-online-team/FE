@@ -61,7 +61,7 @@ export interface Meetup {
   week: number;
   image: string;
   tint: string;
-  badge: { variant: "open" | "upcoming"; label: string };
+  badge: { variant: "open" | "upcoming" | "closed"; label: string };
   title: string;
   button: { label: string; variant: "primary" | "secondary" };
   detail?: MeetupDetail;
@@ -113,14 +113,22 @@ function getWeekOfMonth(startsAt: string): number {
   return Math.ceil(new Date(startsAt).getDate() / 7);
 }
 
-function getBadge(canApply: boolean): Meetup["badge"] {
+// 모임 시작 시각이 지났는지. canApply는 정원 마감 등 다른 이유로도 false가 되므로
+// "모집완료" 판단은 시작 시각 기준으로 따로 확인해야 함
+function isPastMeetup(startsAt: string): boolean {
+  return new Date(startsAt).getTime() < Date.now();
+}
+
+function getBadge(canApply: boolean, isPast: boolean): Meetup["badge"] {
+  if (isPast) return { variant: "closed", label: "모집완료" };
   // 정원 마감 상태는 없어서 신청 가능 여부만으로 모집중/모집예정 구분
   return canApply
     ? { variant: "open", label: "모집중" }
     : { variant: "upcoming", label: "모집예정" };
 }
 
-function getButton(canApply: boolean): Meetup["button"] {
+function getButton(canApply: boolean, isPast: boolean): Meetup["button"] {
+  if (isPast) return { label: "모집완료", variant: "secondary" };
   return canApply
     ? { label: "참가 신청하기", variant: "primary" }
     : { label: "오픈 알림 받기", variant: "secondary" };
@@ -144,6 +152,7 @@ function formatPrice(priceAmount: number, currency: string): string {
 /** 홈/모임 상세 API 응답을 화면용 Meetup 카드 데이터로 변환 */
 export function mapApiMeetupToCard(meetup: ApiMeetup, index: number): Meetup {
   const bodyLines = meetup.description ? meetup.description.split("\n") : [];
+  const isPast = isPastMeetup(meetup.startsAt);
 
   return {
     id: meetup.id,
@@ -151,9 +160,9 @@ export function mapApiMeetupToCard(meetup: ApiMeetup, index: number): Meetup {
     // TODO: 기본 이미지 - API imageUrl 없을 때 임시 플레이스홀더
     image: meetup.imageUrl || week1Img,
     tint: getTint(index),
-    badge: getBadge(meetup.canApply),
+    badge: getBadge(meetup.canApply, isPast),
     title: meetup.title,
-    button: getButton(meetup.canApply),
+    button: getButton(meetup.canApply, isPast),
     detail: {
       intro: bodyLines,
       host: {
