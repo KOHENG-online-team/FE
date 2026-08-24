@@ -3,9 +3,9 @@ import { useNavigate } from "react-router-dom";
 import BackButton from "../../components/BackButton";
 import ActionSheet from "../../components/ActionSheet";
 import Alert from "../../components/Alert";
+import CountryFlag from "../../components/CountryFlag";
 import chevronLeft from "../../assets/imgs/home/chevron-left.svg";
 import profileImg from "../../assets/imgs/home/profile.png";
-import countryImg from "../../assets/imgs/home/country.png";
 import { useAuth } from "../../context/AuthContext";
 
 function MyPage() {
@@ -37,10 +37,10 @@ function MyPage() {
               alt=""
               className="absolute inset-0 size-full rounded-full object-cover"
             />
-            <img
-              src={countryImg}
-              alt=""
-              className="absolute left-9 top-9 size-6 rounded-full"
+            <CountryFlag
+              nationalityCode={user?.nationalityCode ?? null}
+              size={24}
+              className="absolute left-9 top-9"
             />
           </div>
           <p className="text-[1rem] font-medium text-gray-80">
@@ -59,7 +59,7 @@ function MyPage() {
       <div className="absolute left-4 top-59.5 w-89.5 flex flex-col items-center bg-white rounded-[1.625rem] overflow-hidden">
         <button
           type="button"
-          // TODO: 국가/언어 선택 화면 연동
+          onClick={() => navigate("/mypage/country")}
           className="flex h-13 items-center justify-between w-full px-4"
         >
           <span className="text-[1.0625rem] text-black">국가/ 언어 선택</span>

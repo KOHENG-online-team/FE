@@ -13,7 +13,7 @@ export const CURRENT_MONTH = `${new Date().getMonth() + 1}월`;
 export interface Attendee {
   name: string;
   avatar: string;
-  flag: string;
+  nationalityCode: string | null;
 }
 
 export interface MonthlyAttendance {
@@ -30,17 +30,17 @@ export interface MonthlyAttendance {
 //     attendees: Array.from({ length: 4 }, () => ({
 //       name: "Sofia Rossi",
 //       avatar: profileImg,
-//       flag: countryImg,
+//       nationalityCode: "IT",
 //     })),
 //   },
 // };
 
-// TODO: 아바타/국기 이미지 - API v1에는 프로필 사진이 없고 nationalityCode→국기 아이콘 매핑도 아직 없어서 플레이스홀더로 대체
+// TODO: 프로필 사진 - API v1에는 프로필 사진이 없어 플레이스홀더로 대체
 export function mapMonthlyFriendToAttendee(friend: MonthlyFriend): Attendee {
   return {
     name: friend.name ?? "이름 미설정",
     avatar: profileImg,
-    flag: countryImg,
+    nationalityCode: friend.nationalityCode,
   };
 }
 

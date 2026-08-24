@@ -1,5 +1,6 @@
 import heartIcon from "../../assets/imgs/community/heart.svg";
 import commentIcon from "../../assets/imgs/community/comment.svg";
+import CountryFlag from "../CountryFlag";
 import type { CommunityPost } from "../../pages/community/communityData";
 
 interface PostCardProps extends CommunityPost {
@@ -30,10 +31,10 @@ function PostCard({
                 alt=""
                 className="absolute inset-0 size-full rounded-full object-cover"
               />
-              <img
-                src={author.flag}
-                alt=""
-                className="absolute left-6.5 top-5 size-5 rounded-full"
+              <CountryFlag
+                nationalityCode={author.nationalityCode}
+                size={20}
+                className="absolute left-6.5 top-5"
               />
             </div>
             <p className="text-[0.875rem] font-medium text-gray-80">

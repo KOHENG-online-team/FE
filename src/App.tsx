@@ -27,6 +27,7 @@ const loadCommunityPostDetail = () =>
   import("./pages/community/CommunityPostDetail");
 const loadCommunityWrite = () => import("./pages/community/CommunityWrite");
 const loadMyPage = () => import("./pages/mypage/MyPage");
+const loadCountrySelect = () => import("./pages/mypage/CountrySelect");
 const loadSchoolVerify = () => import("./pages/login/SchoolVerify");
 const loadSchoolVerifyComplete = () =>
   import("./pages/login/SchoolVerifyComplete");
@@ -45,6 +46,7 @@ const Community = lazy(loadCommunity);
 const CommunityPostDetail = lazy(loadCommunityPostDetail);
 const CommunityWrite = lazy(loadCommunityWrite);
 const MyPage = lazy(loadMyPage);
+const CountrySelect = lazy(loadCountrySelect);
 const SchoolVerify = lazy(loadSchoolVerify);
 const SchoolVerifyComplete = lazy(loadSchoolVerifyComplete);
 
@@ -143,6 +145,7 @@ function App() {
                     element={<CommunityPostDetail />}
                   />
                   <Route path="/mypage" element={<MyPage />} />
+                  <Route path="/mypage/country" element={<CountrySelect />} />
                   <Route path="/verify" element={<SchoolVerify />} />
                   <Route
                     path="/verify-complete"

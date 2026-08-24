@@ -1,5 +1,4 @@
 import profileImg from "../../assets/imgs/home/profile.png";
-import countryImg from "../../assets/imgs/home/country.png";
 import type {
   CommunityPost as ApiCommunityPost,
   CommunityComment as ApiCommunityComment,
@@ -8,7 +7,7 @@ import type { PublicUser } from "../../api/types";
 
 export interface Comment {
   id: string;
-  author: { name: string; avatar: string; flag: string };
+  author: { name: string; avatar: string; nationalityCode: string | null };
   timestamp: string;
   body: string;
   likes: number;
@@ -16,7 +15,7 @@ export interface Comment {
 
 export interface CommunityPost {
   id: string;
-  author: { name: string; avatar: string; flag: string };
+  author: { name: string; avatar: string; nationalityCode: string | null };
   timestamp: string;
   title: string;
   body: string;
@@ -28,7 +27,7 @@ export interface CommunityPost {
 // export const communityPosts: CommunityPost[] = [
 //   {
 //     id: 1,
-//     author: { name: "Sofia Rossi", avatar: profileImg, flag: countryImg },
+//     author: { name: "Sofia Rossi", avatar: profileImg, nationalityCode: "IT" },
 //     timestamp: "8/4 12:23",
 //     title: "제목 위치입니다",
 //     body: [
@@ -37,13 +36,13 @@ export interface CommunityPost {
 //     likes: 0,
 //     comments: [
 //       {
-//         author: { name: "Sofia Rossi", avatar: profileImg, flag: countryImg },
+//         author: { name: "Sofia Rossi", avatar: profileImg, nationalityCode: "IT" },
 //         timestamp: "8/4 12:23",
 //         body: "댓글내용이 보여집니다.",
 //         likes: 0,
 //       },
 //       {
-//         author: { name: "Sofia Rossi", avatar: profileImg, flag: countryImg },
+//         author: { name: "Sofia Rossi", avatar: profileImg, nationalityCode: "IT" },
 //         timestamp: "8/4 12:23",
 //         body: "댓글내용이 보여집니다.",
 //         likes: 0,
@@ -52,7 +51,7 @@ export interface CommunityPost {
 //   },
 //   {
 //     id: 2,
-//     author: { name: "Sofia Rossi", avatar: profileImg, flag: countryImg },
+//     author: { name: "Sofia Rossi", avatar: profileImg, nationalityCode: "IT" },
 //     timestamp: "8/4 12:23",
 //     title: "제목 위치입니다",
 //     body: ["두 번째 더미 게시글입니다."],
@@ -69,12 +68,12 @@ function formatTimestamp(iso: string): string {
   return `${d.getMonth() + 1}/${d.getDate()} ${hh}:${mm}`;
 }
 
-// TODO: PublicUser에 프로필/국기 이미지 필드가 없어서 전부 같은 플레이스홀더 사용 중
+// TODO: 프로필 사진 - PublicUser에 프로필 사진 필드가 없어서 플레이스홀더 사용 중
 function mapAuthor(author: PublicUser): CommunityPost["author"] {
   return {
     name: author.name ?? "익명",
     avatar: profileImg,
-    flag: countryImg,
+    nationalityCode: author.nationalityCode,
   };
 }
 

@@ -3,6 +3,7 @@ import { Navigate, useParams } from "react-router-dom";
 import BackButton from "../../components/BackButton";
 import GlassButton from "../../components/GlassButton";
 import ActionSheet from "../../components/ActionSheet";
+import CountryFlag from "../../components/CountryFlag";
 import { useToast } from "../../components/ToastProvider";
 import { useAuth } from "../../context/AuthContext";
 import moreIcon from "../../assets/imgs/community/more.svg";
@@ -99,10 +100,10 @@ function CommunityPostDetail() {
                 alt=""
                 className="absolute inset-0 size-full rounded-full object-cover"
               />
-              <img
-                src={post.author.flag}
-                alt=""
-                className="absolute left-6.5 top-5 size-5 rounded-full"
+              <CountryFlag
+                nationalityCode={post.author.nationalityCode}
+                size={20}
+                className="absolute left-6.5 top-5"
               />
             </div>
             <p className="text-[0.875rem] font-medium text-gray-80">
@@ -167,10 +168,10 @@ function CommunityPostDetail() {
                           alt=""
                           className="absolute inset-0 size-full rounded-full object-cover"
                         />
-                        <img
-                          src={comment.author.flag}
-                          alt=""
-                          className="absolute left-5.25 top-4 size-4 rounded-full"
+                        <CountryFlag
+                          nationalityCode={comment.author.nationalityCode}
+                          size={16}
+                          className="absolute left-5.25 top-4"
                         />
                       </div>
                       <p className="text-[0.875rem] font-medium text-gray-80">

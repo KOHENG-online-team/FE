@@ -1,4 +1,5 @@
 import type { Attendee } from "./homeData";
+import CountryFlag from "../../components/CountryFlag";
 
 interface AttendedMonthStateProps {
   month: string;
@@ -36,10 +37,10 @@ function AttendedMonthState({
                 alt=""
                 className="absolute inset-0 size-full rounded-full object-cover"
               />
-              <img
-                src={attendee.flag}
-                alt=""
-                className="absolute left-9.25 top-7 size-6 rounded-full"
+              <CountryFlag
+                nationalityCode={attendee.nationalityCode}
+                size={24}
+                className="absolute left-9.25 top-7"
               />
             </div>
             <p className="text-[0.9375rem] leading-5 font-medium text-gray-80">
