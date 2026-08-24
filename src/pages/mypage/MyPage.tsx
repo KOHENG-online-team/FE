@@ -1,6 +1,8 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import BackButton from "../../components/BackButton";
 import ActionSheet from "../../components/ActionSheet";
+import Alert from "../../components/Alert";
 import chevronLeft from "../../assets/imgs/home/chevron-left.svg";
 import profileImg from "../../assets/imgs/home/profile.png";
 import countryImg from "../../assets/imgs/home/country.png";
@@ -8,7 +10,20 @@ import { useAuth } from "../../context/AuthContext";
 
 function MyPage() {
   const [showMenu, setShowMenu] = useState(false);
-  const { user } = useAuth();
+  const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
+  const [showWithdrawConfirm, setShowWithdrawConfirm] = useState(false);
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    logout();
+    navigate("/onboarding/1");
+  };
+
+  // TODO: 회원 탈퇴 API 연동 (docs/api에 탈퇴 엔드포인트 아직 없음)
+  const handleWithdraw = () => {
+    setShowWithdrawConfirm(false);
+  };
 
   return (
     <div className="relative w-full h-full bg-gray-10 overflow-hidden">
@@ -59,20 +74,78 @@ function MyPage() {
             />
           </span>
         </button>
-        <div className="h-px w-full bg-[#e6e6e6]" />
+      </div>
+
+      <div className="absolute left-4 top-191.5 w-89.5 flex items-center justify-between">
         <button
           type="button"
-          // TODO: 내 모임 목록 화면 연동
-          className="flex h-13 items-center justify-between w-full px-4"
+          onClick={() => setShowWithdrawConfirm(true)}
+          className="flex h-10 w-35 items-center justify-center p-2.5"
         >
-          <span className="text-[1.0625rem] text-black">내 모임</span>
-          <img
-            src={chevronLeft}
-            alt=""
-            className="size-3.5 -scale-x-100 opacity-30"
-          />
+          <span className="text-[0.875rem] text-gray-60">탈퇴하기</span>
+        </button>
+        <div className="h-3 w-0.5 bg-gray-40" />
+        <button
+          type="button"
+          onClick={() => setShowLogoutConfirm(true)}
+          className="flex h-10 w-35 items-center justify-center p-2.5"
+        >
+          <span className="text-[0.875rem] text-gray-60">로그아웃</span>
         </button>
       </div>
+
+      {showLogoutConfirm && (
+        <>
+          <button
+            type="button"
+            aria-label="닫기"
+            onClick={() => setShowLogoutConfirm(false)}
+            className="absolute inset-0"
+          />
+          <Alert
+            title="로그아웃을 하시겠어요?"
+            buttons={[
+              {
+                label: "취소",
+                variant: "neutral",
+                onClick: () => setShowLogoutConfirm(false),
+              },
+              {
+                label: "로그아웃하기",
+                variant: "primary",
+                onClick: handleLogout,
+              },
+            ]}
+          />
+        </>
+      )}
+
+      {showWithdrawConfirm && (
+        <>
+          <button
+            type="button"
+            aria-label="닫기"
+            onClick={() => setShowWithdrawConfirm(false)}
+            className="absolute inset-0"
+          />
+          <Alert
+            title="탈퇴를 하시겠어요?"
+            description="탈퇴 시 계정 정보 및 데이터가 삭제되어 복구가 불가해요"
+            buttons={[
+              {
+                label: "탈퇴하기",
+                variant: "neutral",
+                onClick: handleWithdraw,
+              },
+              {
+                label: "더 쓸게요",
+                variant: "primary",
+                onClick: () => setShowWithdrawConfirm(false),
+              },
+            ]}
+          />
+        </>
+      )}
 
       {showMenu && (
         <>
