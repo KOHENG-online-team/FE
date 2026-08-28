@@ -97,6 +97,7 @@ export interface PublicUser {
   id: string;
   email: string;
   name: string | null;
+  profileImageUrl: string | null;
   nationalityCode: string | null;
   nationalityName: string | null;
   schoolName: string | null;

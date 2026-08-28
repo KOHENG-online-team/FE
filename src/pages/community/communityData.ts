@@ -70,11 +70,10 @@ function formatTimestamp(iso: string): string {
   return `${d.getMonth() + 1}/${d.getDate()} ${hh}:${mm}`;
 }
 
-// TODO: 프로필 사진 - PublicUser에 프로필 사진 필드가 없어서 플레이스홀더 사용 중
 function mapAuthor(author: PublicUser): CommunityPost["author"] {
   return {
     name: author.name ?? "익명",
-    avatar: profileImg,
+    avatar: author.profileImageUrl ?? profileImg,
     nationalityCode: author.nationalityCode,
   };
 }
