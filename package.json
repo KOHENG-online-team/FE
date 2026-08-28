@@ -10,7 +10,6 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@capacitor/camera": "^8.2.3",
     "@capacitor/core": "^8.5.0",
     "@capgo/capacitor-social-login": "^8.4.0",
     "flag-icons": "^7.5.0",

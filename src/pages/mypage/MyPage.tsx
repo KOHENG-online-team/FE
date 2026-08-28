@@ -1,6 +1,5 @@
-import { useState } from "react";
+import { useRef, useState, type ChangeEvent } from "react";
 import { useNavigate } from "react-router-dom";
-import { Camera, CameraResultType, CameraSource } from "@capacitor/camera";
 import BackButton from "../../components/BackButton";
 import ActionSheet from "../../components/ActionSheet";
 import Alert from "../../components/Alert";
@@ -18,6 +17,7 @@ function MyPage() {
   const [editingNickname, setEditingNickname] = useState(false);
   const [nicknameInput, setNicknameInput] = useState("");
   const [previewPhoto, setPreviewPhoto] = useState<string | null>(null);
+  const photoInputRef = useRef<HTMLInputElement>(null);
   const { user, logout, refreshUser } = useAuth();
   const { showToast } = useToast();
   const navigate = useNavigate();
@@ -43,29 +43,23 @@ function MyPage() {
     }
   };
 
-  const handlePhotoUpload = async () => {
+  const handlePhotoUpload = () => {
     setShowMenu(false);
+    photoInputRef.current?.click();
+  };
+
+  const handlePhotoChange = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+
+    const previewUrl = URL.createObjectURL(file);
+    setPreviewPhoto(previewUrl);
+
     try {
-      const photo = await Camera.getPhoto({
-        resultType: CameraResultType.Uri,
-        source: CameraSource.Photos, // 카메라 선택지 없이 바로 앨범으로 이동
-        quality: 90,
-      });
-      if (!photo.webPath) return;
-
-      setPreviewPhoto(photo.webPath);
-
-      const blob = await (await fetch(photo.webPath)).blob();
-      const file = new File(
-        [blob],
-        `profile.${photo.format}`,
-        { type: blob.type || `image/${photo.format}` },
-      );
       await usersApi.uploadProfileImage(file);
       await refreshUser();
-      setPreviewPhoto(null);
     } catch (error) {
-      setPreviewPhoto(null);
       if (error instanceof ApiError) {
         showToast(
           error.status === 400
@@ -75,7 +69,9 @@ function MyPage() {
               : "업로드에 실패했습니다.",
         );
       }
-      // 사용자가 앨범 선택을 취소한 경우는 에러로 취급하지 않음
+    } finally {
+      URL.revokeObjectURL(previewUrl);
+      setPreviewPhoto(null);
     }
   };
 
@@ -98,6 +94,14 @@ function MyPage() {
 
   return (
     <div className="relative w-full h-full bg-gray-10 overflow-hidden">
+      <input
+        ref={photoInputRef}
+        type="file"
+        accept="image/*"
+        className="hidden"
+        onChange={handlePhotoChange}
+      />
+
       <BackButton className="absolute left-4 top-13.75" />
 
       <div className="absolute left-4 top-36.25 w-89.5 flex items-center justify-between">
