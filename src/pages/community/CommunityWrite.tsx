@@ -21,13 +21,17 @@ function CommunityWrite() {
     try {
       await communityApi.createCommunityPost({ title: title.trim(), body });
       navigate("/home/community");
-      showToast("작성이 완료되었어요");
+      showToast("작성이 완료되었습니다.");
     } catch (error) {
-      showToast(
-        error instanceof ApiError
-          ? error.message
-          : "작성에 실패했어요. 다시 시도해주세요.",
-      );
+      let message = "작성에 실패했습니다.";
+      if (error instanceof ApiError) {
+        if (error.code === "SCHOOL_VERIFICATION_REQUIRED") {
+          message = "학교 인증이 필요합니다.";
+        } else if (error.code === "PROFILE_INCOMPLETE") {
+          message = "프로필을 먼저 완성해주세요.";
+        }
+      }
+      showToast(message);
     } finally {
       setSubmitting(false);
     }

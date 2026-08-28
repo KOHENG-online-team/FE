@@ -27,12 +27,22 @@ function MyPage() {
     navigate("/onboarding/1");
   };
 
-  // TODO: 회원 탈퇴 API 연동 (docs/api에 탈퇴 엔드포인트 아직 없음)
-  const handleWithdraw = () => {
+  const handleWithdraw = async () => {
     setShowWithdrawConfirm(false);
+    try {
+      await usersApi.deleteAccount();
+      logout();
+      navigate("/onboarding/1");
+    } catch (error) {
+      showToast(
+        error instanceof ApiError &&
+          error.code === "ADMIN_ACCOUNT_DELETION_NOT_ALLOWED"
+          ? "운영자 계정은 탈퇴할 수 없습니다."
+          : "탈퇴에 실패했습니다.",
+      );
+    }
   };
 
-  // TODO: 프로필 사진 업로드 API 연동 (백엔드에 프로필 사진 저장 엔드포인트 아직 없어 미리보기만 반영)
   const handlePhotoUpload = async () => {
     setShowMenu(false);
     try {
@@ -41,9 +51,31 @@ function MyPage() {
         source: CameraSource.Photos, // 카메라 선택지 없이 바로 앨범으로 이동
         quality: 90,
       });
-      if (photo.webPath) setPreviewPhoto(photo.webPath);
-    } catch {
-      // 사용자가 선택을 취소한 경우 - 에러로 취급하지 않음
+      if (!photo.webPath) return;
+
+      setPreviewPhoto(photo.webPath);
+
+      const blob = await (await fetch(photo.webPath)).blob();
+      const file = new File(
+        [blob],
+        `profile.${photo.format}`,
+        { type: blob.type || `image/${photo.format}` },
+      );
+      await usersApi.uploadProfileImage(file);
+      await refreshUser();
+      setPreviewPhoto(null);
+    } catch (error) {
+      setPreviewPhoto(null);
+      if (error instanceof ApiError) {
+        showToast(
+          error.status === 400
+            ? "JPEG, PNG, WebP 형식의 이미지만 업로드할 수 있습니다."
+            : error.status === 413
+              ? "이미지 용량이 너무 큽니다."
+              : "업로드에 실패했습니다.",
+        );
+      }
+      // 사용자가 앨범 선택을 취소한 경우는 에러로 취급하지 않음
     }
   };
 
@@ -59,12 +91,8 @@ function MyPage() {
     try {
       await usersApi.updateProfile({ name: trimmed });
       await refreshUser();
-    } catch (error) {
-      showToast(
-        error instanceof ApiError
-          ? error.message
-          : "닉네임 변경에 실패했어요. 다시 시도해주세요.",
-      );
+    } catch {
+      showToast("닉네임 변경에 실패했습니다.");
     }
   };
 
@@ -76,7 +104,7 @@ function MyPage() {
         <div className="flex gap-4 items-center">
           <div className="relative shrink-0 size-15">
             <img
-              src={previewPhoto ?? profileImg}
+              src={previewPhoto ?? user?.profileImageUrl ?? profileImg}
               alt=""
               className="absolute inset-0 size-full rounded-full object-cover"
             />

@@ -14,6 +14,19 @@ import commentIcon from "../../assets/imgs/community/comment.svg";
 import { mapApiCommentToUi, mapApiPostToUi, type CommunityPost } from "./communityData";
 import { communityApi, ApiError } from "../../api";
 
+function getFeatureLockedMessage(
+  error: unknown,
+  fallback: string,
+  notFoundMessage: string,
+): string {
+  if (error instanceof ApiError) {
+    if (error.code === "SCHOOL_VERIFICATION_REQUIRED") return "학교 인증이 필요합니다.";
+    if (error.code === "PROFILE_INCOMPLETE") return "프로필을 먼저 완성해주세요.";
+    if (error.status === 404) return notFoundMessage;
+  }
+  return fallback;
+}
+
 function CommunityPostDetail() {
   const { id } = useParams();
   const [post, setPost] = useState<CommunityPost | null>(null);
@@ -72,9 +85,11 @@ function CommunityPostDetail() {
       }
     } catch (error) {
       showToast(
-        error instanceof ApiError
-          ? error.message
-          : "댓글 작성에 실패했어요. 다시 시도해주세요.",
+        getFeatureLockedMessage(
+          error,
+          "댓글 작성에 실패했습니다.",
+          "게시글을 찾을 수 없습니다.",
+        ),
       );
     }
   };
@@ -102,9 +117,11 @@ function CommunityPostDetail() {
         prev ? { ...prev, likes: prev.likes + (wasLiked ? 1 : -1) } : prev,
       );
       showToast(
-        error instanceof ApiError
-          ? error.message
-          : "좋아요 처리에 실패했어요. 다시 시도해주세요.",
+        getFeatureLockedMessage(
+          error,
+          "좋아요 처리에 실패했습니다.",
+          "게시글을 찾을 수 없습니다.",
+        ),
       );
     }
   };
@@ -116,11 +133,15 @@ function CommunityPostDetail() {
       await communityApi.deleteCommunityPost(post.id);
       navigate("/home/community");
     } catch (error) {
-      showToast(
-        error instanceof ApiError
-          ? error.message
-          : "게시글 삭제에 실패했어요. 다시 시도해주세요.",
-      );
+      let message = "게시글 삭제에 실패했습니다.";
+      if (error instanceof ApiError) {
+        if (error.status === 403) {
+          message = "본인 게시글만 삭제할 수 있습니다.";
+        } else if (error.status === 404) {
+          message = "게시글을 찾을 수 없습니다.";
+        }
+      }
+      showToast(message);
     }
   };
 
@@ -134,11 +155,15 @@ function CommunityPostDetail() {
           : prev,
       );
     } catch (error) {
-      showToast(
-        error instanceof ApiError
-          ? error.message
-          : "댓글 삭제에 실패했어요. 다시 시도해주세요.",
-      );
+      let message = "댓글 삭제에 실패했습니다.";
+      if (error instanceof ApiError) {
+        if (error.status === 403) {
+          message = "본인 댓글만 삭제할 수 있습니다.";
+        } else if (error.status === 404) {
+          message = "댓글을 찾을 수 없습니다.";
+        }
+      }
+      showToast(message);
     }
   };
 
@@ -362,7 +387,7 @@ function CommunityPostDetail() {
                       // TODO: 게시글 신고 기능 연동
                       onClick: () => {
                         setShowMenu(false);
-                        showToast("신고가 완료되었어요");
+                        showToast("신고가 완료되었습니다.");
                       },
                     },
                     {

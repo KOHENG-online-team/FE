@@ -59,6 +59,19 @@ export function updateProfile(
   return request("/users/me", { method: "PATCH", body: input });
 }
 
+export function uploadProfileImage(image: File): Promise<PublicUser> {
+  const formData = new FormData();
+  formData.append("image", image);
+  return request("/users/me/profile-image", {
+    method: "PATCH",
+    body: formData,
+  });
+}
+
+export function deleteAccount(): Promise<{ deleted: boolean }> {
+  return request("/users/me", { method: "DELETE" });
+}
+
 export function replaceContactMethods(
   contactMethods: ContactMethodInput[],
 ): Promise<PublicUser> {

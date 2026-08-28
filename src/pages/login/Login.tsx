@@ -51,9 +51,9 @@ function Login({
     } catch (error) {
       if (isUserCancelled(error)) return;
       showToast(
-        error instanceof ApiError
-          ? error.message
-          : "구글 로그인에 실패했어요. 다시 시도해주세요.",
+        error instanceof ApiError && error.status === 409
+          ? "이미 다른 계정에 연결된 소셜 계정입니다."
+          : "구글 로그인에 실패했습니다.",
       );
     }
   };
@@ -73,9 +73,9 @@ function Login({
     } catch (error) {
       if (isUserCancelled(error)) return;
       showToast(
-        error instanceof ApiError
-          ? error.message
-          : "애플 로그인에 실패했어요. 다시 시도해주세요.",
+        error instanceof ApiError && error.status === 409
+          ? "이미 다른 계정에 연결된 소셜 계정입니다."
+          : "애플 로그인에 실패했습니다.",
       );
     }
   };

@@ -20,11 +20,11 @@ function SchoolVerify() {
     if (!file) return;
 
     if (!file.type.startsWith("image/")) {
-      showToast("이미지 파일만 업로드할 수 있어요.");
+      showToast("이미지 파일만 업로드할 수 있습니다.");
       return;
     }
     if (file.size > MAX_FILE_SIZE) {
-      showToast("이미지 용량은 5MB 이하여야 해요.");
+      showToast("이미지 용량은 5MB 이하여야 합니다.");
       return;
     }
 
@@ -33,11 +33,19 @@ function SchoolVerify() {
       await usersApi.submitStudentVerification(EVIDENCE_TYPE, file);
       navigate("/verify-complete");
     } catch (error) {
-      showToast(
-        error instanceof ApiError
-          ? error.message
-          : "업로드에 실패했어요. 다시 시도해주세요.",
-      );
+      let message = "업로드에 실패했습니다.";
+      if (error instanceof ApiError) {
+        if (error.code === "STUDENT_VERIFICATION_ALREADY_PENDING") {
+          message = "이미 학교 인증 승인 대기 중입니다.";
+        } else if (error.code === "STUDENT_VERIFICATION_ALREADY_APPROVED") {
+          message = "이미 학교 인증이 완료되었습니다.";
+        } else if (error.status === 400) {
+          message = "이미지 파일만 업로드할 수 있습니다.";
+        } else if (error.status === 413) {
+          message = "이미지 용량은 5MB 이하여야 합니다.";
+        }
+      }
+      showToast(message);
     } finally {
       setSubmitting(false);
     }

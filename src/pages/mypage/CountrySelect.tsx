@@ -31,7 +31,7 @@ function CountrySelect() {
       .catch((error) => {
         if (!cancelled) {
           console.error("[CountrySelect] getCountries 실패", error);
-          showToast("국가 목록을 불러오지 못했어요");
+          showToast("국가 목록을 불러오지 못했습니다.");
         }
       });
 
@@ -50,11 +50,15 @@ function CountrySelect() {
       await refreshUser();
       navigate(-1);
     } catch (error) {
-      showToast(
-        error instanceof ApiError
-          ? error.message
-          : "저장에 실패했어요. 다시 시도해주세요.",
-      );
+      let message = "저장에 실패했습니다.";
+      if (error instanceof ApiError) {
+        if (error.status === 400) {
+          message = "국가 정보가 올바르지 않습니다.";
+        } else if (error.status === 404) {
+          message = "사용자 정보를 찾을 수 없습니다.";
+        }
+      }
+      showToast(message);
     } finally {
       setSaving(false);
     }
