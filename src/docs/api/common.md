@@ -115,32 +115,33 @@ Nest 기본 예외 응답 형식입니다. `message`는 문자열 또는 문자�
 
 ### PublicUser
 
-| 필드                        | 타입                        | 설명                                |
-| --------------------------- | --------------------------- | ----------------------------------- |
-| `id`                        | uuid                        | 사용자 ID                           |
-| `email`                     | string                      | 이메일                              |
-| `name`                      | string \| null              | 이름/닉네임                         |
-| `nationalityCode`           | string \| null              | ISO 2자리 국적 코드                 |
-| `nationalityName`           | string \| null              | 영문 국적명                         |
-| `schoolName`                | string \| null              | 소속 학교                           |
-| `department`                | string \| null              | 학과                                |
-| `studentType`               | `StudentType` \| null       | 유학생/한국 학생                    |
-| `enrollmentStatus`          | `EnrollmentStatus` \| null  | 재학 구분                           |
-| `admissionYear`             | number \| null              | 입학 연도                           |
-| `admissionMonth`            | number \| null              | 입학 월                             |
-| `interestTags`              | string[]                    | 관심사                              |
-| `languages`                 | string[]                    | 사용/선택 언어                      |
-| `selectedLanguage`          | `AppLanguage`               | 앱 표시 언어                        |
-| `profileComplete`           | boolean                     | 필수 프로필 완료 여부               |
-| `nextStep`                  | `UserNextStep`              | 현재 사용자가 진행할 가입/인증 단계 |
-| `role`                      | `UserRole`                  | 권한                                |
-| `emailVerifiedAt`           | datetime \| null            | 이메일 인증 시각                    |
-| `studentVerificationStatus` | `StudentVerificationStatus` | 학교 인증 상태                      |
-| `schoolVerifiedAt`          | datetime \| null            | 학교 인증 완료 시각                 |
-| `contactMethods`            | `ContactMethod[]`           | 연락 수단                           |
-| `onboardingProfile`         | `OnboardingProfile` \| null | 온보딩 부가 정보                    |
-| `createdAt`                 | datetime                    | 가입 시각                           |
-| `updatedAt`                 | datetime                    | 수정 시각                           |
+| 필드                        | 타입                        | 설명                                     |
+| --------------------------- | --------------------------- | ---------------------------------------- |
+| `id`                        | uuid                        | 사용자 ID                                |
+| `email`                     | string                      | 이메일                                   |
+| `name`                      | string \| null              | 이름/닉네임                              |
+| `profileImageUrl`           | string \| null              | 프로필 이미지 공개 URL. 미설정 시 `null` |
+| `nationalityCode`           | string \| null              | ISO 2자리 국적 코드                      |
+| `nationalityName`           | string \| null              | 영문 국적명                              |
+| `schoolName`                | string \| null              | 소속 학교                                |
+| `department`                | string \| null              | 학과                                     |
+| `studentType`               | `StudentType` \| null       | 유학생/한국 학생                         |
+| `enrollmentStatus`          | `EnrollmentStatus` \| null  | 재학 구분                                |
+| `admissionYear`             | number \| null              | 입학 연도                                |
+| `admissionMonth`            | number \| null              | 입학 월                                  |
+| `interestTags`              | string[]                    | 관심사                                   |
+| `languages`                 | string[]                    | 사용/선택 언어                           |
+| `selectedLanguage`          | `AppLanguage`               | 앱 표시 언어                             |
+| `profileComplete`           | boolean                     | 필수 프로필 완료 여부                    |
+| `nextStep`                  | `UserNextStep`              | 현재 사용자가 진행할 가입/인증 단계      |
+| `role`                      | `UserRole`                  | 권한                                     |
+| `emailVerifiedAt`           | datetime \| null            | 이메일 인증 시각                         |
+| `studentVerificationStatus` | `StudentVerificationStatus` | 학교 인증 상태                           |
+| `schoolVerifiedAt`          | datetime \| null            | 학교 인증 완료 시각                      |
+| `contactMethods`            | `ContactMethod[]`           | 연락 수단                                |
+| `onboardingProfile`         | `OnboardingProfile` \| null | 온보딩 부가 정보                         |
+| `createdAt`                 | datetime                    | 가입 시각                                |
+| `updatedAt`                 | datetime                    | 수정 시각                                |
 
 ### ContactMethod
 

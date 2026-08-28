@@ -41,6 +41,60 @@ Body: `UpdateProfileDto`
 | `401`  | JWT 없음/만료/오류                               | 공통 에러         |
 | `404`  | 사용자 없음                                      | `User not found.` |
 
+### PATCH `/users/me/profile-image`
+
+내 프로필 이미지를 새로 등록하거나 기존 이미지를 교체합니다. 기존에 이 API로 올린 이미지는 교체 성공 후 스토리지에서 삭제됩니다.
+
+| 항목         | 값                        |
+| ------------ | ------------------------- |
+| Auth         | User Auth                 |
+| Content-Type | `multipart/form-data`     |
+| 파일 제한    | JPEG, PNG, WebP, 최대 5MB |
+
+Form Data:
+
+| 필드    | 타입   | 필수 | 설명             |
+| ------- | ------ | ---- | ---------------- |
+| `image` | binary | Y    | 새 프로필 이미지 |
+
+상태별 응답:
+
+| Status | 조건                    | 응답                                                                                         |
+| ------ | ----------------------- | -------------------------------------------------------------------------------------------- |
+| `200`  | 등록/교체 성공          | `profileImageUrl`이 갱신된 `PublicUser`                                                      |
+| `400`  | 파일 없음               | `Profile image is required.`                                                                 |
+| `400`  | 지원하지 않는 파일 형식 | `Only JPEG, PNG, and WebP images are allowed.`                                               |
+| `401`  | JWT 없음/만료/오류      | 공통 에러                                                                                    |
+| `404`  | 사용자 없음             | `User not found.`                                                                            |
+| `413`  | 이미지가 5MB를 초과     | 공통 에러                                                                                    |
+| `500`  | S3/R2 업로드 실패       | `{ code: "OBJECT_STORAGE_UPLOAD_FAILED", message: "Failed to upload object storage file." }` |
+| `503`  | S3/R2 설정 누락         | `{ code: "OBJECT_STORAGE_NOT_CONFIGURED", message: "Object storage is not configured." }`    |
+
+운영 성공 응답의 `profileImageUrl`은 `https://konnect-be-g0fc.onrender.com/media/profile-images/<fileName>` 형식의 만료되지 않는 URL입니다.
+
+### DELETE `/users/me/profile-image`
+
+내 프로필 이미지를 제거합니다. 이미지가 없어도 성공하며 멱등적으로 사용할 수 있습니다.
+
+| Status | 조건                            | 응답                                  |
+| ------ | ------------------------------- | ------------------------------------- |
+| `200`  | 삭제 성공 또는 기존 이미지 없음 | `profileImageUrl=null`인 `PublicUser` |
+| `401`  | JWT 없음/만료/오류              | 공통 에러                             |
+| `404`  | 사용자 없음                     | `User not found.`                     |
+
+### DELETE `/users/me`
+
+현재 계정을 soft delete 방식으로 탈퇴 처리합니다. 별도 Body는 없습니다. `users.deletedAt`이 기록되고 기존 이메일 로그인 정보와 소셜 계정 연결은 제거됩니다. 인증 요청, 모임 신청·출석, 접속 로그, 게시글·댓글·좋아요와 업로드 파일은 기존 사용자 ID에 보존됩니다. 성공 이후 기존 JWT와 로그인은 더 이상 사용할 수 없습니다.
+
+탈퇴 후 같은 이메일 또는 같은 Apple/Google 계정으로 다시 가입할 수 있습니다. 재가입 시 새로운 `userId`가 생성되며 과거 사용자 ID에 남은 데이터는 새 계정에 연결되지 않습니다.
+
+| Status | 조건               | 응답                                                                                                                          |
+| ------ | ------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| `200`  | 탈퇴 성공          | `{ "deleted": true }`                                                                                                         |
+| `401`  | JWT 없음/만료/오류 | 공통 에러                                                                                                                     |
+| `403`  | 운영자 계정        | `{ "code": "ADMIN_ACCOUNT_DELETION_NOT_ALLOWED", "message": "Administrator accounts cannot be deleted with this endpoint." }` |
+| `404`  | 사용자 없음        | `User not found.`                                                                                                             |
+
 ### PUT `/users/me/contact-methods`
 
 연락 수단 전체를 교체합니다. 기존 연락 수단은 삭제되고 요청값으로 대체됩니다.

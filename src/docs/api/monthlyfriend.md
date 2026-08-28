@@ -8,7 +8,7 @@
 | `name`              | string \| null | 이름                                                 |
 | `nationalityCode`   | string \| null | ISO 3166-1 alpha-2 국적 코드                         |
 | `nationalityName`   | string \| null | 국적명                                               |
-| `profileImageUrl`   | null           | v1에는 프로필 사진이 없어 항상 `null`                |
+| `profileImageUrl` | string \| null | 친구의 프로필 이미지 URL. 미설정 시 `null`  |
 | `firstMetAt`        | datetime       | 처음 함께 참석한 모임 시작 시각                      |
 | `lastMetAt`         | datetime       | 조회 월 말까지 마지막으로 함께 참석한 모임 시작 시각 |
 | `meetCount`         | number         | 조회 월 말까지 함께 참석한 고유 모임 수              |
