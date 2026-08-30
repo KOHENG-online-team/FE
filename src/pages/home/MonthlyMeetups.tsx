@@ -1,7 +1,8 @@
-import { CURRENT_MONTH, type Meetup } from "./homeData";
+import type { Meetup } from "./homeData";
 import MeetupCard from "../../components/home/MeetupCard";
 
 interface MonthlyMeetupsProps {
+  month: string;
   meetups: Meetup[];
   newFriendCount?: number;
   reunitedFriendCount?: number;
@@ -9,6 +10,7 @@ interface MonthlyMeetupsProps {
 }
 
 function MonthlyMeetups({
+  month,
   meetups,
   newFriendCount,
   reunitedFriendCount,
@@ -19,7 +21,7 @@ function MonthlyMeetups({
       {newFriendCount !== undefined && reunitedFriendCount !== undefined && (
         <div className="text-[1.5rem] leading-8.5 font-bold text-gray-100">
           <p>
-            <span className="text-gray-60">{CURRENT_MONTH}에 새로 만난 친구는 </span>
+            <span className="text-gray-60">{month}에 새로 만난 친구는 </span>
             <span>{newFriendCount}명,</span>
           </p>
           <p>
