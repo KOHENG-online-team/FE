@@ -1,8 +1,15 @@
+import { useState } from "react";
 import type { Meetup } from "../home/homeData";
 import MeetupInfoCards from "./MeetupInfoCards";
 // import Login from "../login/Login"; // 참가 신청 시 로그인 유도가 다시 필요해지면 복구
 import chevronLeft from "../../assets/imgs/home/chevron-left.svg";
-import { useAppliedMeetups } from "../home/AppliedMeetupsContext";
+import {
+  APPLICATION_STATUS_LABEL,
+  useAppliedMeetups,
+} from "../home/AppliedMeetupsContext";
+import { useAuth } from "../../context/AuthContext";
+import { useToast } from "../../components/ToastProvider";
+import { applicationsApi, ApiError } from "../../api";
 
 interface DetailProps {
   meetup: Meetup;
@@ -14,12 +21,45 @@ function Detail({ meetup, onBack }: DetailProps) {
   // 참가 신청 시 로그인 오버레이를 띄우던 부분. 지금은 임시로 꺼둠 — 되돌리려면
   // 아래 주석 처리된 useState/Login 관련 줄들과 "react"의 useState import를 복구할 것
   // const [showLogin, setShowLogin] = useState(false);
-  const { isApplied, applyToMeetup } = useAppliedMeetups();
-  const applied = isApplied(meetup.id);
+  const { getStatus, applyToMeetup } = useAppliedMeetups();
+  const { user } = useAuth();
+  const { showToast } = useToast();
+  const [isApplying, setIsApplying] = useState(false);
+  const status = getStatus(meetup.id);
+  const applied = status !== null;
 
-  const handleApply = () => {
-    applyToMeetup(meetup.id);
+  const handleApply = async () => {
     // setShowLogin(true); // 참가 신청과 함께 로그인을 다시 유도하고 싶으면 주석 해제
+    if (isApplying) return;
+    setIsApplying(true);
+    try {
+      // 입금자명 입력 모달 없이 계정 이름으로 자동 채움 (디자인 확정 전 임시)
+      await applicationsApi.createApplication({
+        meetupId: meetup.id,
+        depositorName: user?.name ?? "",
+      });
+      applyToMeetup(meetup.id);
+    } catch (error) {
+      if (error instanceof ApiError) {
+        if (error.code === "PROFILE_INCOMPLETE") {
+          showToast("프로필을 먼저 완성해주세요.");
+        } else if (error.code === "SCHOOL_VERIFICATION_REQUIRED") {
+          showToast("학교 인증을 먼저 완료해주세요.");
+        } else if (error.status === 409) {
+          showToast(
+            error.message === "This meetup is full."
+              ? "정원이 마감됐어요."
+              : "이미 신청한 모임이에요.",
+          );
+        } else {
+          showToast("신청에 실패했어요. 다시 시도해주세요.");
+        }
+      } else {
+        showToast("신청에 실패했어요. 다시 시도해주세요.");
+      }
+    } finally {
+      setIsApplying(false);
+    }
   };
 
   return (
@@ -66,7 +106,7 @@ function Detail({ meetup, onBack }: DetailProps) {
                 <p className="w-11.5">Week</p>
                 <p className="whitespace-nowrap">{meetup.week}</p>
               </div>
-              <p className="text-[1.875rem] text-center text-white/80 mix-blend-plus-darker">
+              <p className="text-[1.875rem] text-left text-white/80 mix-blend-plus-darker">
                 {meetup.title}
               </p>
             </div>
@@ -109,8 +149,8 @@ function Detail({ meetup, onBack }: DetailProps) {
           </button>
           <button
             type="button"
-            onClick={applied ? undefined : handleApply}
-            disabled={applied}
+            onClick={applied || isApplying ? undefined : handleApply}
+            disabled={applied || isApplying}
             className="relative isolate w-[13.5rem] h-[3rem] flex items-center justify-center gap-1 px-4 py-1.5 rounded-[62.5rem] overflow-hidden backdrop-blur-[20px] backdrop-saturate-180 text-[1.0625rem] font-medium"
             style={{ boxShadow: "0px 8px 40px 0px rgba(0,0,0,0.12)" }}
           >
@@ -120,9 +160,13 @@ function Detail({ meetup, onBack }: DetailProps) {
             <div className="absolute inset-0 bg-[#999999] mix-blend-overlay" />
             <div className="absolute inset-0 bg-[#0091ff] mix-blend-plus-darker" />
             <span
-              className={`relative leading-none text-white ${applied ? "opacity-60" : ""}`}
+              className={`relative leading-none text-white ${applied || isApplying ? "opacity-60" : ""}`}
             >
-              {applied ? "신청 완료" : "참가 신청하기"}
+              {status
+                ? APPLICATION_STATUS_LABEL[status]
+                : isApplying
+                  ? "신청 중..."
+                  : "참가 신청하기"}
             </span>
           </button>
         </div>
