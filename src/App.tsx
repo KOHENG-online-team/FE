@@ -1,4 +1,4 @@
-import { lazy, Suspense, startTransition, useEffect } from "react";
+import { lazy, Suspense, startTransition, useEffect, useRef } from "react";
 import {
   HashRouter,
   Routes,
@@ -80,6 +80,7 @@ function OnboardingRoute() {
   const step = Number(stepParam);
   const isValidStep =
     Number.isInteger(step) && step >= 1 && step <= TOTAL_ONBOARDING_STEPS;
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     if (!isValidStep) return;
@@ -87,6 +88,39 @@ function OnboardingRoute() {
       step === TOTAL_ONBOARDING_STEPS ? loadHome : onboardingLoaders[step];
     preload?.();
   }, [step, isValidStep]);
+
+  // iOS 프로덕션 빌드에서는 이 영상이 capacitor:// 로컬 스킴으로 서빙되는데,
+  // WKWebView가 이 스킴의 <video src> 스트리밍(Range 요청)을 제대로 처리 못 해
+  // 자동재생/인라인재생이 깨지는 알려진 버그가 있음
+  // (https://github.com/ionic-team/capacitor/issues/6790, #7258).
+  // fetch()로 영상을 통째로 받아 Blob URL로 바꿔서 우회.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    let objectUrl: string | null = null;
+    let cancelled = false;
+
+    fetch(bgVideo)
+      .then((res) => res.blob())
+      .then((blob) => {
+        if (cancelled) return;
+        objectUrl = URL.createObjectURL(blob);
+        video.src = objectUrl;
+        video.muted = true;
+        video.play()?.catch((error) => {
+          console.error("[OnboardingRoute] 배경 비디오 자동재생 실패", error);
+        });
+      })
+      .catch((error) => {
+        console.error("[OnboardingRoute] 배경 비디오 로드 실패", error);
+      });
+
+    return () => {
+      cancelled = true;
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
+  }, []);
 
   if (!isValidStep) {
     return <Navigate to="/onboarding/1" replace />;
@@ -104,12 +138,13 @@ function OnboardingRoute() {
   return (
     <>
       <video
+        ref={videoRef}
         className="absolute inset-0 w-full h-full object-cover"
-        src={bgVideo}
         autoPlay
         loop
         muted
         playsInline
+        webkit-playsinline="true"
       />
       <StepComponent onNext={goNext} />
     </>
