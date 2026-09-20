@@ -54,19 +54,28 @@ function Login({
   const { showToast } = useToast();
 
   const handleGoogleLogin = async () => {
+    // TODO: 실기기에서 콘솔을 못 봐서(Mac 없음) 각 단계를 토스트로 임시 노출.
+    // 어디서 멈추는지 확인되면 이 단계별 토스트는 전부 제거할 것
     try {
+      showToast("1/4 구글 로그인 시작", 4000);
       const { result } = await SocialLogin.login({
         provider: "google",
         options: { scopes: ["email", "profile"] },
       });
       const idToken = result.responseType === "online" ? result.idToken : null;
       console.log("[SocialLogin] Google idToken:", idToken);
+      showToast(`2/4 네이티브 로그인 완료 (idToken ${idToken ? "O" : "X"})`, 4000);
       if (!idToken) throw new Error("Google idToken을 받지 못했어요.");
 
       const authResult = await loginWithGoogle({ identityToken: idToken });
+      showToast("3/4 서버 로그인 완료", 4000);
       onGoogleLogin?.(authResult);
+      showToast("4/4 화면 이동 호출됨", 4000);
     } catch (error) {
-      if (isUserCancelled(error)) return;
+      if (isUserCancelled(error)) {
+        showToast(`취소로 판단돼 중단됨: ${getErrorDetail(error)}`, 5000);
+        return;
+      }
       // TODO: 원인 분석용 임시 문구. 이슈 해결되면 "구글 로그인에 실패했습니다."로 되돌릴 것
       showToast(
         error instanceof ApiError && error.status === 409
@@ -79,18 +88,25 @@ function Login({
 
   const handleAppleLogin = async () => {
     try {
+      showToast("1/4 애플 로그인 시작", 4000);
       const { result } = await SocialLogin.login({
         provider: "apple",
         options: { scopes: ["email", "name"] },
       });
       const idToken = result.idToken;
       console.log("[SocialLogin] Apple idToken:", idToken);
+      showToast(`2/4 네이티브 로그인 완료 (idToken ${idToken ? "O" : "X"})`, 4000);
       if (!idToken) throw new Error("Apple idToken을 받지 못했어요.");
 
       const authResult = await loginWithApple({ identityToken: idToken });
+      showToast("3/4 서버 로그인 완료", 4000);
       onAppleLogin?.(authResult);
+      showToast("4/4 화면 이동 호출됨", 4000);
     } catch (error) {
-      if (isUserCancelled(error)) return;
+      if (isUserCancelled(error)) {
+        showToast(`취소로 판단돼 중단됨: ${getErrorDetail(error)}`, 5000);
+        return;
+      }
       showToast(
         error instanceof ApiError && error.status === 409
           ? "이미 다른 계정에 연결된 소셜 계정입니다."
