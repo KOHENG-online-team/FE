@@ -16,6 +16,23 @@ function isUserCancelled(error: unknown): boolean {
   );
 }
 
+/**
+ * 에러 원인을 토스트에 그대로 노출하기 위해 code/status/message를 뽑아낸다.
+ * TODO: 소셜 로그인 이슈 분석용 임시 조치. 원인 파악 끝나면 구글/애플 토스트 모두
+ * 짧은 고정 문구로 되돌리고, 상세 원인은 로그로만 남길 것.
+ */
+function getErrorDetail(error: unknown): string {
+  if (error instanceof ApiError) {
+    const code = error.code ? ` ${error.code}` : "";
+    return `[${error.status}${code}] ${error.message}`;
+  }
+  if (error instanceof Error) {
+    const code = "code" in error ? (error as { code?: string }).code : undefined;
+    return code ? `[${code}] ${error.message}` : error.message;
+  }
+  return String(error);
+}
+
 interface LoginProps {
   onBack: () => void;
   onGoogleLogin?: (result: SocialLoginResult) => void;
@@ -50,10 +67,12 @@ function Login({
       onGoogleLogin?.(authResult);
     } catch (error) {
       if (isUserCancelled(error)) return;
+      // TODO: 원인 분석용 임시 문구. 이슈 해결되면 "구글 로그인에 실패했습니다."로 되돌릴 것
       showToast(
         error instanceof ApiError && error.status === 409
           ? "이미 다른 계정에 연결된 소셜 계정입니다."
-          : "구글 로그인에 실패했습니다.",
+          : `구글 로그인 실패: ${getErrorDetail(error)}`,
+        5000,
       );
     }
   };
@@ -75,7 +94,8 @@ function Login({
       showToast(
         error instanceof ApiError && error.status === 409
           ? "이미 다른 계정에 연결된 소셜 계정입니다."
-          : "애플 로그인에 실패했습니다.",
+          : `애플 로그인 실패: ${getErrorDetail(error)}`,
+        5000,
       );
     }
   };
