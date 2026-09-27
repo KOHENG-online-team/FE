@@ -151,7 +151,7 @@ function MyPage() {
         </button>
       </div>
 
-      <div className="absolute left-4 top-191.5 w-89.5 flex items-center justify-between">
+      <div className="absolute left-4 bottom-10 w-89.5 flex items-center justify-between">
         <button
           type="button"
           onClick={() => setShowWithdrawConfirm(true)}

@@ -24,8 +24,8 @@ function CountrySelect() {
       .getCountries()
       .then((res) => {
         if (!cancelled) {
-          // 백엔드 응답이 영문명 알파벳순이라 한글 국가명(nameKo) 가나다순으로 재정렬
-          setCountries([...res].sort((a, b) => a.nameKo.localeCompare(b.nameKo, "ko")));
+          // 외국인 사용자가 많아 영문 국가명(name) 알파벳순으로 표시
+          setCountries([...res].sort((a, b) => a.name.localeCompare(b.name, "en")));
         }
       })
       .catch((error) => {
@@ -103,7 +103,7 @@ function CountrySelect() {
             className="flex h-13 shrink-0 items-center justify-between w-full px-4 border-t border-[#e6e6e6] first:border-t-0"
           >
             <span className="text-[1.0625rem] text-black">
-              {country.nameKo}
+              {country.name}
             </span>
             {selectedCode === country.code && (
               <svg

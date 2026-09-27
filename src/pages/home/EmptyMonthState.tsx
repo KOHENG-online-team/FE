@@ -56,7 +56,7 @@ function EmptyMonthState({ month, onJoinCurrentMonth }: EmptyMonthStateProps) {
           className="flex items-center justify-center gap-1 w-50 h-12 px-5 py-1.5 rounded-[1.25rem] bg-[rgba(0,145,255,0.85)] backdrop-blur-[20px] backdrop-saturate-180 text-white text-[1.0625rem] font-medium"
           style={{ boxShadow: "0px 8px 40px 0px rgba(0,0,0,0.12)" }}
         >
-          이번달 소셜링 참여하기
+          소셜링 참여하기
         </button>
       </div>
     </div>
