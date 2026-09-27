@@ -1,4 +1,11 @@
-import { lazy, Suspense, startTransition, useEffect, useRef } from "react";
+import {
+  lazy,
+  Suspense,
+  startTransition,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import {
   HashRouter,
   Routes,
@@ -8,6 +15,7 @@ import {
   useParams,
 } from "react-router-dom";
 import bgVideo from "./assets/videos/bg.mp4";
+import bgPoster from "./assets/imgs/onboarding/bg-poster.jpg";
 import { AppliedMeetupsProvider } from "./pages/home/AppliedMeetupsContext";
 import { ToastProvider } from "./components/ToastProvider";
 import { AuthProvider } from "./context/AuthContext";
@@ -81,6 +89,9 @@ function OnboardingRoute() {
   const isValidStep =
     Number.isInteger(step) && step >= 1 && step <= TOTAL_ONBOARDING_STEPS;
   const videoRef = useRef<HTMLVideoElement>(null);
+  // 저전력 모드 등으로 자동재생이 막히면 video 대신 poster 정지 이미지만 보여줌
+  // (video 엘리먼트를 그대로 두면 WKWebView가 재생 버튼을 그려서 노출됨)
+  const [videoBlocked, setVideoBlocked] = useState(false);
 
   useEffect(() => {
     if (!isValidStep) return;
@@ -110,6 +121,7 @@ function OnboardingRoute() {
         video.muted = true;
         video.play()?.catch((error) => {
           console.error("[OnboardingRoute] 배경 비디오 자동재생 실패", error);
+          if (!cancelled) setVideoBlocked(true);
         });
       })
       .catch((error) => {
@@ -137,15 +149,24 @@ function OnboardingRoute() {
 
   return (
     <>
-      <video
-        ref={videoRef}
-        className="absolute inset-0 w-full h-full object-cover"
-        autoPlay
-        loop
-        muted
-        playsInline
-        webkit-playsinline="true"
-      />
+      {videoBlocked ? (
+        <img
+          src={bgPoster}
+          alt=""
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+      ) : (
+        <video
+          ref={videoRef}
+          className="absolute inset-0 w-full h-full object-cover"
+          poster={bgPoster}
+          autoPlay
+          loop
+          muted
+          playsInline
+          webkit-playsinline="true"
+        />
+      )}
       <StepComponent onNext={goNext} />
     </>
   );
