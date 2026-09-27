@@ -2,7 +2,7 @@ import { createContext, useContext, useState, type ReactNode } from "react";
 import Toast from "./Toast";
 
 interface ToastContextValue {
-  showToast: (message: string, duration?: number) => void;
+  showToast: (message: string, duration?: number, multiline?: boolean) => void;
 }
 
 const ToastContext = createContext<ToastContextValue | null>(null);
@@ -11,10 +11,11 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   const [toast, setToast] = useState<{
     message: string;
     duration?: number;
+    multiline?: boolean;
   } | null>(null);
 
-  const showToast = (message: string, duration?: number) => {
-    setToast({ message, duration });
+  const showToast = (message: string, duration?: number, multiline?: boolean) => {
+    setToast({ message, duration, multiline });
   };
 
   return (
@@ -24,6 +25,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         <Toast
           message={toast.message}
           duration={toast.duration}
+          multiline={toast.multiline}
           onDone={() => setToast(null)}
         />
       )}

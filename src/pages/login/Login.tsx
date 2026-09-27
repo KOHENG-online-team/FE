@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { SocialLogin } from "@capgo/capacitor-social-login";
 import googleLogo from "../../assets/imgs/login/google-logo.svg";
 import appleLogo from "../../assets/imgs/login/apple-logo.svg";
@@ -52,28 +53,39 @@ function Login({
 }: LoginProps) {
   const { loginWithGoogle, loginWithApple } = useAuth();
   const { showToast } = useToast();
+  // 로그인 진행 중 버튼 연타로 handleGoogleLogin/handleAppleLogin이
+  // 중복 실행되는 것을 막기 위한 가드
+  const [pendingProvider, setPendingProvider] = useState<
+    "google" | "apple" | null
+  >(null);
 
   const handleGoogleLogin = async () => {
+    if (pendingProvider) return;
+    setPendingProvider("google");
     // TODO: 실기기에서 콘솔을 못 봐서(Mac 없음) 각 단계를 토스트로 임시 노출.
     // 어디서 멈추는지 확인되면 이 단계별 토스트는 전부 제거할 것
     try {
-      showToast("1/4 구글 로그인 시작", 4000);
+      showToast("1/4 구글 로그인 시작", 4000, true);
       const { result } = await SocialLogin.login({
         provider: "google",
         options: { scopes: ["email", "profile"] },
       });
       const idToken = result.responseType === "online" ? result.idToken : null;
       console.log("[SocialLogin] Google idToken:", idToken);
-      showToast(`2/4 네이티브 로그인 완료 (idToken ${idToken ? "O" : "X"})`, 4000);
+      showToast(
+        `2/4 네이티브 로그인 완료 (idToken ${idToken ? "O" : "X"})`,
+        4000,
+        true,
+      );
       if (!idToken) throw new Error("Google idToken을 받지 못했어요.");
 
       const authResult = await loginWithGoogle({ identityToken: idToken });
-      showToast("3/4 서버 로그인 완료", 4000);
+      showToast("3/4 서버 로그인 완료", 4000, true);
       onGoogleLogin?.(authResult);
-      showToast("4/4 화면 이동 호출됨", 4000);
+      showToast("4/4 화면 이동 호출됨", 4000, true);
     } catch (error) {
       if (isUserCancelled(error)) {
-        showToast(`취소로 판단돼 중단됨: ${getErrorDetail(error)}`, 5000);
+        showToast(`취소로 판단돼 중단됨: ${getErrorDetail(error)}`, 5000, true);
         return;
       }
       // TODO: 원인 분석용 임시 문구. 이슈 해결되면 "구글 로그인에 실패했습니다."로 되돌릴 것
@@ -82,29 +94,38 @@ function Login({
           ? "이미 다른 계정에 연결된 소셜 계정입니다."
           : `구글 로그인 실패: ${getErrorDetail(error)}`,
         5000,
+        true,
       );
+    } finally {
+      setPendingProvider(null);
     }
   };
 
   const handleAppleLogin = async () => {
+    if (pendingProvider) return;
+    setPendingProvider("apple");
     try {
-      showToast("1/4 애플 로그인 시작", 4000);
+      showToast("1/4 애플 로그인 시작", 4000, true);
       const { result } = await SocialLogin.login({
         provider: "apple",
         options: { scopes: ["email", "name"] },
       });
       const idToken = result.idToken;
       console.log("[SocialLogin] Apple idToken:", idToken);
-      showToast(`2/4 네이티브 로그인 완료 (idToken ${idToken ? "O" : "X"})`, 4000);
+      showToast(
+        `2/4 네이티브 로그인 완료 (idToken ${idToken ? "O" : "X"})`,
+        4000,
+        true,
+      );
       if (!idToken) throw new Error("Apple idToken을 받지 못했어요.");
 
       const authResult = await loginWithApple({ identityToken: idToken });
-      showToast("3/4 서버 로그인 완료", 4000);
+      showToast("3/4 서버 로그인 완료", 4000, true);
       onAppleLogin?.(authResult);
-      showToast("4/4 화면 이동 호출됨", 4000);
+      showToast("4/4 화면 이동 호출됨", 4000, true);
     } catch (error) {
       if (isUserCancelled(error)) {
-        showToast(`취소로 판단돼 중단됨: ${getErrorDetail(error)}`, 5000);
+        showToast(`취소로 판단돼 중단됨: ${getErrorDetail(error)}`, 5000, true);
         return;
       }
       showToast(
@@ -112,7 +133,10 @@ function Login({
           ? "이미 다른 계정에 연결된 소셜 계정입니다."
           : `애플 로그인 실패: ${getErrorDetail(error)}`,
         5000,
+        true,
       );
+    } finally {
+      setPendingProvider(null);
     }
   };
 
@@ -144,7 +168,8 @@ function Login({
         <button
           type="button"
           onClick={handleGoogleLogin}
-          className="flex h-13 w-full items-center justify-center gap-[0.9375rem] rounded-[1.25rem] border border-[#ccced3] bg-white p-[0.9375rem]"
+          disabled={pendingProvider !== null}
+          className="flex h-13 w-full items-center justify-center gap-[0.9375rem] rounded-[1.25rem] border border-[#ccced3] bg-white p-[0.9375rem] disabled:opacity-50"
         >
           <img src={googleLogo} alt="" className="size-5" />
           <span className="text-[1rem] font-medium text-[#0f0f0f]">
@@ -155,7 +180,8 @@ function Login({
           <button
             type="button"
             onClick={handleAppleLogin}
-            className="flex h-13 w-full items-center justify-center gap-[0.9375rem] rounded-[1.25rem] border border-[#ccced3] bg-white p-[0.9375rem]"
+            disabled={pendingProvider !== null}
+            className="flex h-13 w-full items-center justify-center gap-[0.9375rem] rounded-[1.25rem] border border-[#ccced3] bg-white p-[0.9375rem] disabled:opacity-50"
           >
             <img src={appleLogo} alt="" className="size-5.5" />
             <span className="text-[1rem] font-medium text-[#0f0f0f]">
