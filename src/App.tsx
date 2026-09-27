@@ -18,7 +18,7 @@ import bgVideo from "./assets/videos/bg.mp4";
 import bgPoster from "./assets/imgs/onboarding/bg-poster.jpg";
 import { AppliedMeetupsProvider } from "./pages/home/AppliedMeetupsContext";
 import { ToastProvider } from "./components/ToastProvider";
-import { AuthProvider } from "./context/AuthContext";
+import { AuthProvider, useAuth } from "./context/AuthContext";
 
 const loadOnboarding = () => import("./pages/onboarding/Onboarding");
 const loadOnboarding2 = () => import("./pages/onboarding/Onboarding2");
@@ -172,6 +172,17 @@ function OnboardingRoute() {
   );
 }
 
+/**
+ * 앱을 완전히 종료했다가 다시 열면 HashRouter가 빈 경로로 시작해서 아래 경로들과
+ * 매칭되는 게 없어 catch-all로 떨어짐. 이때 로그인 세션이 살아있는지 확인 안 하면
+ * 이미 로그인된 사용자도 매번 온보딩부터 다시 보게 됨 - 로그인 상태면 /home으로 보냄.
+ */
+function RootRedirect() {
+  const { isAuthenticated, isLoading } = useAuth();
+  if (isLoading) return null;
+  return <Navigate to={isAuthenticated ? "/home" : "/onboarding/1"} replace />;
+}
+
 function App() {
   return (
     <AuthProvider>
@@ -207,10 +218,7 @@ function App() {
                     path="/verify-complete"
                     element={<SchoolVerifyComplete />}
                   />
-                  <Route
-                    path="*"
-                    element={<Navigate to="/onboarding/1" replace />}
-                  />
+                  <Route path="*" element={<RootRedirect />} />
                 </Routes>
               </Suspense>
             </ToastProvider>

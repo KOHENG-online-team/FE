@@ -2,6 +2,23 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import ActionSheet from "../../components/ActionSheet";
 import Login from "../login/Login";
+import type { UserNextStep } from "../../api";
+
+/**
+ * VERIFICATION_PENDING(이미 제출하고 심사 대기중)인 사용자를 다시 /verify(업로드
+ * 화면)로 보내면 이미 제출했다는 걸 모르고 재제출을 시도하다 막히게 됨 - 제출
+ * 완료 안내 화면(/verify-complete)으로 보내서 대기 상태임을 알려줌.
+ */
+function routeForNextStep(nextStep: UserNextStep): string {
+  switch (nextStep) {
+    case "COMPLETE":
+      return "/home";
+    case "VERIFICATION_PENDING":
+      return "/verify-complete";
+    default:
+      return "/verify";
+  }
+}
 
 function Onboarding8() {
   const [exiting, setExiting] = useState(false);
@@ -54,12 +71,8 @@ function Onboarding8() {
       {showLogin && (
         <Login
           onBack={handleBackFromLogin}
-          onGoogleLogin={(result) =>
-            navigate(result.nextStep === "COMPLETE" ? "/home" : "/verify")
-          }
-          onAppleLogin={(result) =>
-            navigate(result.nextStep === "COMPLETE" ? "/home" : "/verify")
-          }
+          onGoogleLogin={(result) => navigate(routeForNextStep(result.nextStep))}
+          onAppleLogin={(result) => navigate(routeForNextStep(result.nextStep))}
           googleLabel="구글 로그인"
           titleLines={["지금 로그인하고", "유학생 커뮤니티를 이용해보세요"]}
           showAppleLogin
