@@ -68,6 +68,8 @@ export interface MeetupDetail {
     naverMapUrl: string;
   };
   // mapImage: string;
+  /** "친구에게 공유" 시 클립보드에 복사할 모임 정보 */
+  shareText: string;
 }
 
 export interface Meetup {
@@ -236,6 +238,12 @@ export function mapApiMeetupToCard(meetup: ApiMeetup, index: number): Meetup {
       },
       // TODO: 지도 이미지 - 실제 지도 연동 전까지 보류
       // mapImage: mapImg,
+      // TODO: 앱 출시 후 스토어 다운로드 링크 한 줄 추가
+      shareText: [
+        `[KONNECT] ${meetup.title}`,
+        `📅 ${formatMeetupDateTime(meetup.startsAt)}`,
+        `📍 ${meetup.locationName}`,
+      ].join("\n"),
     },
   };
 }

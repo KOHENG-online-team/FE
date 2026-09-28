@@ -10,6 +10,7 @@ import {
 import { useAuth } from "../../context/AuthContext";
 import { useToast } from "../../components/ToastProvider";
 import { applicationsApi, ApiError } from "../../api";
+import { copyText } from "../../lib/clipboard";
 
 interface DetailProps {
   meetup: Meetup;
@@ -23,7 +24,10 @@ function Detail({ meetup, onBack }: DetailProps) {
   // const [showLogin, setShowLogin] = useState(false);
   const { getStatus, applyToMeetup } = useAppliedMeetups();
   const { user } = useAuth();
-  const { showToast } = useToast();
+  const { showToast: showGlobalToast } = useToast();
+  // 이 화면의 토스트는 하단 버튼을 가리지 않도록 버튼 위에 띄움
+  const showToast = (message: string) =>
+    showGlobalToast(message, undefined, false, "above-action-bar");
   const [isApplying, setIsApplying] = useState(false);
   const status = getStatus(meetup.id);
   const applied = status !== null;
@@ -60,6 +64,13 @@ function Detail({ meetup, onBack }: DetailProps) {
     } finally {
       setIsApplying(false);
     }
+  };
+
+  // 네이티브 공유 창 대신 모임 정보를 클립보드에 복사 (네이티브 플러그인 없이 동작하도록)
+  const handleShare = async () => {
+    if (!detail) return;
+    const copied = await copyText(detail.shareText);
+    showToast(copied ? "모임 정보를 복사했어요." : "복사에 실패했어요.");
   };
 
   return (
@@ -137,6 +148,7 @@ function Detail({ meetup, onBack }: DetailProps) {
         <div className="flex gap-2 items-center w-full">
           <button
             type="button"
+            onClick={handleShare}
             className="relative flex-[8.5_1_0%] min-w-0 max-w-[8.5rem] h-[3rem] flex items-center justify-center gap-1 px-5 py-1.5 rounded-full overflow-hidden backdrop-blur-[20px] backdrop-saturate-180 text-[1.0625rem] font-medium"
             style={{ boxShadow: "0px 8px 40px 0px rgba(0,0,0,0.12)" }}
           >
@@ -144,7 +156,7 @@ function Detail({ meetup, onBack }: DetailProps) {
             <div className="absolute inset-0 bg-[#dddddd] mix-blend-color-burn" />
             <div className="absolute inset-0 bg-[#f7f7f7] mix-blend-darken" />
             <span className="relative text-[1.0625rem] leading-none font-medium not-italic text-center text-[#1a1a1a] mix-blend-plus-darker">
-              친구에게 공유
+              모임 공유
             </span>
           </button>
           <button
