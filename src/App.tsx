@@ -89,9 +89,9 @@ function OnboardingRoute() {
   const isValidStep =
     Number.isInteger(step) && step >= 1 && step <= TOTAL_ONBOARDING_STEPS;
   const videoRef = useRef<HTMLVideoElement>(null);
-  // 저전력 모드 등으로 자동재생이 막히면 video 대신 poster 정지 이미지만 보여줌
-  // (video 엘리먼트를 그대로 두면 WKWebView가 재생 버튼을 그려서 노출됨)
-  const [videoBlocked, setVideoBlocked] = useState(false);
+  // 배경에는 poster 이미지를 항상 깔고, 비디오는 실제로 재생이 시작('playing')된 뒤에만 보여줌
+  // (저전력 모드 등으로 자동재생이 막히면 비디오는 계속 숨겨진 채 poster만 보임)
+  const [videoPlaying, setVideoPlaying] = useState(false);
 
   useEffect(() => {
     if (!isValidStep) return;
@@ -119,9 +119,9 @@ function OnboardingRoute() {
         objectUrl = URL.createObjectURL(blob);
         video.src = objectUrl;
         video.muted = true;
+        // 재생이 막혀도 비디오는 opacity 0 상태로 남아 있으므로 별도 처리 없이 poster만 보임
         video.play()?.catch((error) => {
           console.error("[OnboardingRoute] 배경 비디오 자동재생 실패", error);
-          if (!cancelled) setVideoBlocked(true);
         });
       })
       .catch((error) => {
@@ -149,24 +149,25 @@ function OnboardingRoute() {
 
   return (
     <>
-      {videoBlocked ? (
-        <img
-          src={bgPoster}
-          alt=""
-          className="absolute inset-0 w-full h-full object-cover"
-        />
-      ) : (
-        <video
-          ref={videoRef}
-          className="absolute inset-0 w-full h-full object-cover"
-          poster={bgPoster}
-          autoPlay
-          loop
-          muted
-          playsInline
-          webkit-playsinline="true"
-        />
-      )}
+      <img
+        src={bgPoster}
+        alt=""
+        className="absolute inset-0 w-full h-full object-cover"
+      />
+      <video
+        ref={videoRef}
+        className={`bg-video absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${
+          videoPlaying ? "opacity-100" : "opacity-0"
+        }`}
+        onPlaying={() => setVideoPlaying(true)}
+        autoPlay
+        loop
+        muted
+        playsInline
+        webkit-playsinline="true"
+        disablePictureInPicture
+        controlsList="nodownload noplaybackrate noremoteplayback"
+      />
       <StepComponent onNext={goNext} />
     </>
   );

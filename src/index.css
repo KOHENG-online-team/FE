@@ -104,6 +104,16 @@ body,
   display: none;
 }
 
+/* 온보딩 배경 비디오: 자동재생이 막혀도 WebKit 기본 재생 버튼/컨트롤이 그려지지 않게 숨김 */
+.bg-video::-webkit-media-controls,
+.bg-video::-webkit-media-controls-panel,
+.bg-video::-webkit-media-controls-play-button,
+.bg-video::-webkit-media-controls-start-playback-button,
+.bg-video::-webkit-media-controls-overlay-play-button {
+  display: none !important;
+  -webkit-appearance: none;
+}
+
 /* 스크롤은 유지하고 스크롤바만 숨김 */
 @utility scrollbar-hide {
   scrollbar-width: none;
