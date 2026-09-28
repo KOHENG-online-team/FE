@@ -106,7 +106,7 @@ function Detail({ meetup, onBack }: DetailProps) {
                 <p className="w-11.5">Week</p>
                 <p className="whitespace-nowrap">{meetup.week}</p>
               </div>
-              <p className="text-title-xl text-left text-white/80 mix-blend-plus-darker">
+              <p className="text-title-xl text-left text-white/80">
                 {meetup.title}
               </p>
             </div>

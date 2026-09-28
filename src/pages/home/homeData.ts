@@ -1,8 +1,9 @@
 import week1Img from "../../assets/imgs/home/week1.jpg";
 // import week2Img from "../../assets/imgs/home/week2.png"; // 더미 meetups 배열 주석 처리하며 같이 보류
 import profileImg from "../../assets/imgs/home/profile.png";
-import countryImg from "../../assets/imgs/home/country.png";
-import mapImg from "../../assets/imgs/home/map.png";
+import konnectLogoImg from "../../assets/imgs/detail/konnect-logo.png";
+// 지도 이미지는 실제 지도 연동 전까지 보류 - 주소 글 + 외부 지도 링크로 대체
+// import mapImg from "../../assets/imgs/home/map.png";
 import type { Meetup as ApiMeetup } from "../../api/meetups";
 import type { MonthlyFriend } from "../../api/friends";
 
@@ -48,12 +49,25 @@ export const cardVignette =
   "url(\"data:image/svg+xml;utf8,<svg viewBox='0 0 358 358' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%25' width='100%25' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(-6.8222e-15 21.4 -21.4 -1.7498e-14 179 179)'><stop stop-color='rgba(0,0,0,0)' offset='0.65865'/><stop stop-color='rgba(0,0,0,0.4)' offset='1'/></radialGradient></defs></svg>\")";
 
 export interface MeetupDetail {
+  /** 첫 줄에 모임 일시 + 모임 소개(어드민 "모임 소개") */
   intro: string[];
-  host: { name: string; avatar: string; flag: string; message: string };
+  /** nationalityCode: 국기 표시용 ISO 국가 코드 */
+  host: { name: string; avatar: string; nationalityCode: string };
+  /** 모임 컨텐츠(어드민 "모임 컨텐츠" = API hostDescription). 비어 있으면 카드 숨김 */
   content: string[];
   price: string;
-  location: string;
-  mapImage: string;
+  /** 입금 계좌 한 줄 표기. 은행/계좌번호/예금주가 모두 비어 있으면 null */
+  bankAccount: string | null;
+  location: {
+    name: string;
+    /** 상세 주소. 비어 있으면 null */
+    address: string | null;
+    /** 찾아오는 길 안내 (줄 단위). 비어 있으면 빈 배열 */
+    guide: string[];
+    googleMapUrl: string;
+    naverMapUrl: string;
+  };
+  // mapImage: string;
 }
 
 export interface Meetup {
@@ -149,9 +163,48 @@ function formatPrice(priceAmount: number, currency: string): string {
   return currency === "KRW" ? `가격 : ${amount}원` : `가격 : ${amount} ${currency}`;
 }
 
+const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
+
+/** 모임 일시 표기 - 예: "2026년 10월 5일 (일) 오후 7:00" */
+function formatMeetupDateTime(startsAt: string): string {
+  const date = new Date(startsAt);
+  const hours = date.getHours();
+  const period = hours < 12 ? "오전" : "오후";
+  const hour12 = hours % 12 === 0 ? 12 : hours % 12;
+  const minutes = String(date.getMinutes()).padStart(2, "0");
+  return `${date.getFullYear()}년 ${date.getMonth() + 1}월 ${date.getDate()}일 (${WEEKDAYS[date.getDay()]}) ${period} ${hour12}:${minutes}`;
+}
+
+/** 입금 계좌 표기 - 예: "국민은행 123-456-789 (홍길동)". 비어 있는 항목은 빼고 조합 */
+function formatBankAccount(meetup: ApiMeetup): string | null {
+  const account = [meetup.bankName, meetup.bankAccountNumber]
+    .map((value) => value?.trim())
+    .filter(Boolean)
+    .join(" ");
+  const holder = meetup.bankAccountHolder?.trim();
+  const text = holder ? `${account} (${holder})`.trim() : account;
+  return text || null;
+}
+
+/**
+ * 외부 지도(구글맵/네이버맵) 검색 링크. API 키 없이 쓰는 공개 URL이라 앱이 없으면 웹으로 열림.
+ * 상세 주소가 있으면 주소로, 없으면 장소 이름으로 검색
+ */
+function getMapLinks(meetup: ApiMeetup): { googleMapUrl: string; naverMapUrl: string } {
+  const query = encodeURIComponent(meetup.locationAddress?.trim() || meetup.locationName);
+  return {
+    googleMapUrl: `https://www.google.com/maps/search/?api=1&query=${query}`,
+    naverMapUrl: `https://map.naver.com/p/search/${query}`,
+  };
+}
+
+/** 여러 줄 텍스트를 줄 단위 배열로 변환. 비어 있으면 빈 배열 */
+function toLines(text: string | null | undefined): string[] {
+  return text?.trim() ? text.split("\n") : [];
+}
+
 /** 홈/모임 상세 API 응답을 화면용 Meetup 카드 데이터로 변환 */
 export function mapApiMeetupToCard(meetup: ApiMeetup, index: number): Meetup {
-  const bodyLines = meetup.description ? meetup.description.split("\n") : [];
   const isPast = isPastMeetup(meetup.startsAt);
 
   return {
@@ -164,19 +217,25 @@ export function mapApiMeetupToCard(meetup: ApiMeetup, index: number): Meetup {
     title: meetup.title,
     button: getButton(meetup.canApply, isPast),
     detail: {
-      intro: bodyLines,
+      intro: [formatMeetupDateTime(meetup.startsAt), ...toLines(meetup.description)],
       host: {
         name: meetup.hostName,
-        // TODO: 호스트 아바타/국기 이미지 - API에 없어서 플레이스홀더로 대체
-        avatar: profileImg,
-        flag: countryImg,
-        message: meetup.hostDescription ?? "",
+        // 주최자 사진/국적은 API에 없어서 코넥트 로고 + 한국 국기로 고정
+        avatar: konnectLogoImg,
+        nationalityCode: "KR",
       },
-      content: bodyLines,
+      // 어드민에서 "모임 컨텐츠"로 입력받는 필드가 API상 hostDescription
+      content: toLines(meetup.hostDescription),
       price: formatPrice(meetup.priceAmount, meetup.currency),
-      location: meetup.locationName,
-      // TODO: 지도 이미지 - API에 없어서 플레이스홀더로 대체, 추후 실제 지도 연동 필요
-      mapImage: mapImg,
+      bankAccount: formatBankAccount(meetup),
+      location: {
+        name: meetup.locationName,
+        address: meetup.locationAddress?.trim() || null,
+        guide: toLines(meetup.locationGuide),
+        ...getMapLinks(meetup),
+      },
+      // TODO: 지도 이미지 - 실제 지도 연동 전까지 보류
+      // mapImage: mapImg,
     },
   };
 }
