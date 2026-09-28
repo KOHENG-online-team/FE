@@ -10,6 +10,7 @@ import * as authApi from "../api/auth";
 import { getMe } from "../api/users";
 import { getAccessToken } from "../api/token";
 import type { PublicUser } from "../api/types";
+import { logoutSocialLogin } from "../lib/socialLogin";
 
 interface AuthContextValue {
   user: PublicUser | null;
@@ -85,6 +86,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const logout = useCallback(() => {
     authApi.logout();
     setUser(null);
+    // 네이티브 세션 정리는 화면 이동을 막지 않도록 기다리지 않음
+    void logoutSocialLogin();
   }, []);
 
   const refreshUser = useCallback(async () => {

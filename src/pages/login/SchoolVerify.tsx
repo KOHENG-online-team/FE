@@ -4,6 +4,7 @@ import BackButton from "../../components/BackButton";
 import GlassButton from "../../components/GlassButton";
 import { useToast } from "../../components/ToastProvider";
 import { usersApi, ApiError } from "../../api";
+import { useAuth } from "../../context/AuthContext";
 
 const EVIDENCE_TYPE = "ENROLLMENT_OR_ADMISSION_CERTIFICATE";
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
@@ -11,6 +12,7 @@ const MAX_FILE_SIZE = 5 * 1024 * 1024;
 function SchoolVerify() {
   const navigate = useNavigate();
   const { showToast } = useToast();
+  const { refreshUser } = useAuth();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [submitting, setSubmitting] = useState(false);
 
@@ -33,13 +35,25 @@ function SchoolVerify() {
       await usersApi.submitStudentVerification(EVIDENCE_TYPE, file);
       navigate("/verify-complete");
     } catch (error) {
+      // 이미 제출(승인대기)했거나 승인된 계정은 에러로 막지 않고 최신 상태로 갱신 후 홈으로 보냄
+      if (
+        error instanceof ApiError &&
+        (error.code === "STUDENT_VERIFICATION_ALREADY_PENDING" ||
+          error.code === "STUDENT_VERIFICATION_ALREADY_APPROVED")
+      ) {
+        await refreshUser().catch(() => {});
+        showToast(
+          error.code === "STUDENT_VERIFICATION_ALREADY_PENDING"
+            ? "이미 학교 인증 승인 대기 중이에요."
+            : "이미 학교 인증이 완료되었어요.",
+        );
+        navigate("/home", { replace: true });
+        return;
+      }
+
       let message = "업로드에 실패했습니다.";
       if (error instanceof ApiError) {
-        if (error.code === "STUDENT_VERIFICATION_ALREADY_PENDING") {
-          message = "이미 학교 인증 승인 대기 중입니다.";
-        } else if (error.code === "STUDENT_VERIFICATION_ALREADY_APPROVED") {
-          message = "이미 학교 인증이 완료되었습니다.";
-        } else if (error.status === 400) {
+        if (error.status === 400) {
           message = "이미지 파일만 업로드할 수 있습니다.";
         } else if (error.status === 413) {
           message = "이미지 용량은 5MB 이하여야 합니다.";

@@ -2,19 +2,20 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import ActionSheet from "../../components/ActionSheet";
 import Login from "../login/Login";
-import type { UserNextStep } from "../../api";
+import type { StudentVerificationStatus } from "../../api/types";
+import type { SocialLoginResult } from "../../api/auth";
 
 /**
- * VERIFICATION_PENDING(이미 제출하고 심사 대기중)인 사용자를 다시 /verify(업로드
- * 화면)로 보내면 이미 제출했다는 걸 모르고 재제출을 시도하다 막히게 됨 - 제출
- * 완료 안내 화면(/verify-complete)으로 보내서 대기 상태임을 알려줌.
+ * 로그인 직후 학교 인증 상태로 이동할 화면을 정함.
+ * nextStep은 프로필 미완성이면 인증을 이미 제출했어도 "PROFILE"을 주는데, 앱에는
+ * 프로필 입력 화면이 없어 /verify로 보내면 재제출이 409로 막혀 갇히게 됨.
+ * 승인대기여도 홈 진입은 가능하므로(모임 신청/커뮤니티만 제한) 제출 이력이 있으면 홈으로 보냄.
  */
-function routeForNextStep(nextStep: UserNextStep): string {
-  switch (nextStep) {
-    case "COMPLETE":
+function routeForVerificationStatus(status: StudentVerificationStatus): string {
+  switch (status) {
+    case "PENDING":
+    case "APPROVED":
       return "/home";
-    case "VERIFICATION_PENDING":
-      return "/verify-complete";
     default:
       return "/verify";
   }
@@ -35,6 +36,10 @@ function Onboarding8() {
     setShowLogin(false);
     setExiting(false);
     setReturning(true);
+  };
+
+  const handleLoginSuccess = (result: SocialLoginResult) => {
+    navigate(routeForVerificationStatus(result.user.studentVerificationStatus));
   };
 
   return (
@@ -71,8 +76,8 @@ function Onboarding8() {
       {showLogin && (
         <Login
           onBack={handleBackFromLogin}
-          onGoogleLogin={(result) => navigate(routeForNextStep(result.nextStep))}
-          onAppleLogin={(result) => navigate(routeForNextStep(result.nextStep))}
+          onGoogleLogin={handleLoginSuccess}
+          onAppleLogin={handleLoginSuccess}
           googleLabel="구글 로그인"
           titleLines={["지금 로그인하고", "유학생 커뮤니티를 이용해보세요"]}
           showAppleLogin

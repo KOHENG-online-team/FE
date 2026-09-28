@@ -48,3 +48,20 @@ export function initSocialLogin(): Promise<void> {
   }
   return initPromise;
 }
+
+/**
+ * 구글/애플 네이티브 로그인 세션을 정리한다. 앱 로그인 상태(우리 서버 토큰)와는 별개로,
+ * 로그아웃 후 다시 로그인할 때 이전 구글 계정이 자동 선택되지 않고 계정 선택 창이 뜨게 하기 위함.
+ * 어떤 provider로 로그인했는지 따로 저장하지 않으므로 둘 다 시도하고, 실패(미로그인/미지원)는 무시한다.
+ */
+export async function logoutSocialLogin(): Promise<void> {
+  try {
+    await initSocialLogin();
+  } catch {
+    return;
+  }
+  await Promise.allSettled([
+    SocialLogin.logout({ provider: "google" }),
+    SocialLogin.logout({ provider: "apple" }),
+  ]);
+}
