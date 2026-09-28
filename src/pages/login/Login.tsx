@@ -155,7 +155,7 @@ function Login({
       />
 
       <div className="relative flex flex-col items-center gap-2 text-center">
-        <div className="flex flex-col text-[1.5rem] font-bold leading-9 text-gray-100">
+        <div className="flex flex-col text-title-md font-bold leading-9 text-gray-100">
           <p>{titleLines[0]}</p>
           <p>{titleLines[1]}</p>
         </div>

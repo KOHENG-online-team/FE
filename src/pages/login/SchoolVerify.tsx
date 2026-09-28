@@ -56,7 +56,7 @@ function SchoolVerify() {
       <BackButton className="absolute left-4 top-13.75" />
 
       <div className="absolute left-4 top-35.75 flex flex-col gap-3.5">
-        <div className="flex flex-col text-[1.75rem] font-bold leading-[1.3] text-gray-90 whitespace-nowrap">
+        <div className="flex flex-col text-title-lg font-bold leading-[1.3] text-gray-90 whitespace-nowrap">
           <p>안전한 커뮤니티 이용을 위해</p>
           <p>학교 인증을 먼저 해주세요</p>
         </div>
@@ -77,7 +77,7 @@ function SchoolVerify() {
       <GlassButton
         label={submitting ? "업로드 중..." : "사진 업로드 하기"}
         onClick={() => !submitting && fileInputRef.current?.click()}
-        className="absolute left-4 right-4 bottom-12 h-12"
+        className="absolute left-4 right-4 bottom-[max(3rem,calc(env(safe-area-inset-bottom)+1rem))] h-12"
       />
     </div>
   );

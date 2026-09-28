@@ -43,7 +43,7 @@ function Community() {
     <div className="relative isolate w-full h-full bg-white overflow-hidden">
       <HomeBackground />
 
-      <div className="absolute left-4 top-20.5 w-89.5">
+      <div className="absolute inset-x-4 top-20.5">
         <SocialTabs
           active="community"
           onOpenMyPage={() => navigate("/mypage")}
@@ -76,7 +76,7 @@ function Community() {
       </div>
 
       <div
-        className="absolute left-4 top-47.5 bottom-0 w-89.5 pb-8 flex flex-col gap-4 items-start overflow-y-auto overflow-x-clip"
+        className="absolute inset-x-4 top-47.5 bottom-0 pb-8 flex flex-col gap-4 items-start overflow-y-auto overflow-x-clip"
         style={{
           WebkitMaskImage:
             "linear-gradient(to bottom, transparent 0, black 1.25rem)",
@@ -95,7 +95,7 @@ function Community() {
       <CircleGlassButton
         ariaLabel="글쓰기"
         onClick={() => navigate("/home/community/write")}
-        className="absolute right-6.5 bottom-10 size-15"
+        className="absolute right-6.5 bottom-[max(2.5rem,calc(env(safe-area-inset-bottom)+1rem))] size-15"
       >
         <img src={writeIcon} alt="" className="size-7" />
       </CircleGlassButton>

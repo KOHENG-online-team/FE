@@ -195,7 +195,7 @@ function CommunityPostDetail() {
             "linear-gradient(to bottom, transparent 0, black 1.25rem)",
         }}
       >
-        <div className="w-89.5 shrink-0 flex flex-col gap-6">
+        <div className="w-full max-w-89.5 shrink-0 flex flex-col gap-6">
           <div className="flex h-10 items-center justify-between w-full">
             <div className="flex gap-2 items-center">
               <div className="relative shrink-0 size-10">
@@ -277,7 +277,7 @@ function CommunityPostDetail() {
         ) : (
           <>
             <div className="w-full h-3 mt-9 shrink-0 bg-gray-30" />
-            <div className="w-89.5 mt-6 shrink-0 flex flex-col gap-6">
+            <div className="w-full max-w-89.5 mt-6 shrink-0 flex flex-col gap-6">
               {post.comments.map((comment) => (
                 <div key={comment.id} className="flex flex-col gap-2 items-start w-full">
                   <div className="flex flex-col gap-1 items-start w-full">
@@ -332,7 +332,7 @@ function CommunityPostDetail() {
         )}
       </div>
 
-      <div className="absolute inset-x-0 bottom-0 h-26.5 bg-white/60 backdrop-blur flex flex-col justify-end items-center pt-5 pb-12 px-4">
+      <div className="absolute inset-x-0 bottom-0 min-h-26.5 bg-white/60 backdrop-blur flex flex-col justify-end items-center pt-5 pb-[max(3rem,calc(env(safe-area-inset-bottom)+1rem))] px-4">
         <div
           className="relative flex items-center w-full h-9 px-5 rounded-full overflow-hidden text-left"
           style={{ boxShadow: "0px 8px 40px 0px rgba(0,0,0,0.12)" }}

@@ -106,7 +106,7 @@ function Detail({ meetup, onBack }: DetailProps) {
                 <p className="w-11.5">Week</p>
                 <p className="whitespace-nowrap">{meetup.week}</p>
               </div>
-              <p className="text-[1.875rem] text-left text-white/80 mix-blend-plus-darker">
+              <p className="text-title-xl text-left text-white/80 mix-blend-plus-darker">
                 {meetup.title}
               </p>
             </div>
@@ -133,11 +133,11 @@ function Detail({ meetup, onBack }: DetailProps) {
       </div>
 
       {/* 하단 액션 바 */}
-      <div className="absolute inset-x-0 bottom-0 h-26.5 bg-white/60 backdrop-blur-sm flex flex-col justify-end items-center pt-5 pb-12 px-4">
+      <div className="absolute inset-x-0 bottom-0 min-h-26.5 bg-white/60 backdrop-blur-sm flex flex-col justify-end items-center pt-5 pb-[max(3rem,calc(env(safe-area-inset-bottom)+1rem))] px-4">
         <div className="flex gap-2 items-center w-full">
           <button
             type="button"
-            className="relative w-[8.5rem] h-[3rem] flex items-center justify-center gap-1 px-5 py-1.5 rounded-full overflow-hidden backdrop-blur-[20px] backdrop-saturate-180 text-[1.0625rem] font-medium"
+            className="relative flex-[8.5_1_0%] min-w-0 max-w-[8.5rem] h-[3rem] flex items-center justify-center gap-1 px-5 py-1.5 rounded-full overflow-hidden backdrop-blur-[20px] backdrop-saturate-180 text-[1.0625rem] font-medium"
             style={{ boxShadow: "0px 8px 40px 0px rgba(0,0,0,0.12)" }}
           >
             <div className="absolute inset-0 bg-white/65" />
@@ -151,7 +151,7 @@ function Detail({ meetup, onBack }: DetailProps) {
             type="button"
             onClick={applied || isApplying ? undefined : handleApply}
             disabled={applied || isApplying}
-            className="relative isolate w-[13.5rem] h-[3rem] flex items-center justify-center gap-1 px-4 py-1.5 rounded-[62.5rem] overflow-hidden backdrop-blur-[20px] backdrop-saturate-180 text-[1.0625rem] font-medium"
+            className="relative isolate flex-[13.5_1_0%] min-w-0 max-w-[13.5rem] h-[3rem] flex items-center justify-center gap-1 px-4 py-1.5 rounded-[62.5rem] overflow-hidden backdrop-blur-[20px] backdrop-saturate-180 text-[1.0625rem] font-medium"
             style={{ boxShadow: "0px 8px 40px 0px rgba(0,0,0,0.12)" }}
           >
             <div className="absolute inset-0 bg-white/75" />

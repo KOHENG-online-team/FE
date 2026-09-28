@@ -188,7 +188,7 @@ function App() {
     <AuthProvider>
       <AppliedMeetupsProvider>
         <HashRouter>
-          <div className="relative w-screen h-screen overflow-hidden">
+          <div className="relative w-screen h-dvh overflow-hidden">
             {/* TODO: 폴리시 단계에서 라우트 전환 애니메이션 추가 (Capacitor는 웹뷰라 자동으로 안 생김, 직접 구현해야 배포 시에도 보임) */}
             <ToastProvider>
               <Suspense fallback={null}>

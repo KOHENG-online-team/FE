@@ -145,7 +145,7 @@ function Home() {
 
       {/* 컨텐츠: 이번 달 요약/카드 또는 빈 상태 */}
       <div
-        className="absolute left-4 top-47.5 bottom-0 w-89.5 pt-5 pb-8 flex flex-col gap-9 items-start overflow-y-auto overflow-x-clip"
+        className="absolute inset-x-4 top-47.5 bottom-0 pt-5 pb-8 flex flex-col gap-9 items-start overflow-y-auto overflow-x-clip scrollbar-hide"
         style={{
           WebkitMaskImage:
             "linear-gradient(to bottom, transparent 0, black 1.25rem)",

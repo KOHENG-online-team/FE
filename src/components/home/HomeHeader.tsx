@@ -30,7 +30,7 @@ function HomeHeader({
   }, [selectedMonth, monthRefs]);
 
   return (
-    <div className="absolute left-4 top-20.5 w-89.5 flex flex-col gap-6">
+    <div className="absolute inset-x-4 top-20.5 flex flex-col gap-6">
       <SocialTabs active="social" onOpenMyPage={onOpenMyPage} />
       <div
         ref={tabsRef}

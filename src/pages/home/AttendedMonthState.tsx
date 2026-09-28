@@ -16,7 +16,7 @@ function AttendedMonthState({
 }: AttendedMonthStateProps) {
   return (
     <>
-      <div className="text-[1.5rem] leading-8.5 font-bold text-gray-100">
+      <div className="text-title-md leading-8.5 font-bold text-gray-100">
         <p>
           <span className="text-gray-60">{month}에 새로 만난 친구는 </span>
           <span>{newFriends}명,</span>

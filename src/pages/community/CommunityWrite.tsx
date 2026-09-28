@@ -53,7 +53,7 @@ function CommunityWrite() {
         <img src={checkIcon} alt="" className="size-6" />
       </CircleGlassButton>
 
-      <div className="absolute left-4 top-34.75 bottom-8 w-89.5 flex flex-col gap-2">
+      <div className="absolute inset-x-4 top-34.75 bottom-8 flex flex-col gap-2">
         <input
           value={title}
           onChange={(e) => setTitle(e.target.value)}

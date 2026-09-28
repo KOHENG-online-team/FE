@@ -94,7 +94,7 @@ function CountrySelect() {
         </svg>
       </CircleGlassButton>
 
-      <div className="absolute left-4 top-35.75 bottom-8 w-89.5 flex flex-col items-center bg-white rounded-[1.625rem] overflow-y-auto">
+      <div className="absolute inset-x-4 top-35.75 bottom-8 flex flex-col items-center bg-white rounded-[1.625rem] overflow-y-auto">
         {countries.map((country) => (
           <button
             key={country.code}

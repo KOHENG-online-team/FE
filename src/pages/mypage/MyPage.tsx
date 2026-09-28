@@ -104,7 +104,7 @@ function MyPage() {
 
       <BackButton className="absolute left-4 top-13.75" />
 
-      <div className="absolute left-4 top-36.25 w-89.5 flex items-center justify-between">
+      <div className="absolute inset-x-4 top-36.25 flex items-center justify-between">
         <div className="flex gap-4 items-center">
           <div className="relative shrink-0 size-15">
             <img
@@ -131,7 +131,7 @@ function MyPage() {
         </button>
       </div>
 
-      <div className="absolute left-4 top-59.5 w-89.5 flex flex-col items-center bg-white rounded-[1.625rem] overflow-hidden">
+      <div className="absolute inset-x-4 top-59.5 flex flex-col items-center bg-white rounded-[1.625rem] overflow-hidden">
         <button
           type="button"
           onClick={() => navigate("/mypage/country")}
@@ -151,7 +151,7 @@ function MyPage() {
         </button>
       </div>
 
-      <div className="absolute left-4 bottom-10 w-89.5 flex items-center justify-between">
+      <div className="absolute inset-x-4 bottom-[max(2.5rem,calc(env(safe-area-inset-bottom)+1rem))] flex items-center justify-between">
         <button
           type="button"
           onClick={() => setShowWithdrawConfirm(true)}

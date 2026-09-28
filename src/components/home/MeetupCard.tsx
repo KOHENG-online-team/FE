@@ -46,7 +46,7 @@ function MeetupCard({
         />
       </div>
 
-      <div className="relative flex justify-between items-start w-78.5">
+      <div className="relative flex justify-between items-start w-full max-w-78.5">
         <div
           className="grid text-white font-bold"
           style={{
@@ -55,7 +55,7 @@ function MeetupCard({
           }}
         >
           <p className="col-start-1 row-start-1 text-[1rem] w-11.5">Week</p>
-          <p className="col-start-1 row-start-1 mt-3.5 text-[3rem] w-11.5">
+          <p className="col-start-1 row-start-1 mt-3.5 text-display w-11.5">
             {week}
           </p>
         </div>
@@ -75,14 +75,14 @@ function MeetupCard({
         )}
       </div>
 
-      <div className="relative flex flex-col gap-4 items-start">
-        <p className="text-[1.875rem] font-bold text-white/80 whitespace-nowrap mix-blend-lighten">
+      <div className="relative flex flex-col gap-4 items-start w-full">
+        <p className="text-title-xl font-bold text-white/80 whitespace-nowrap mix-blend-lighten">
           {title}
         </p>
         <button
           type="button"
           onClick={button.variant === "primary" ? onApply : undefined}
-          className={`flex items-center justify-center gap-1 w-[19.9rem] h-[3rem] px-[0.38rem] py-1.5 rounded-[1.25rem] border border-white/20 backdrop-blur-[6px] backdrop-saturate-150 text-[1.0625rem] font-medium ${
+          className={`flex items-center justify-center gap-1 w-full max-w-[19.9rem] h-[3rem] px-[0.38rem] py-1.5 rounded-[1.25rem] border border-white/20 backdrop-blur-[6px] backdrop-saturate-150 text-[1.0625rem] font-medium ${
             button.variant === "primary"
               ? "bg-[rgba(0,145,255,0.85)] text-white"
               : "bg-white/85 text-[#007aff]"

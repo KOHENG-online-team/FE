@@ -10,7 +10,7 @@ function SchoolVerifyComplete() {
       <BackButton className="absolute left-4 top-13.75" />
 
       <div className="absolute left-4 top-35.75 flex flex-col gap-3.5">
-        <div className="flex flex-col text-[1.75rem] font-bold leading-[1.3] text-gray-90 whitespace-nowrap">
+        <div className="flex flex-col text-title-lg font-bold leading-[1.3] text-gray-90 whitespace-nowrap">
           <p>인증 사진 업로드가</p>
           <p>완료되었어요</p>
         </div>
@@ -23,7 +23,7 @@ function SchoolVerifyComplete() {
       <GlassButton
         label="확인"
         onClick={() => navigate("/home")}
-        className="absolute left-4 right-4 bottom-12 h-12"
+        className="absolute left-4 right-4 bottom-[max(3rem,calc(env(safe-area-inset-bottom)+1rem))] h-12"
       />
     </div>
   );
