@@ -1,6 +1,6 @@
 import week1Img from "../../assets/imgs/home/week1.jpg";
 // import week2Img from "../../assets/imgs/home/week2.png"; // 더미 meetups 배열 주석 처리하며 같이 보류
-import profileImg from "../../assets/imgs/home/profile.png";
+import defaultProfileImg from "../../assets/imgs/common/default-profile.svg";
 import konnectLogoImg from "../../assets/imgs/detail/konnect-logo.png";
 // 지도 이미지는 실제 지도 연동 전까지 보류 - 주소 글 + 외부 지도 링크로 대체
 // import mapImg from "../../assets/imgs/home/map.png";
@@ -40,7 +40,7 @@ export interface MonthlyAttendance {
 export function mapMonthlyFriendToAttendee(friend: MonthlyFriend): Attendee {
   return {
     name: friend.name ?? "이름 미설정",
-    avatar: profileImg,
+    avatar: defaultProfileImg,
     nationalityCode: friend.nationalityCode,
   };
 }

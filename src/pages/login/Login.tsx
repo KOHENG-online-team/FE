@@ -17,21 +17,12 @@ function isUserCancelled(error: unknown): boolean {
   );
 }
 
-/**
- * 에러 원인을 토스트에 그대로 노출하기 위해 code/status/message를 뽑아낸다.
- * TODO: 소셜 로그인 이슈 분석용 임시 조치. 원인 파악 끝나면 구글/애플 토스트 모두
- * 짧은 고정 문구로 되돌리고, 상세 원인은 로그로만 남길 것.
- */
-function getErrorDetail(error: unknown): string {
-  if (error instanceof ApiError) {
-    const code = error.code ? ` ${error.code}` : "";
-    return `[${error.status}${code}] ${error.message}`;
+/** 로그인 실패 토스트 문구. 상세 원인은 콘솔 로그로만 남김 */
+function getLoginErrorMessage(error: unknown, providerName: string): string {
+  if (error instanceof ApiError && error.status === 409) {
+    return "이미 다른 계정에 연결된 소셜 계정입니다.";
   }
-  if (error instanceof Error) {
-    const code = "code" in error ? (error as { code?: string }).code : undefined;
-    return code ? `[${code}] ${error.message}` : error.message;
-  }
-  return String(error);
+  return `${providerName} 로그인에 실패했습니다.`;
 }
 
 interface LoginProps {
@@ -62,40 +53,21 @@ function Login({
   const handleGoogleLogin = async () => {
     if (pendingProvider) return;
     setPendingProvider("google");
-    // TODO: 실기기에서 콘솔을 못 봐서(Mac 없음) 각 단계를 토스트로 임시 노출.
-    // 어디서 멈추는지 확인되면 이 단계별 토스트는 전부 제거할 것
     try {
-      showToast("1/4 구글 로그인 시작", 4000, true);
       const { result } = await SocialLogin.login({
         provider: "google",
         options: { scopes: ["email", "profile"] },
       });
       const idToken = result.responseType === "online" ? result.idToken : null;
-      console.log("[SocialLogin] Google idToken:", idToken);
-      showToast(
-        `2/4 네이티브 로그인 완료 (idToken ${idToken ? "O" : "X"})`,
-        4000,
-        true,
-      );
       if (!idToken) throw new Error("Google idToken을 받지 못했어요.");
 
       const authResult = await loginWithGoogle({ identityToken: idToken });
-      showToast("3/4 서버 로그인 완료", 4000, true);
       onGoogleLogin?.(authResult);
-      showToast("4/4 화면 이동 호출됨", 4000, true);
     } catch (error) {
-      if (isUserCancelled(error)) {
-        showToast(`취소로 판단돼 중단됨: ${getErrorDetail(error)}`, 5000, true);
-        return;
-      }
-      // TODO: 원인 분석용 임시 문구. 이슈 해결되면 "구글 로그인에 실패했습니다."로 되돌릴 것
-      showToast(
-        error instanceof ApiError && error.status === 409
-          ? "이미 다른 계정에 연결된 소셜 계정입니다."
-          : `구글 로그인 실패: ${getErrorDetail(error)}`,
-        5000,
-        true,
-      );
+      // 사용자가 직접 취소한 경우는 조용히 종료
+      if (isUserCancelled(error)) return;
+      console.error("[Login] 구글 로그인 실패", error);
+      showToast(getLoginErrorMessage(error, "구글"));
     } finally {
       setPendingProvider(null);
     }
@@ -105,36 +77,19 @@ function Login({
     if (pendingProvider) return;
     setPendingProvider("apple");
     try {
-      showToast("1/4 애플 로그인 시작", 4000, true);
       const { result } = await SocialLogin.login({
         provider: "apple",
         options: { scopes: ["email", "name"] },
       });
       const idToken = result.idToken;
-      console.log("[SocialLogin] Apple idToken:", idToken);
-      showToast(
-        `2/4 네이티브 로그인 완료 (idToken ${idToken ? "O" : "X"})`,
-        4000,
-        true,
-      );
       if (!idToken) throw new Error("Apple idToken을 받지 못했어요.");
 
       const authResult = await loginWithApple({ identityToken: idToken });
-      showToast("3/4 서버 로그인 완료", 4000, true);
       onAppleLogin?.(authResult);
-      showToast("4/4 화면 이동 호출됨", 4000, true);
     } catch (error) {
-      if (isUserCancelled(error)) {
-        showToast(`취소로 판단돼 중단됨: ${getErrorDetail(error)}`, 5000, true);
-        return;
-      }
-      showToast(
-        error instanceof ApiError && error.status === 409
-          ? "이미 다른 계정에 연결된 소셜 계정입니다."
-          : `애플 로그인 실패: ${getErrorDetail(error)}`,
-        5000,
-        true,
-      );
+      if (isUserCancelled(error)) return;
+      console.error("[Login] 애플 로그인 실패", error);
+      showToast(getLoginErrorMessage(error, "애플"));
     } finally {
       setPendingProvider(null);
     }

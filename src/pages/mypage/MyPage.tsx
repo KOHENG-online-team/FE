@@ -6,7 +6,7 @@ import Alert from "../../components/Alert";
 import CountryFlag from "../../components/CountryFlag";
 import { useToast } from "../../components/ToastProvider";
 import chevronLeft from "../../assets/imgs/home/chevron-left.svg";
-import profileImg from "../../assets/imgs/home/profile.png";
+import defaultProfileImg from "../../assets/imgs/common/default-profile.svg";
 import { useAuth } from "../../context/AuthContext";
 import { usersApi, ApiError } from "../../api";
 
@@ -108,7 +108,7 @@ function MyPage() {
         <div className="flex gap-4 items-center">
           <div className="relative shrink-0 size-15">
             <img
-              src={previewPhoto ?? user?.profileImageUrl ?? profileImg}
+              src={previewPhoto ?? user?.profileImageUrl ?? defaultProfileImg}
               alt=""
               className="absolute inset-0 size-full rounded-full object-cover"
             />

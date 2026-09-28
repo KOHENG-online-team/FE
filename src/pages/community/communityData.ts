@@ -1,4 +1,4 @@
-import profileImg from "../../assets/imgs/home/profile.png";
+import defaultProfileImg from "../../assets/imgs/common/default-profile.svg";
 import type {
   CommunityPost as ApiCommunityPost,
   CommunityComment as ApiCommunityComment,
@@ -73,7 +73,7 @@ function formatTimestamp(iso: string): string {
 function mapAuthor(author: PublicUser): CommunityPost["author"] {
   return {
     name: author.name ?? "익명",
-    avatar: author.profileImageUrl ?? profileImg,
+    avatar: author.profileImageUrl ?? defaultProfileImg,
     nationalityCode: author.nationalityCode,
   };
 }

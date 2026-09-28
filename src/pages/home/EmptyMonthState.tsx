@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { getRandomExperienceReview } from "./review";
+import CountryFlag from "../../components/CountryFlag";
 
 interface EmptyMonthStateProps {
   month: string;
@@ -17,17 +18,17 @@ function EmptyMonthState({ month, onJoinCurrentMonth }: EmptyMonthStateProps) {
           다른 사람들은 이런 경험을 했어요
         </p>
         <div className="flex flex-col gap-2.5 items-start w-full">
-          <div className="flex gap-1 items-center">
+          <div className="flex gap-2 items-center">
             <div className="relative shrink-0 size-10">
               <img
                 src={review.avatar}
                 alt=""
                 className="absolute inset-0 size-full rounded-full object-cover"
               />
-              <img
-                src={review.flag}
-                alt=""
-                className="absolute left-6.5 top-5 size-5 rounded-full"
+              <CountryFlag
+                nationalityCode={review.nationalityCode}
+                size={20}
+                className="absolute left-6.5 top-5"
               />
             </div>
             <p className="text-[0.875rem] font-medium text-gray-80">

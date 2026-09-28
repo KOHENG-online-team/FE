@@ -46,7 +46,7 @@ function MeetupCard({
         />
       </div>
 
-      <div className="relative flex justify-between items-start w-full max-w-78.5">
+      <div className="relative flex justify-between items-start w-full">
         <div
           className="grid text-white font-bold"
           style={{
@@ -82,7 +82,7 @@ function MeetupCard({
         <button
           type="button"
           onClick={button.variant === "primary" ? onApply : undefined}
-          className={`flex items-center justify-center gap-1 w-full max-w-[19.9rem] h-[3rem] px-[0.38rem] py-1.5 rounded-[1.25rem] border border-white/20 backdrop-blur-[6px] backdrop-saturate-150 text-[1.0625rem] font-medium ${
+          className={`flex items-center justify-center gap-1 w-full h-[3rem] px-[0.38rem] py-1.5 rounded-[1.25rem] border border-white/20 backdrop-blur-[6px] backdrop-saturate-150 text-[1.0625rem] font-medium ${
             button.variant === "primary"
               ? "bg-[rgba(0,145,255,0.85)] text-white"
               : "bg-white/85 text-[#007aff]"
