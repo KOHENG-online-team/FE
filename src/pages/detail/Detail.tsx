@@ -31,6 +31,9 @@ function Detail({ meetup, onBack }: DetailProps) {
   const [isApplying, setIsApplying] = useState(false);
   const status = getStatus(meetup.id);
   const applied = status !== null;
+  // 모집완료 모임은 이전 활동 열람용이라 공유/신청 막음
+  const isClosed = meetup.badge.variant === "closed";
+  const applyDisabled = isClosed || applied || isApplying;
 
   // 상세 화면 진입 시 신청 상태 다시 조회 (어드민 입금 확인 → 참가 확정 반영)
   useEffect(() => {
@@ -153,21 +156,24 @@ function Detail({ meetup, onBack }: DetailProps) {
         <div className="flex gap-2 items-center w-full">
           <button
             type="button"
-            onClick={handleShare}
+            onClick={isClosed ? undefined : handleShare}
+            disabled={isClosed}
             className="relative flex-[8.5_1_0%] min-w-0 max-w-[8.5rem] h-[3rem] flex items-center justify-center gap-1 px-5 py-1.5 rounded-full overflow-hidden backdrop-blur-[20px] backdrop-saturate-180 text-[1.0625rem] font-medium"
             style={{ boxShadow: "0px 8px 40px 0px rgba(0,0,0,0.12)" }}
           >
             <div className="absolute inset-0 bg-white/65" />
             <div className="absolute inset-0 bg-[#dddddd] mix-blend-color-burn" />
             <div className="absolute inset-0 bg-[#f7f7f7] mix-blend-darken" />
-            <span className="relative text-[1.0625rem] leading-none font-medium not-italic text-center text-[#1a1a1a] mix-blend-plus-darker">
+            <span
+              className={`relative text-[1.0625rem] leading-none font-medium not-italic text-center text-[#1a1a1a] mix-blend-plus-darker ${isClosed ? "opacity-40" : ""}`}
+            >
               모임 공유
             </span>
           </button>
           <button
             type="button"
-            onClick={applied || isApplying ? undefined : handleApply}
-            disabled={applied || isApplying}
+            onClick={applyDisabled ? undefined : handleApply}
+            disabled={applyDisabled}
             className="relative isolate flex-[13.5_1_0%] min-w-0 max-w-[13.5rem] h-[3rem] flex items-center justify-center gap-1 px-4 py-1.5 rounded-[62.5rem] overflow-hidden backdrop-blur-[20px] backdrop-saturate-180 text-[1.0625rem] font-medium"
             style={{ boxShadow: "0px 8px 40px 0px rgba(0,0,0,0.12)" }}
           >
@@ -177,13 +183,19 @@ function Detail({ meetup, onBack }: DetailProps) {
             <div className="absolute inset-0 bg-[#999999] mix-blend-overlay" />
             <div className="absolute inset-0 bg-[#0091ff] mix-blend-plus-darker" />
             <span
-              className={`relative leading-none text-white ${applied || isApplying ? "opacity-60" : ""}`}
+              className={`relative leading-none text-white ${applyDisabled ? "opacity-60" : ""}`}
             >
-              {status
-                ? APPLICATION_STATUS_LABEL[status]
-                : isApplying
-                  ? "신청 중..."
-                  : "참가 신청하기"}
+              {/* 시작 시각이 지난 모임은 신청 이력과 상관없이 모집완료.
+                  정원 마감(시작 전)은 내 신청 이력이 있으면 입금 확인 대기중/참가 확정 등 상태를 보여줌 */}
+              {meetup.isPast
+                ? "모집완료"
+                : status
+                  ? APPLICATION_STATUS_LABEL[status]
+                  : isClosed
+                    ? "모집완료"
+                    : isApplying
+                      ? "신청 중..."
+                      : "참가 신청하기"}
             </span>
           </button>
         </div>

@@ -80,6 +80,8 @@ export interface Meetup {
   badge: { variant: "open" | "upcoming" | "closed"; label: string };
   title: string;
   button: { label: string; variant: "primary" | "secondary" };
+  /** 모임 시작 시각이 지났는지 */
+  isPast: boolean;
   detail?: MeetupDetail;
 }
 
@@ -224,6 +226,7 @@ export function mapApiMeetupToCard(meetup: ApiMeetup, index: number): Meetup {
     badge: getBadge(meetup.canApply, isPast),
     title: meetup.title,
     button: getButton(meetup.canApply, isPast),
+    isPast,
     detail: {
       intro: [formatMeetupDateTime(meetup.startsAt), ...toLines(meetup.description)],
       host: {

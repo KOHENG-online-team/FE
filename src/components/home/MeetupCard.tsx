@@ -20,6 +20,9 @@ function MeetupCard({
 }: MeetupCardProps) {
   const { getStatus } = useAppliedMeetups();
   const status = button.variant === "primary" ? getStatus(id) : null;
+  // 모집완료 모임도 이전 활동을 볼 수 있도록 상세로 이동 (상세에서 공유/신청은 막힘)
+  const canOpenDetail =
+    button.variant === "primary" || badge.variant === "closed";
 
   return (
     <div
@@ -81,7 +84,7 @@ function MeetupCard({
         </p>
         <button
           type="button"
-          onClick={button.variant === "primary" ? onApply : undefined}
+          onClick={canOpenDetail ? onApply : undefined}
           className={`flex items-center justify-center gap-1 w-full h-[3rem] px-[0.38rem] py-1.5 rounded-[1.25rem] border border-white/20 backdrop-blur-[6px] backdrop-saturate-150 text-[1.0625rem] font-medium ${
             button.variant === "primary"
               ? "bg-[rgba(0,145,255,0.85)] text-white"
