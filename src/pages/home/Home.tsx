@@ -11,6 +11,7 @@ import {
   mapMonthlyFriendToAttendee,
   type Meetup,
 } from "./homeData";
+import { useAppliedMeetups } from "./AppliedMeetupsContext";
 import { homeApi, friendsApi, meetupsApi } from "../../api";
 import type { GetMonthlyFriendsResponse } from "../../api/friends";
 
@@ -27,6 +28,12 @@ function Home() {
   >(null);
   const monthRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const navigate = useNavigate();
+  const { refresh: refreshApplications } = useAppliedMeetups();
+
+  // 홈 진입 시 신청 상태 다시 조회 (카드 버튼의 입금 확인 대기중 → 참가 확정 반영)
+  useEffect(() => {
+    refreshApplications();
+  }, [refreshApplications]);
 
   const selectedMonthNum = parseInt(selectedMonth, 10);
   const isFutureMonth = selectedMonthNum > CURRENT_MONTH_NUM;

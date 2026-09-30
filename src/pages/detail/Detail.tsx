@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Meetup } from "../home/homeData";
 import MeetupInfoCards from "./MeetupInfoCards";
 // import Login from "../login/Login"; // 참가 신청 시 로그인 유도가 다시 필요해지면 복구
@@ -22,7 +22,7 @@ function Detail({ meetup, onBack }: DetailProps) {
   // 참가 신청 시 로그인 오버레이를 띄우던 부분. 지금은 임시로 꺼둠 — 되돌리려면
   // 아래 주석 처리된 useState/Login 관련 줄들과 "react"의 useState import를 복구할 것
   // const [showLogin, setShowLogin] = useState(false);
-  const { getStatus, applyToMeetup } = useAppliedMeetups();
+  const { getStatus, applyToMeetup, refresh } = useAppliedMeetups();
   const { user } = useAuth();
   const { showToast: showGlobalToast } = useToast();
   // 이 화면의 토스트는 하단 버튼을 가리지 않도록 버튼 위에 띄움
@@ -31,6 +31,11 @@ function Detail({ meetup, onBack }: DetailProps) {
   const [isApplying, setIsApplying] = useState(false);
   const status = getStatus(meetup.id);
   const applied = status !== null;
+
+  // 상세 화면 진입 시 신청 상태 다시 조회 (어드민 입금 확인 → 참가 확정 반영)
+  useEffect(() => {
+    refresh();
+  }, [meetup.id, refresh]);
 
   const handleApply = async () => {
     // setShowLogin(true); // 참가 신청과 함께 로그인을 다시 유도하고 싶으면 주석 해제
