@@ -135,19 +135,25 @@ function isPastMeetup(startsAt: string): boolean {
   return new Date(startsAt).getTime() < Date.now();
 }
 
+/*
+ * TODO: "모집예정" 배지 / "오픈 알림 받기" 버튼 - 백엔드 API 없어서 주석 처리
+ * - 모임에 "신청 오픈 예정" 상태/필드가 없음 (MeetupStatus는 DRAFT/PUBLISHED/CANCELLED/COMPLETED뿐, applyOpensAt 같은 필드 없음)
+ * - 오픈 알림 신청 API, 푸시 알림(APNs/FCM) 발송 수단도 없음
+ * - 기존엔 canApply=false면 모집예정/오픈 알림 받기로 표시했는데, 공개(PUBLISHED)된 시작 전 모임에서
+ *   canApply가 false인 경우는 정원 마감뿐이라 마감된 모임에 "오픈 알림 받기"가 뜨는 문제가 있었음
+ * - 그래서 지금은 신청 불가(정원 마감 포함)를 모두 "모집완료"로 표시
+ * - 백엔드에 오픈 예정 필드 + 알림 API가 생기면 아래 분기 복구 후 오픈 예정 조건으로 교체할 것
+ *     : { variant: "upcoming", label: "모집예정" }
+ *     : { label: "오픈 알림 받기", variant: "secondary" }
+ */
 function getBadge(canApply: boolean, isPast: boolean): Meetup["badge"] {
-  if (isPast) return { variant: "closed", label: "모집완료" };
-  // 정원 마감 상태는 없어서 신청 가능 여부만으로 모집중/모집예정 구분
-  return canApply
-    ? { variant: "open", label: "모집중" }
-    : { variant: "upcoming", label: "모집예정" };
+  if (isPast || !canApply) return { variant: "closed", label: "모집완료" };
+  return { variant: "open", label: "모집중" };
 }
 
 function getButton(canApply: boolean, isPast: boolean): Meetup["button"] {
-  if (isPast) return { label: "모집완료", variant: "secondary" };
-  return canApply
-    ? { label: "참가 신청하기", variant: "primary" }
-    : { label: "오픈 알림 받기", variant: "secondary" };
+  if (isPast || !canApply) return { label: "모집완료", variant: "secondary" };
+  return { label: "참가 신청하기", variant: "primary" };
 }
 
 // TODO: 디자이너가 사진 기준으로 팔레트를 매핑해준 부분이라 확정 로직 아님. 순환 임시 처리, 디자이너 확인 후 교체
