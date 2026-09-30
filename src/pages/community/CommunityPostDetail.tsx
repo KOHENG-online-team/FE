@@ -1,15 +1,17 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Navigate, useNavigate, useParams } from "react-router-dom";
 import BackButton from "../../components/BackButton";
 import GlassButton from "../../components/GlassButton";
+import CircleGlassButton from "../../components/CircleGlassButton";
 import ActionSheet from "../../components/ActionSheet";
 import Alert from "../../components/Alert";
 import CountryFlag from "../../components/CountryFlag";
 import { useToast } from "../../components/ToastProvider";
 import { useAuth } from "../../context/AuthContext";
 import moreIcon from "../../assets/imgs/community/more.svg";
-import heartIcon from "../../assets/imgs/community/heart.svg";
+// import heartIcon from "../../assets/imgs/community/heart.svg"; // 댓글 좋아요 숨김 처리로 미사용
 import commentIcon from "../../assets/imgs/community/comment.svg";
+import checkIcon from "../../assets/imgs/community/check.svg";
 // import { communityPosts } from "./communityData"; // 더미 데이터 - 이제 id로 API 단건 조회
 import { mapApiCommentToUi, mapApiPostToUi, type CommunityPost } from "./communityData";
 import { communityApi, ApiError } from "../../api";
@@ -41,6 +43,15 @@ function CommunityPostDetail() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const isOwnPost = !!user && user.id === post?.authorId;
+  const commentInputRef = useRef<HTMLTextAreaElement>(null);
+
+  // 입력 내용에 맞춰 댓글 입력칸 높이 조절 (최대 높이는 max-h로 제한)
+  useLayoutEffect(() => {
+    const el = commentInputRef.current;
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = `${el.scrollHeight}px`;
+  }, [commentBody]);
 
   useEffect(() => {
     if (!id) return;
@@ -314,17 +325,18 @@ function CommunityPostDetail() {
                         )}
                       </div>
                     </div>
-                    <p className="text-[0.875rem] leading-normal font-normal text-gray-80 w-full">
+                    <p className="text-[0.875rem] leading-normal font-normal text-gray-80 w-full whitespace-pre-wrap break-words">
                       {comment.body}
                     </p>
                   </div>
-                  {/* TODO: 댓글 좋아요 API 연동 - 백엔드에 댓글 좋아요 엔드포인트/likeCount 필드 자체가 없어 항상 0, 클릭 불가 */}
+                  {/* TODO: 댓글 좋아요 API 연동 - 백엔드에 댓글 좋아요 엔드포인트/likeCount 필드가 없어 숨김 처리. API 생기면 주석 해제
                   <div className="flex gap-1 items-center">
                     <img src={heartIcon} alt="" className="size-5" />
                     <p className="text-[0.875rem] font-medium text-gray-60">
                       {comment.likes}
                     </p>
                   </div>
+                  */}
                 </div>
               ))}
             </div>
@@ -333,23 +345,33 @@ function CommunityPostDetail() {
       </div>
 
       <div className="absolute inset-x-0 bottom-0 min-h-26.5 bg-white/60 backdrop-blur flex flex-col justify-end items-center pt-5 pb-[max(3rem,calc(env(safe-area-inset-bottom)+1rem))] px-4">
-        <div
-          className="relative flex items-center w-full h-9 px-5 rounded-full overflow-hidden text-left"
-          style={{ boxShadow: "0px 8px 40px 0px rgba(0,0,0,0.12)" }}
-        >
-          <div className="absolute inset-0 bg-white/65" />
-          <div className="absolute inset-0 bg-[#dddddd] mix-blend-color-burn" />
-          <div className="absolute inset-0 bg-[#f7f7f7] mix-blend-darken" />
-          <input
-            id="comment-input"
-            value={commentBody}
-            onChange={(e) => setCommentBody(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") handleSubmitComment();
-            }}
-            placeholder="댓글을 남겨주세요"
-            className="relative flex-1 bg-transparent text-[1.0625rem] text-gray-90 placeholder:text-gray-60 outline-none"
-          />
+        <div className="flex items-end gap-2 w-full">
+          <div
+            className="relative flex-1 flex items-center min-h-9 px-5 rounded-[1.125rem] overflow-hidden text-left"
+            style={{ boxShadow: "0px 8px 40px 0px rgba(0,0,0,0.12)" }}
+          >
+            <div className="absolute inset-0 bg-white/65" />
+            <div className="absolute inset-0 bg-[#dddddd] mix-blend-color-burn" />
+            <div className="absolute inset-0 bg-[#f7f7f7] mix-blend-darken" />
+            {/* 엔터는 줄바꿈, 최대 5줄까지 높이가 늘어나고 이후엔 내부 스크롤(스크롤바 숨김) */}
+            <textarea
+              id="comment-input"
+              ref={commentInputRef}
+              rows={1}
+              value={commentBody}
+              onChange={(e) => setCommentBody(e.target.value)}
+              placeholder="댓글을 남겨주세요"
+              className="relative flex-1 block py-1.75 max-h-[7.75rem] resize-none bg-transparent text-[1.0625rem] leading-5.5 text-gray-90 placeholder:text-gray-60 outline-none scrollbar-hide"
+            />
+          </div>
+          {/* 전송 버튼 - 별도 디자인이 없어 글쓰기 화면의 게시하기 버튼 스타일을 재사용 */}
+          <CircleGlassButton
+            ariaLabel="댓글 등록"
+            onClick={handleSubmitComment}
+            className={`relative shrink-0 size-9 ${commentBody.trim() ? "" : "opacity-50"}`}
+          >
+            <img src={checkIcon} alt="" className="size-5" />
+          </CircleGlassButton>
         </div>
       </div>
 
