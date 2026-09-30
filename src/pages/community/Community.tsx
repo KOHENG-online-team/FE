@@ -76,7 +76,7 @@ function Community() {
       </div>
 
       <div
-        className="absolute inset-x-4 top-47.5 bottom-0 pb-8 flex flex-col gap-4 items-start overflow-y-auto overflow-x-clip"
+        className="absolute inset-x-4 top-47.5 bottom-0 pt-5 pb-8 flex flex-col gap-4 items-start overflow-y-auto overflow-x-clip"
         style={{
           WebkitMaskImage:
             "linear-gradient(to bottom, transparent 0, black 1.25rem)",
