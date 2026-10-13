@@ -4,6 +4,9 @@ import 'flag-icons/css/flag-icons.min.css'
 import './index.css'
 import App from './App.tsx'
 import { initSocialLogin } from './lib/socialLogin'
+import { initAnalytics } from './lib/analytics'
+
+initAnalytics()
 
 initSocialLogin().catch((error) => {
   console.error('[SocialLogin] initialize failed', error)

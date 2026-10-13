@@ -11,6 +11,7 @@ import { getMe } from "../api/users";
 import { getAccessToken } from "../api/token";
 import type { PublicUser } from "../api/types";
 import { logoutSocialLogin } from "../lib/socialLogin";
+import { setAnalyticsUserId } from "../lib/analytics";
 
 interface AuthContextValue {
   user: PublicUser | null;
@@ -52,6 +53,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       cancelled = true;
     };
   }, []);
+
+  // 로그인/로그아웃/계정 전환을 모두 user 변화로 감지해서 GA 사용자 id를 맞춤
+  const userId = user?.id ?? null;
+  useEffect(() => {
+    if (isLoading) return;
+    setAnalyticsUserId(userId);
+  }, [userId, isLoading]);
 
   const login = useCallback<typeof authApi.login>(async (email, password) => {
     const result = await authApi.login(email, password);

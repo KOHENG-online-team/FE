@@ -11,9 +11,11 @@ import {
   Routes,
   Route,
   Navigate,
+  useLocation,
   useNavigate,
   useParams,
 } from "react-router-dom";
+import { trackScreen } from "./lib/analytics";
 import bgVideo from "./assets/videos/bg.mp4";
 import bgPoster from "./assets/imgs/onboarding/bg-poster.jpg";
 import { AppliedMeetupsProvider } from "./pages/home/AppliedMeetupsContext";
@@ -184,11 +186,23 @@ function RootRedirect() {
   return <Navigate to={isAuthenticated ? "/home" : "/onboarding/1"} replace />;
 }
 
+/**
+ * HashRouter는 # 뒤 경로만 바뀌어서 Firebase가 화면 전환을 자동으로 못 잡음 - 경로가 바뀔 때마다 직접 기록.
+ */
+function ScreenTracker() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    trackScreen(pathname);
+  }, [pathname]);
+  return null;
+}
+
 function App() {
   return (
     <AuthProvider>
       <AppliedMeetupsProvider>
         <HashRouter>
+          <ScreenTracker />
           <div className="relative w-screen h-dvh overflow-hidden">
             {/* TODO: 폴리시 단계에서 라우트 전환 애니메이션 추가 (Capacitor는 웹뷰라 자동으로 안 생김, 직접 구현해야 배포 시에도 보임) */}
             <ToastProvider>
