@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import partyImg from "../../assets/imgs/onboarding/onboarding-party.png";
-import partyConfetti from "../../assets/gifs/party-confetti.gif";
 
 function Onboarding6({ onNext }: { onNext: () => void }) {
   useEffect(() => {
@@ -24,12 +23,6 @@ function Onboarding6({ onNext }: { onNext: () => void }) {
           className="w-full h-full object-cover"
         />
       </div>
-
-      <img
-        src={partyConfetti}
-        alt="개강파티 컨페티"
-        className="onboarding5-confetti absolute inset-0 w-full h-full object-cover pointer-events-none"
-      />
     </>
   );
 }

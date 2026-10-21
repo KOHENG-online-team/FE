@@ -169,11 +169,6 @@ body,
   animation: fadeInFull 0.8s ease-out 5.5s forwards;
 }
 
-.onboarding4-confetti {
-  opacity: 0;
-  animation: fadeInFull 0.8s ease-out 5.5s forwards;
-}
-
 .text4-prev {
   font-size: var(--text-title-2xl);
   font-weight: 700;
@@ -296,11 +291,6 @@ body,
 }
 
 .onboarding5-photo {
-  opacity: 0;
-  animation: fadeInFull 0.8s ease-out 0.8s forwards;
-}
-
-.onboarding5-confetti {
   opacity: 0;
   animation: fadeInFull 0.8s ease-out 0.8s forwards;
 }

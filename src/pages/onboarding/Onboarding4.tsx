@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import boardgameImg from "../../assets/imgs/onboarding/onboarding-boardgame.png";
-import boardgameConfetti from "../../assets/gifs/boardgame-confetti.gif";
 
 function Onboarding4({ onNext }: { onNext: () => void }) {
   useEffect(() => {
@@ -31,12 +30,6 @@ function Onboarding4({ onNext }: { onNext: () => void }) {
           className="w-full h-full object-cover"
         />
       </div>
-
-      <img
-        src={boardgameConfetti}
-        alt="보드게임 컨페티"
-        className="onboarding4-confetti absolute inset-0 w-full h-full object-cover pointer-events-none"
-      />
     </>
   );
 }

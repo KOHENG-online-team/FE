@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import karaokeImg from "../../assets/imgs/onboarding/onboarding-karaoke.png";
-import karaokeConfetti from "../../assets/gifs/karaoke-confetti.gif";
 
 function Onboarding5({ onNext }: { onNext: () => void }) {
   useEffect(() => {
@@ -24,12 +23,6 @@ function Onboarding5({ onNext }: { onNext: () => void }) {
           className="w-full h-full object-cover"
         />
       </div>
-
-      <img
-        src={karaokeConfetti}
-        alt="노래방 컨페티"
-        className="onboarding5-confetti absolute inset-0 w-full h-full object-cover pointer-events-none"
-      />
     </>
   );
 }
