@@ -1,4 +1,4 @@
-import { useRef, useState, type ChangeEvent } from "react";
+import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import BackButton from "../../components/BackButton";
 import ActionSheet from "../../components/ActionSheet";
@@ -21,6 +21,25 @@ function MyPage() {
   const { user, logout, refreshUser } = useAuth();
   const { showToast } = useToast();
   const navigate = useNavigate();
+
+  // 앱을 켜둔 사이 관리자가 학교 인증을 승인/반려했을 수 있어 진입 시 최신 상태로 갱신
+  useEffect(() => {
+    refreshUser().catch(() => {});
+  }, [refreshUser]);
+
+  // 한 번도 안 올렸거나 반려된 경우만 제출 가능 (백엔드도 대기/승인 상태 제출은 409로 막음)
+  const handleSchoolVerify = () => {
+    const status = user?.studentVerificationStatus;
+    if (status === "APPROVED") {
+      showToast("학교 인증이 완료된 상태입니다.");
+      return;
+    }
+    if (status === "PENDING") {
+      showToast("학교 인증 승인 대기중입니다.");
+      return;
+    }
+    navigate("/verify");
+  };
 
   const handleLogout = () => {
     logout();
@@ -148,6 +167,20 @@ function MyPage() {
               className="size-3.5 -scale-x-100 opacity-30"
             />
           </span>
+        </button>
+        <div className="h-px self-stretch mx-4 bg-gray-30" />
+        {/* 온보딩에서 가입만 하고 나간 사용자가 학교 인증을 다시 찾을 수 있도록 추가 */}
+        <button
+          type="button"
+          onClick={handleSchoolVerify}
+          className="flex h-13 items-center justify-between w-full px-4"
+        >
+          <span className="text-[1.0625rem] text-black">학교 인증</span>
+          <img
+            src={chevronLeft}
+            alt=""
+            className="size-3.5 -scale-x-100 opacity-30"
+          />
         </button>
       </div>
 
