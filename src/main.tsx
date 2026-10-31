@@ -5,8 +5,10 @@ import './index.css'
 import App from './App.tsx'
 import { initSocialLogin } from './lib/socialLogin'
 import { initAnalytics } from './lib/analytics'
+import { initBackButton } from './lib/backButton'
 
 initAnalytics()
+initBackButton()
 
 initSocialLogin().catch((error) => {
   console.error('[SocialLogin] initialize failed', error)

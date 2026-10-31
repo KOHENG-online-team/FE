@@ -19,7 +19,11 @@ import { trackScreen } from "./lib/analytics";
 import bgVideo from "./assets/videos/bg.mp4";
 import bgPoster from "./assets/imgs/onboarding/bg-poster.jpg";
 import { AppliedMeetupsProvider } from "./pages/home/AppliedMeetupsContext";
-import { ToastProvider } from "./components/ToastProvider";
+import { ToastProvider, useToast } from "./components/ToastProvider";
+import {
+  EXIT_CONFIRM_INTERVAL,
+  setExitToastHandler,
+} from "./lib/backButton";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 
 const loadOnboarding = () => import("./pages/onboarding/Onboarding");
@@ -197,6 +201,21 @@ function ScreenTracker() {
   return null;
 }
 
+/**
+ * 안드로이드 뒤로가기 종료 안내 토스트 연결 (리스너는 main.tsx에서 등록, 토스트만 여기서 넘김).
+ * 기기 글꼴이 커도 토스트 밖으로 글자가 넘치지 않게 multiline(자동 줄바꿈)으로 띄움
+ */
+function BackButtonToastBridge() {
+  const { showToast } = useToast();
+  useEffect(() => {
+    setExitToastHandler((message) =>
+      showToast(message, EXIT_CONFIRM_INTERVAL, true),
+    );
+    return () => setExitToastHandler(null);
+  }, [showToast]);
+  return null;
+}
+
 function App() {
   return (
     <AuthProvider>
@@ -206,6 +225,7 @@ function App() {
           <div className="relative w-screen h-dvh overflow-hidden">
             {/* TODO: 폴리시 단계에서 라우트 전환 애니메이션 추가 (Capacitor는 웹뷰라 자동으로 안 생김, 직접 구현해야 배포 시에도 보임) */}
             <ToastProvider>
+              <BackButtonToastBridge />
               <Suspense fallback={null}>
                 <Routes>
                   <Route
