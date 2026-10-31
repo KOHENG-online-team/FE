@@ -4,6 +4,7 @@ import type {
   CommunityComment as ApiCommunityComment,
 } from "../../api/community";
 import type { PublicUser } from "../../api/types";
+import { formatRelativeTime } from "../../lib/relativeTime";
 
 export interface Comment {
   id: string;
@@ -62,14 +63,6 @@ export interface CommunityPost {
 //   },
 // ];
 
-/** "8/4 12:23" 형식으로 변환 */
-function formatTimestamp(iso: string): string {
-  const d = new Date(iso);
-  const hh = String(d.getHours()).padStart(2, "0");
-  const mm = String(d.getMinutes()).padStart(2, "0");
-  return `${d.getMonth() + 1}/${d.getDate()} ${hh}:${mm}`;
-}
-
 /** 작성자 계정이 삭제되면 백엔드가 author를 null로 내려준다 */
 function mapAuthor(author: PublicUser | null): CommunityPost["author"] {
   if (!author) {
@@ -91,7 +84,7 @@ export function mapApiCommentToUi(comment: ApiCommunityComment): Comment {
     id: comment.id,
     authorId: comment.authorId,
     author: mapAuthor(comment.author),
-    timestamp: formatTimestamp(comment.createdAt),
+    timestamp: formatRelativeTime(comment.createdAt),
     body: comment.body,
     // 백엔드에 댓글 좋아요 기능 자체가 없어서 항상 0
     likes: 0,
@@ -103,7 +96,7 @@ export function mapApiPostToUi(post: ApiCommunityPost): CommunityPost {
     id: post.id,
     authorId: post.authorId,
     author: mapAuthor(post.author),
-    timestamp: formatTimestamp(post.createdAt),
+    timestamp: formatRelativeTime(post.createdAt),
     title: post.title,
     body: post.body,
     likes: post.likeCount,
