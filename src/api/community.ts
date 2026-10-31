@@ -5,7 +5,7 @@ export interface CommunityComment {
   id: string;
   postId: string;
   authorId: string;
-  author: PublicUser;
+  author: PublicUser | null;
   body: string;
   language: string | null;
   deletedAt: string | null;
@@ -23,7 +23,7 @@ export interface CommunityPost {
   viewCount: number;
   likeCount: number;
   authorId: string;
-  author: PublicUser;
+  author: PublicUser | null;
   deletedAt: string | null;
   deletedById: string | null;
   comments?: CommunityComment[];

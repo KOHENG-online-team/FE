@@ -12,20 +12,20 @@ import {
   type Meetup,
 } from "./homeData";
 import { useAppliedMeetups } from "./AppliedMeetupsContext";
-import { homeApi, friendsApi, meetupsApi } from "../../api";
+import { friendsApi, meetupsApi } from "../../api";
 import type { GetMonthlyFriendsResponse } from "../../api/friends";
 
 const CURRENT_MONTH_NUM = new Date().getMonth() + 1;
 
 function Home() {
   const [selectedMonth, setSelectedMonth] = useState(CURRENT_MONTH);
-  const [meetups, setMeetups] = useState<Meetup[]>([]);
   const [monthlyFriends, setMonthlyFriends] =
     useState<GetMonthlyFriendsResponse | null>(null);
-  // 현재 달보다 미래인 달 탭에서 보여줄 모임 목록. null이면 아직 조회 전
-  const [futureMonthMeetups, setFutureMonthMeetups] = useState<
-    Meetup[] | null
-  >(null);
+  // 마지막으로 조회한 달의 모임 목록. 달을 바꾸면 새 결과가 올 때까지 이전 달 목록은 무시
+  const [loadedMeetups, setLoadedMeetups] = useState<{
+    month: number;
+    items: Meetup[];
+  } | null>(null);
   const monthRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const navigate = useNavigate();
   const { refresh: refreshApplications } = useAppliedMeetups();
@@ -37,35 +37,9 @@ function Home() {
 
   const selectedMonthNum = parseInt(selectedMonth, 10);
   const isFutureMonth = selectedMonthNum > CURRENT_MONTH_NUM;
-
-  useEffect(() => {
-    let cancelled = false;
-
-    homeApi
-      .getHome()
-      .then((res) => {
-        if (cancelled) return;
-        // recommendedMeetups는 "이번 달 것만"이 아니라 그냥 추천 목록이라
-        // 다른 달 모임이 섞여 있을 수 있어 이번 달 것만 걸러냄
-        const now = new Date();
-        const thisMonth = res.recommendedMeetups.filter((meetup) => {
-          const startsAt = new Date(meetup.startsAt);
-          return (
-            startsAt.getFullYear() === now.getFullYear() &&
-            startsAt.getMonth() + 1 === CURRENT_MONTH_NUM
-          );
-        });
-        setMeetups(thisMonth.map(mapApiMeetupToCard));
-      })
-      // 사용자에게는 노출하지 않고 개발자 확인용으로만 콘솔에 기록
-      .catch((error) => {
-        if (!cancelled) console.error("[Home] getHome 실패", error);
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  // 선택한 달(이번 달 이후)의 모임 목록. null이면 아직 조회 전
+  const monthMeetups =
+    loadedMeetups?.month === selectedMonthNum ? loadedMeetups.items : null;
 
   useEffect(() => {
     let cancelled = false;
@@ -88,28 +62,23 @@ function Home() {
   }, [selectedMonth]);
 
   useEffect(() => {
-    if (!isFutureMonth) {
-      setFutureMonthMeetups(null);
-      return;
-    }
+    // 지난 달은 모임 목록 대신 요약만 보여줘서 조회하지 않음
+    if (selectedMonthNum < CURRENT_MONTH_NUM) return;
 
     let cancelled = false;
     const year = new Date().getFullYear();
     const from = new Date(year, selectedMonthNum - 1, 1).toISOString();
-    const to = new Date(
-      year,
-      selectedMonthNum,
-      0,
-      23,
-      59,
-      59,
-    ).toISOString();
+    const to = new Date(year, selectedMonthNum, 0, 23, 59, 59).toISOString();
 
     meetupsApi
-      .getMeetups({ from, to })
+      // 한 달 모임이 100개(API 최대 limit)를 넘을 일은 없다고 보고 페이지네이션 생략
+      .getMeetups({ from, to, limit: 100 })
       .then((res) => {
         if (!cancelled) {
-          setFutureMonthMeetups(res.items.map(mapApiMeetupToCard));
+          setLoadedMeetups({
+            month: selectedMonthNum,
+            items: res.items.map(mapApiMeetupToCard),
+          });
         }
       })
       // 사용자에게는 노출하지 않고 개발자 확인용으로만 콘솔에 기록
@@ -120,7 +89,7 @@ function Home() {
     return () => {
       cancelled = true;
     };
-  }, [isFutureMonth, selectedMonthNum]);
+  }, [selectedMonthNum]);
 
   const monthSummary = !monthlyFriends ? null : monthlyFriends.newFriendCount >
       0 || monthlyFriends.reunitedFriendCount > 0 ? (
@@ -156,29 +125,25 @@ function Home() {
         style={{
           WebkitMaskImage:
             "linear-gradient(to bottom, transparent 0, black 1.25rem)",
-          maskImage:
-            "linear-gradient(to bottom, transparent 0, black 1.25rem)",
+          maskImage: "linear-gradient(to bottom, transparent 0, black 1.25rem)",
         }}
       >
         {selectedMonth === CURRENT_MONTH ? (
           <MonthlyMeetups
             month={selectedMonth}
-            meetups={meetups}
+            meetups={monthMeetups ?? []}
             newFriendCount={monthlyFriends?.newFriendCount}
             reunitedFriendCount={monthlyFriends?.reunitedFriendCount}
             onSelectMeetup={(meetup) => navigate(`/home/meetup/${meetup.id}`)}
           />
         ) : isFutureMonth ? (
-          futureMonthMeetups === null ? null : futureMonthMeetups.length >
-            0 ? (
+          monthMeetups === null ? null : monthMeetups.length > 0 ? (
             <MonthlyMeetups
               month={selectedMonth}
-              meetups={futureMonthMeetups}
+              meetups={monthMeetups}
               newFriendCount={monthlyFriends?.newFriendCount}
               reunitedFriendCount={monthlyFriends?.reunitedFriendCount}
-              onSelectMeetup={(meetup) =>
-                navigate(`/home/meetup/${meetup.id}`)
-              }
+              onSelectMeetup={(meetup) => navigate(`/home/meetup/${meetup.id}`)}
             />
           ) : (
             monthSummary

@@ -70,7 +70,15 @@ function formatTimestamp(iso: string): string {
   return `${d.getMonth() + 1}/${d.getDate()} ${hh}:${mm}`;
 }
 
-function mapAuthor(author: PublicUser): CommunityPost["author"] {
+/** 작성자 계정이 삭제되면 백엔드가 author를 null로 내려준다 */
+function mapAuthor(author: PublicUser | null): CommunityPost["author"] {
+  if (!author) {
+    return {
+      name: "탈퇴한 사용자",
+      avatar: defaultProfileImg,
+      nationalityCode: null,
+    };
+  }
   return {
     name: author.name ?? "익명",
     avatar: author.profileImageUrl ?? defaultProfileImg,
