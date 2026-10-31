@@ -2,7 +2,6 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Navigate, useNavigate, useParams } from "react-router-dom";
 import BackButton from "../../components/BackButton";
 import GlassButton from "../../components/GlassButton";
-import CircleGlassButton from "../../components/CircleGlassButton";
 import ActionSheet from "../../components/ActionSheet";
 import Alert from "../../components/Alert";
 import CountryFlag from "../../components/CountryFlag";
@@ -11,9 +10,13 @@ import { useAuth } from "../../context/AuthContext";
 import moreIcon from "../../assets/imgs/community/more.svg";
 // import heartIcon from "../../assets/imgs/community/heart.svg"; // 댓글 좋아요 숨김 처리로 미사용
 import commentIcon from "../../assets/imgs/community/comment.svg";
-import checkIcon from "../../assets/imgs/community/check.svg";
+import sendIcon from "../../assets/imgs/community/send.svg";
 // import { communityPosts } from "./communityData"; // 더미 데이터 - 이제 id로 API 단건 조회
-import { mapApiCommentToUi, mapApiPostToUi, type CommunityPost } from "./communityData";
+import {
+  mapApiCommentToUi,
+  mapApiPostToUi,
+  type CommunityPost,
+} from "./communityData";
 import { communityApi, ApiError } from "../../api";
 
 function getFeatureLockedMessage(
@@ -22,8 +25,10 @@ function getFeatureLockedMessage(
   notFoundMessage: string,
 ): string {
   if (error instanceof ApiError) {
-    if (error.code === "SCHOOL_VERIFICATION_REQUIRED") return "학교 인증이 필요합니다.";
-    if (error.code === "PROFILE_INCOMPLETE") return "프로필을 먼저 완성해주세요.";
+    if (error.code === "SCHOOL_VERIFICATION_REQUIRED")
+      return "학교 인증이 필요합니다.";
+    if (error.code === "PROFILE_INCOMPLETE")
+      return "프로필을 먼저 완성해주세요.";
     if (error.status === 404) return notFoundMessage;
   }
   return fallback;
@@ -36,7 +41,9 @@ function CommunityPostDetail() {
   const [commentBody, setCommentBody] = useState("");
   const [showMenu, setShowMenu] = useState(false);
   const [showDeletePostConfirm, setShowDeletePostConfirm] = useState(false);
-  const [deletingCommentId, setDeletingCommentId] = useState<string | null>(null);
+  const [deletingCommentId, setDeletingCommentId] = useState<string | null>(
+    null,
+  );
   // API 응답에 "내가 좋아요 눌렀는지" 필드가 없어서 세션 내에서만 추적 - 새로고침하면 초기화됨
   const [liked, setLiked] = useState(false);
   const { showToast } = useToast();
@@ -162,7 +169,10 @@ function CommunityPostDetail() {
       await communityApi.deleteCommunityComment(commentId);
       setPost((prev) =>
         prev
-          ? { ...prev, comments: prev.comments.filter((c) => c.id !== commentId) }
+          ? {
+              ...prev,
+              comments: prev.comments.filter((c) => c.id !== commentId),
+            }
           : prev,
       );
     } catch (error) {
@@ -202,8 +212,7 @@ function CommunityPostDetail() {
         style={{
           WebkitMaskImage:
             "linear-gradient(to bottom, transparent 0, black 1.25rem)",
-          maskImage:
-            "linear-gradient(to bottom, transparent 0, black 1.25rem)",
+          maskImage: "linear-gradient(to bottom, transparent 0, black 1.25rem)",
         }}
       >
         <div className="w-full max-w-89.5 shrink-0 flex flex-col gap-6">
@@ -275,14 +284,12 @@ function CommunityPostDetail() {
         {post.comments.length === 0 ? (
           <div className="mt-9 shrink-0 flex flex-col gap-4 items-center">
             <p className="text-[1rem] font-medium text-gray-80 text-center whitespace-nowrap">
-              가장먼저 댓글을 남겨보세요!
+              첫 번째로 댓글을 남겨보세요!
             </p>
             <GlassButton
               label="댓글 남기기"
               className="h-10 px-5"
-              onClick={() =>
-                document.getElementById("comment-input")?.focus()
-              }
+              onClick={() => document.getElementById("comment-input")?.focus()}
             />
           </div>
         ) : (
@@ -290,7 +297,10 @@ function CommunityPostDetail() {
             <div className="w-full h-3 mt-9 shrink-0 bg-gray-30" />
             <div className="w-full max-w-89.5 mt-6 shrink-0 flex flex-col gap-6">
               {post.comments.map((comment) => (
-                <div key={comment.id} className="flex flex-col gap-2 items-start w-full">
+                <div
+                  key={comment.id}
+                  className="flex flex-col gap-2 items-start w-full"
+                >
                   <div className="flex flex-col gap-1 items-start w-full">
                     <div className="flex items-center justify-between w-full">
                       <div className="flex gap-2 items-center">
@@ -345,33 +355,45 @@ function CommunityPostDetail() {
       </div>
 
       <div className="absolute inset-x-0 bottom-0 min-h-26.5 bg-white/60 backdrop-blur flex flex-col justify-end items-center pt-5 pb-[max(3rem,calc(env(safe-area-inset-bottom)+1rem))] px-4">
-        <div className="flex items-end gap-2 w-full">
-          <div
-            className="relative flex-1 flex items-center min-h-9 px-5 rounded-[1.125rem] overflow-hidden text-left"
-            style={{ boxShadow: "0px 8px 40px 0px rgba(0,0,0,0.12)" }}
-          >
-            <div className="absolute inset-0 bg-white/65" />
-            <div className="absolute inset-0 bg-[#dddddd] mix-blend-color-burn" />
-            <div className="absolute inset-0 bg-[#f7f7f7] mix-blend-darken" />
-            {/* 엔터는 줄바꿈, 최대 5줄까지 높이가 늘어나고 이후엔 내부 스크롤(스크롤바 숨김) */}
-            <textarea
-              id="comment-input"
-              ref={commentInputRef}
-              rows={1}
-              value={commentBody}
-              onChange={(e) => setCommentBody(e.target.value)}
-              placeholder="댓글을 남겨주세요"
-              className="relative flex-1 block py-1.75 max-h-[7.75rem] resize-none bg-transparent text-[1.0625rem] leading-5.5 text-gray-90 placeholder:text-gray-60 outline-none scrollbar-hide"
-            />
-          </div>
-          {/* 전송 버튼 - 별도 디자인이 없어 글쓰기 화면의 게시하기 버튼 스타일을 재사용 */}
-          <CircleGlassButton
-            ariaLabel="댓글 등록"
+        {/* Figma 댓글 입력창 (node 40000267:2125). 왼쪽 + 버튼은 다음 버전 기능이라 제외 */}
+        <div
+          className="relative flex items-end gap-1 w-full min-h-12 px-5 py-1.5 rounded-[1.5rem] overflow-hidden text-left"
+          style={{ boxShadow: "0px 8px 40px 0px rgba(0,0,0,0.12)" }}
+        >
+          <div className="absolute inset-0 bg-white/65" />
+          <div className="absolute inset-0 bg-[#dddddd] mix-blend-color-burn" />
+          <div className="absolute inset-0 bg-[#f7f7f7] mix-blend-darken" />
+          {/* 엔터는 줄바꿈, 최대 5줄까지 높이가 늘어나고 이후엔 내부 스크롤(스크롤바 숨김) */}
+          <textarea
+            id="comment-input"
+            ref={commentInputRef}
+            rows={1}
+            value={commentBody}
+            onChange={(e) => setCommentBody(e.target.value)}
+            placeholder="댓글을 남겨주세요"
+            className="relative flex-1 block py-1.75 max-h-[7.75rem] resize-none bg-transparent text-[1.0625rem] leading-5.5 text-gray-90 placeholder:text-gray-60 outline-none scrollbar-hide"
+          />
+          {/* send.svg 색이 회색으로 고정돼 있어 마스크로 써서 입력 여부에 따라 색을 바꿈 */}
+          <button
+            type="button"
+            aria-label="댓글 등록"
             onClick={handleSubmitComment}
-            className={`relative shrink-0 size-9 ${commentBody.trim() ? "" : "opacity-50"}`}
+            className="relative shrink-0 flex items-center justify-center h-9"
           >
-            <img src={checkIcon} alt="" className="size-5" />
-          </CircleGlassButton>
+            <span
+              aria-hidden
+              className={`block size-6 ${commentBody ? "bg-[#0091ff]" : "bg-gray-60"}`}
+              style={{
+                // Vite가 작은 svg를 data URI로 인라인해서 공백/따옴표가 섞이므로 따옴표로 감싸야 함
+                maskImage: `url("${sendIcon}")`,
+                WebkitMaskImage: `url("${sendIcon}")`,
+                maskSize: "100% 100%",
+                WebkitMaskSize: "100% 100%",
+                maskRepeat: "no-repeat",
+                WebkitMaskRepeat: "no-repeat",
+              }}
+            />
+          </button>
         </div>
       </div>
 
