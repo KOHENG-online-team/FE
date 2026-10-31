@@ -57,8 +57,11 @@ function MeetupCard({
               "4px 8px 20px rgba(0,0,0,0.1), 0px 0px 40px rgba(0,0,0,0.1), 0px 0px 60px rgba(0,0,0,0.05)",
           }}
         >
-          <p className="col-start-1 row-start-1 text-[1rem] w-11.5">Week</p>
-          <p className="col-start-1 row-start-1 mt-3.5 text-display w-11.5">
+          {/* 고정 너비면 큰 글꼴 설정 기기에서 "Wee/k"로 줄바꿈돼 숫자와 겹쳐서 한 줄 고정 */}
+          <p className="col-start-1 row-start-1 text-[1rem] whitespace-nowrap">
+            Week
+          </p>
+          <p className="col-start-1 row-start-1 mt-3.5 text-display whitespace-nowrap">
             {week}
           </p>
         </div>

@@ -122,7 +122,7 @@ function Detail({ meetup, onBack }: DetailProps) {
               }}
             >
               <div className="flex items-center text-[1rem]">
-                <p className="w-11.5">Week</p>
+                <p className="w-11.5 shrink-0 whitespace-nowrap">Week</p>
                 <p className="whitespace-nowrap">{meetup.week}</p>
               </div>
               <p className="text-title-xl text-left text-white/80">
