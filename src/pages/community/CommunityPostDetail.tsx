@@ -243,7 +243,7 @@ function CommunityPostDetail() {
             <p className="text-[1rem] font-bold leading-5 text-gray-90 w-full">
               {post.title}
             </p>
-            <p className="text-[0.875rem] leading-normal font-normal text-gray-80 w-full">
+            <p className="text-[0.875rem] leading-normal font-normal text-gray-80 w-full whitespace-pre-wrap break-words">
               {post.body}
             </p>
           </div>
