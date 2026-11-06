@@ -17,7 +17,11 @@ import {
   mapApiPostToUi,
   type CommunityPost,
 } from "./communityData";
-import { communityApi, ApiError } from "../../api";
+import { communityApi, usersApi, ApiError } from "../../api";
+
+// 신고 사유 입력 화면 디자인이 없어 서버 필수값인 reason을 기본 문구로 전송
+const DEFAULT_REPORT_REASON = "사용자가 앱에서 게시글을 신고했습니다.";
+const DEFAULT_COMMENT_REPORT_REASON = "사용자가 앱에서 댓글을 신고했습니다.";
 
 function getFeatureLockedMessage(
   error: unknown,
@@ -44,6 +48,9 @@ function CommunityPostDetail() {
   const [deletingCommentId, setDeletingCommentId] = useState<string | null>(
     null,
   );
+  const [menuComment, setMenuComment] = useState<
+    CommunityPost["comments"][number] | null
+  >(null);
   // API 응답에 "내가 좋아요 눌렀는지" 필드가 없어서 세션 내에서만 추적 - 새로고침하면 초기화됨
   const [liked, setLiked] = useState(false);
   const { showToast } = useToast();
@@ -160,6 +167,54 @@ function CommunityPostDetail() {
         }
       }
       showToast(message);
+    }
+  };
+
+  const handleReportPost = async () => {
+    if (!post) return;
+    setShowMenu(false);
+    try {
+      await communityApi.reportCommunityPost(post.id, {
+        reason: DEFAULT_REPORT_REASON,
+      });
+      showToast("신고가 완료되었습니다.");
+    } catch (error) {
+      showToast(
+        getFeatureLockedMessage(
+          error,
+          "신고에 실패했습니다.",
+          "게시글을 찾을 수 없습니다.",
+        ),
+      );
+    }
+  };
+
+  const handleReportComment = async (commentId: string) => {
+    setMenuComment(null);
+    try {
+      await communityApi.reportCommunityComment(commentId, {
+        reason: DEFAULT_COMMENT_REPORT_REASON,
+      });
+      showToast("신고가 완료되었습니다.");
+    } catch (error) {
+      showToast(
+        getFeatureLockedMessage(
+          error,
+          "신고에 실패했습니다.",
+          "댓글을 찾을 수 없습니다.",
+        ),
+      );
+    }
+  };
+
+  const handleBlockUser = async (userId: string) => {
+    setShowMenu(false);
+    setMenuComment(null);
+    try {
+      await usersApi.blockUser(userId);
+      showToast("차단되었습니다.");
+    } catch {
+      showToast("차단에 실패했습니다.");
     }
   };
 
@@ -324,15 +379,14 @@ function CommunityPostDetail() {
                         <p className="text-[0.75rem] font-normal text-gray-70">
                           {comment.timestamp}
                         </p>
-                        {user && user.id === comment.authorId && (
-                          <button
-                            type="button"
-                            onClick={() => setDeletingCommentId(comment.id)}
-                            className="text-[0.75rem] font-normal text-gray-70 underline"
-                          >
-                            삭제
-                          </button>
-                        )}
+                        <button
+                          type="button"
+                          aria-label="댓글 메뉴"
+                          onClick={() => setMenuComment(comment)}
+                          className="shrink-0"
+                        >
+                          <img src={moreIcon} alt="" className="size-5" />
+                        </button>
                       </div>
                     </div>
                     <p className="text-[0.875rem] leading-normal font-normal text-gray-80 w-full whitespace-pre-wrap break-words">
@@ -428,16 +482,66 @@ function CommunityPostDetail() {
                     {
                       label: "신고하기",
                       variant: "destructive",
-                      // TODO: 게시글 신고 기능 연동
-                      onClick: () => {
-                        setShowMenu(false);
-                        showToast("신고가 완료되었습니다.");
-                      },
+                      onClick: handleReportPost,
+                    },
+                    {
+                      label: "차단하기",
+                      variant: "destructive",
+                      onClick: () => handleBlockUser(post.authorId),
                     },
                     {
                       label: "취소",
                       variant: "default",
                       onClick: () => setShowMenu(false),
+                    },
+                  ]
+            }
+          />
+        </>
+      )}
+
+      {menuComment && (
+        <>
+          <button
+            type="button"
+            aria-label="닫기"
+            onClick={() => setMenuComment(null)}
+            className="absolute inset-0"
+          />
+          <ActionSheet
+            instant
+            buttons={
+              user?.id === menuComment.authorId
+                ? [
+                    {
+                      label: "삭제하기",
+                      variant: "destructive",
+                      onClick: () => {
+                        setMenuComment(null);
+                        setDeletingCommentId(menuComment.id);
+                      },
+                    },
+                    {
+                      label: "취소",
+                      variant: "default",
+                      onClick: () => setMenuComment(null),
+                    },
+                  ]
+                : [
+                    {
+                      label: "신고하기",
+                      variant: "destructive",
+                      onClick: () => handleReportComment(menuComment.id),
+                    },
+                    {
+                      label: "차단하기",
+                      variant: "destructive",
+                      onClick: () => handleBlockUser(menuComment.authorId),
+                    },
+                    {
+                      label: "취소",
+                      variant: "default",
+                      onClick: () => setMenuComment(null),
                     },
                   ]
             }

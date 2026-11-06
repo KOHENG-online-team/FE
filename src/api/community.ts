@@ -53,6 +53,16 @@ export interface LikeResult {
   likeCount: number;
 }
 
+export interface CreateCommunityReportInput {
+  reason: string;
+}
+
+export interface CommunityReportResult {
+  id: string;
+  status: string;
+  createdAt: string;
+}
+
 export function getCommunityPosts(
   query: CommunityPostListQuery = {},
 ): Promise<PaginatedResult<CommunityPost>> {
@@ -95,4 +105,24 @@ export function likeCommunityPost(id: string): Promise<LikeResult> {
 
 export function unlikeCommunityPost(id: string): Promise<LikeResult> {
   return request(`/community/posts/${id}/likes`, { method: "DELETE" });
+}
+
+export function reportCommunityPost(
+  id: string,
+  input: CreateCommunityReportInput,
+): Promise<CommunityReportResult> {
+  return request(`/community/posts/${id}/reports`, {
+    method: "POST",
+    body: input,
+  });
+}
+
+export function reportCommunityComment(
+  id: string,
+  input: CreateCommunityReportInput,
+): Promise<CommunityReportResult> {
+  return request(`/community/comments/${id}/reports`, {
+    method: "POST",
+    body: input,
+  });
 }

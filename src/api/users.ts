@@ -99,3 +99,7 @@ export function submitStudentVerification(
     body: formData,
   });
 }
+
+export function blockUser(userId: string): Promise<{ blocked: true }> {
+  return request(`/users/me/blocks/${userId}`, { method: "POST" });
+}
