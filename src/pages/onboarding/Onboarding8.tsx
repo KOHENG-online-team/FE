@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import ActionSheet from "../../components/ActionSheet";
 import Login from "../login/Login";
 import type { StudentVerificationStatus } from "../../api/types";
@@ -22,8 +22,11 @@ function routeForVerificationStatus(status: StudentVerificationStatus): string {
 }
 
 function Onboarding8() {
-  const [exiting, setExiting] = useState(false);
-  const [showLogin, setShowLogin] = useState(false);
+  const location = useLocation();
+  // 온보딩 건너뛰기로 들어오면 버튼 시트 없이 로그인 화면부터 보여줌
+  const skipped = location.state?.showLogin === true;
+  const [exiting, setExiting] = useState(skipped);
+  const [showLogin, setShowLogin] = useState(skipped);
   const [returning, setReturning] = useState(false);
   const navigate = useNavigate();
 
