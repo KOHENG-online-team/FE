@@ -7,6 +7,11 @@ import { useAuth } from "../../context/AuthContext";
 import { useToast } from "../../components/ToastProvider";
 import { ApiError } from "../../api";
 import type { SocialLoginResult } from "../../api/auth";
+import {
+  hasAgreedToTerms,
+  openTerms,
+  saveTermsAgreement,
+} from "../../lib/terms";
 
 /** 사용자가 소셜 로그인 창을 직접 닫거나 취소한 경우 에러 토스트를 띄우지 않기 위한 판별. */
 function isUserCancelled(error: unknown): boolean {
@@ -49,9 +54,13 @@ function Login({
   const [pendingProvider, setPendingProvider] = useState<
     "google" | "apple" | null
   >(null);
+  // 소셜 최초 로그인 시 바로 계정이 생성되므로 로그인 버튼 전에 약관 동의를 받음
+  // 이전에 동의하고 로그인한 기기면 미리 체크된 상태로 시작
+  const [agreed, setAgreed] = useState(hasAgreedToTerms);
+  const loginDisabled = pendingProvider !== null || !agreed;
 
   const handleGoogleLogin = async () => {
-    if (pendingProvider) return;
+    if (pendingProvider || !agreed) return;
     setPendingProvider("google");
     try {
       const { result } = await SocialLogin.login({
@@ -62,6 +71,7 @@ function Login({
       if (!idToken) throw new Error("Google idToken을 받지 못했어요.");
 
       const authResult = await loginWithGoogle({ identityToken: idToken });
+      saveTermsAgreement();
       onGoogleLogin?.(authResult);
     } catch (error) {
       // 사용자가 직접 취소한 경우는 조용히 종료
@@ -74,7 +84,7 @@ function Login({
   };
 
   const handleAppleLogin = async () => {
-    if (pendingProvider) return;
+    if (pendingProvider || !agreed) return;
     setPendingProvider("apple");
     try {
       const { result } = await SocialLogin.login({
@@ -85,6 +95,7 @@ function Login({
       if (!idToken) throw new Error("Apple idToken을 받지 못했어요.");
 
       const authResult = await loginWithApple({ identityToken: idToken });
+      saveTermsAgreement();
       onAppleLogin?.(authResult);
     } catch (error) {
       if (isUserCancelled(error)) return;
@@ -120,10 +131,51 @@ function Login({
       </div>
 
       <div className="relative flex w-full flex-col items-start gap-2.5">
+        {/* 약관 동의 (필수) - 체크 전에는 로그인 버튼 비활성화 */}
+        <div className="flex w-full items-center gap-2 pb-1">
+          <button
+            type="button"
+            role="checkbox"
+            aria-checked={agreed}
+            onClick={() => setAgreed((prev) => !prev)}
+            className="flex min-w-0 flex-1 items-center gap-2 py-1 text-left"
+          >
+            <span
+              aria-hidden
+              className={`flex size-5 shrink-0 items-center justify-center rounded-full border ${
+                agreed
+                  ? "border-gray-100 bg-gray-100"
+                  : "border-gray-50 bg-white"
+              }`}
+            >
+              {agreed && (
+                <svg viewBox="0 0 12 12" className="size-3" fill="none">
+                  <path
+                    d="M2.5 6.2 5 8.5l4.5-5"
+                    stroke="#ffffff"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              )}
+            </span>
+            <span className="text-[0.8125rem] font-normal tracking-[-0.01625rem] leading-[1.125rem] text-gray-80">
+              (필수) 이용약관 및 커뮤니티 운영정책에 동의합니다
+            </span>
+          </button>
+          <button
+            type="button"
+            onClick={openTerms}
+            className="shrink-0 py-1 text-[0.8125rem] font-normal leading-[1.125rem] text-gray-70 underline underline-offset-2"
+          >
+            보기
+          </button>
+        </div>
         <button
           type="button"
           onClick={handleGoogleLogin}
-          disabled={pendingProvider !== null}
+          disabled={loginDisabled}
           className="flex h-13 w-full items-center justify-center gap-[0.9375rem] rounded-[1.25rem] border border-[#ccced3] bg-white p-[0.9375rem] disabled:opacity-50"
         >
           <img src={googleLogo} alt="" className="size-5" />
@@ -135,7 +187,7 @@ function Login({
           <button
             type="button"
             onClick={handleAppleLogin}
-            disabled={pendingProvider !== null}
+            disabled={loginDisabled}
             className="flex h-13 w-full items-center justify-center gap-[0.9375rem] rounded-[1.25rem] border border-[#ccced3] bg-white p-[0.9375rem] disabled:opacity-50"
           >
             <img src={appleLogo} alt="" className="size-5.5" />
