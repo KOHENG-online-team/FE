@@ -3,7 +3,7 @@
 
 /** 노션에 웹 게시된 이용약관(커뮤니티 운영정책 포함) 페이지 주소 */
 export const TERMS_URL =
-  "https://app.notion.com/p/KONNECT-3cd4fb7367a9804199e6cdddc0b2fddf";
+  "https://app.notion.com/p/KONNECT-4184fb7367a980fd99d2e05205a5f4b2";
 
 const TERMS_AGREED_KEY = "konnect_terms_agreed";
 
