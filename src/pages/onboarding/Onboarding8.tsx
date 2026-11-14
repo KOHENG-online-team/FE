@@ -35,6 +35,12 @@ function Onboarding8() {
     setTimeout(() => setShowLogin(true), 400);
   };
 
+  // "돌아가기": 버튼 시트가 내려간 뒤 온보딩 처음(1단계)부터 다시 보여줌
+  const handleRestart = () => {
+    setExiting(true);
+    setTimeout(() => navigate("/onboarding/1"), 400);
+  };
+
   const handleBackFromLogin = () => {
     setShowLogin(false);
     setExiting(false);
@@ -60,7 +66,7 @@ function Onboarding8() {
       />
 
       <p className="text8-appear absolute top-[34%] left-1/2 -translate-x-1/2 whitespace-nowrap text-center">
-        너도 함께할래?
+        함께하실래요?
       </p>
 
       <ActionSheet
@@ -72,7 +78,7 @@ function Onboarding8() {
             onClick: handleShowLogin,
             variant: "primary",
           },
-          { label: "둘러보기", onClick: handleShowLogin },
+          { label: "돌아가기", onClick: handleRestart },
         ]}
       />
 

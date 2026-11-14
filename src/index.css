@@ -159,9 +159,10 @@ body,
   color: #91a8ca;
   mix-blend-mode: overlay;
   opacity: 0;
+  /* 4단계가 7.5초에 넘어가므로 그 전에 흰색 전환이 끝나도록 6.3초 시작 (기존 7.5초) */
   animation:
     fadeIn 0.8s ease-out 5.5s forwards,
-    colorToWhite 0.6s ease-in-out 7.5s forwards;
+    colorToWhite 0.6s ease-in-out 6.3s forwards;
 }
 
 .onboarding4-photo {
@@ -285,9 +286,10 @@ body,
   color: #91a8ca;
   mix-blend-mode: overlay;
   opacity: 0;
+  /* 5·6단계가 2.8초에 넘어가므로 그 전에 흰색 전환이 끝나도록 1.8초 시작 (기존 2.8초) */
   animation:
     fadeIn 0.8s ease-out 0.8s forwards,
-    colorToWhite 0.6s ease-in-out 2.8s forwards;
+    colorToWhite 0.6s ease-in-out 1.8s forwards;
 }
 
 .onboarding5-photo {

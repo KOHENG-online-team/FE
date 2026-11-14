@@ -1,35 +1,48 @@
 import { useEffect, useRef, useState } from "react";
 import ActionSheet from "../../components/ActionSheet";
 
-function Onboarding3({ onNext }: { onNext: () => void }) {
+function Onboarding3({
+  onNext,
+  onSkip,
+}: {
+  onNext: () => void;
+  onSkip: () => void;
+}) {
   const [exiting, setExiting] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
 
-  // 넘어가는 0.4초 사이에 건너뛰기를 누르면 이전 타이머가 다시 온보딩으로 되돌리지 않도록 정리
+  // 화면을 벗어난 뒤 남은 타이머가 실행되지 않도록 정리
   useEffect(() => () => clearTimeout(timerRef.current), []);
 
-  const handleNext = () => {
+  // 버튼 시트가 내려가는 0.4초 뒤에 이동 (다음 단계 또는 로그인 화면)
+  const exitThen = (action: () => void) => {
     setExiting(true);
     clearTimeout(timerRef.current);
-    timerRef.current = setTimeout(onNext, 400);
+    timerRef.current = setTimeout(action, 400);
   };
+
   return (
     <>
       <div className="text5-prev absolute top-[34%] left-1/2 -translate-x-1/2 whitespace-nowrap text-center">
-        <p>한국에 온걸 환영해!</p>
+        <p>한국에 온 걸</p>
+        <p>환영해요!</p>
       </div>
 
       <div className="text123-static absolute top-[34%] left-1/2 -translate-x-1/2 whitespace-nowrap text-center">
-        <p>한국에서 혼자가</p>
-        <p>아니고 싶어?</p>
+        <p>한국 생활,</p>
+        <p>즐겨볼까요?</p>
       </div>
 
       <ActionSheet
         animationDelay="3.1s"
         exiting={exiting}
         buttons={[
-          { label: "그래 맞아", onClick: handleNext, variant: "primary" },
-          { label: "어쩌라고! 인사는 받아줄게", onClick: handleNext },
+          {
+            label: "네, 좋아요",
+            onClick: () => exitThen(onNext),
+            variant: "primary",
+          },
+          { label: "바로 로그인하기", onClick: () => exitThen(onSkip) },
         ]}
       />
     </>

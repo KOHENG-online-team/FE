@@ -5,6 +5,7 @@ import {
   useEffect,
   useRef,
   useState,
+  type ComponentType,
 } from "react";
 import {
   HashRouter,
@@ -15,7 +16,6 @@ import {
   useNavigate,
   useParams,
 } from "react-router-dom";
-import { LuChevronsRight } from "react-icons/lu";
 import { trackScreen } from "./lib/analytics";
 import bgVideo from "./assets/videos/bg.mp4";
 import bgPoster from "./assets/imgs/onboarding/bg-poster.jpg";
@@ -65,7 +65,13 @@ const CountrySelect = lazy(loadCountrySelect);
 const SchoolVerify = lazy(loadSchoolVerify);
 const SchoolVerifyComplete = lazy(loadSchoolVerifyComplete);
 
-const onboardingSteps = [
+/** 각 온보딩 단계가 받는 콜백. 필요한 단계만 골라서 사용 */
+interface OnboardingStepProps {
+  onNext: () => void;
+  onSkip: () => void;
+}
+
+const onboardingSteps: ComponentType<OnboardingStepProps>[] = [
   Onboarding,
   Onboarding2,
   Onboarding3,
@@ -154,7 +160,8 @@ function OnboardingRoute() {
     });
   };
 
-  // 온보딩이 길다는 피드백으로 추가. 마지막 단계의 로그인 화면을 바로 열도록 state를 넘김
+  // 온보딩이 길다는 피드백으로 추가 ("바로 로그인하기" 버튼).
+  // 마지막 단계의 로그인 화면을 바로 열도록 state를 넘김
   const skipToLogin = () => {
     startTransition(() => {
       navigate(`/onboarding/${TOTAL_ONBOARDING_STEPS}`, {
@@ -184,17 +191,7 @@ function OnboardingRoute() {
         disablePictureInPicture
         controlsList="nodownload noplaybackrate noremoteplayback"
       />
-      <StepComponent onNext={goNext} />
-      {step < TOTAL_ONBOARDING_STEPS && (
-        <button
-          type="button"
-          aria-label="건너뛰기"
-          onClick={skipToLogin}
-          className="absolute right-4 top-[max(1rem,calc(env(safe-area-inset-top)+0.5rem))] z-10 flex size-11 items-center justify-center text-white"
-        >
-          <LuChevronsRight className="size-7" />
-        </button>
-      )}
+      <StepComponent onNext={goNext} onSkip={skipToLogin} />
     </>
   );
 }
