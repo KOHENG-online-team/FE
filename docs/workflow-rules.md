@@ -55,6 +55,8 @@ GitHub ruleset(브랜치 보호)은 무료 org의 private 레포라 적용할 �
 | 장치 | 대상 | 막는 것 | 상태 |
 | --- | --- | --- | --- |
 | Claude 훅 (`.claude/hooks/protect-branches.mjs`) | Claude Code | `main`·`develop`에서의 `git commit`, `main`·`develop`으로의 `git push` | 적용됨 |
-| husky `pre-push` 훅 | 사람 포함 모든 로컬 push | `main`·`develop`으로의 직접 push | 예정 |
+| husky `pre-push` 훅 (`.husky/pre-push`) | 사람 포함 모든 로컬 push | `main`·`develop`으로의 직접 push | 적용됨 |
+
+- husky는 `npm install` 시 `prepare` 스크립트로 자동 설치된다. clone 후 `npm install`을 꼭 실행할 것
 
 - 둘 다 로컬 훅이라 `--no-verify` 등으로 우회할 수 있다. 우회하지 말 것
