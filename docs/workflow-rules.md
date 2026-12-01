@@ -32,6 +32,8 @@ feat/*    ← 실제 작업 브랜치 (develop에서 분기)
 
 ### 병합
 
+- 작업 중에는 로컬에서만 커밋하고, **push는 PR 만들기 직전에 한 번** 한다 (그 전에 후속 수정 커밋을 정리해서 force push가 필요 없게)
+- 이미 push한 커밋을 고쳐야 하면(amend, rebase, force push) 먼저 사용자에게 확인
 - 작업 브랜치 하나당 PR 하나로 `develop`에 올릴 것 (여러 작업을 한 PR로 묶지 않음)
 - Claude는 브랜치 작업·커밋·push·PR 생성까지만 진행. PR 병합은 사용자가 직접 함
 - 배포 시 `develop`에서 `release/x.y.z` 브랜치를 따서 QA·버그픽스 진행
