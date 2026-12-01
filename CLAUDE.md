@@ -1,6 +1,7 @@
 ## 프로젝트 상태
 
 - 앱이 배포된 상태이고, 지금은 다음 버전을 개발 중
+- **앱(Capacitor) 전용.** 웹은 개발 편의용으로만 사용하므로 웹 배포·SEO는 고려하지 않음
 
 ## 기술 스택
 
@@ -15,10 +16,10 @@
 | `docs/workflow-rules.md` | **작업 시작 전 반드시 확인.** 애매하면 사용자에게 묻기, 브랜치·PR·배포·리뷰 규칙 |
 | `docs/folder-structure.md` | 폴더 구조, 파일 배치, 이름 규칙 |
 | `docs/design-system.md` | 컴포넌트 재사용, 타이포 토큰, 색상 (Figma 기준) |
-| `docs/routing.md` | HashRouter, 경로 상수, 라우트 분리, 인증 가드 |
+| `docs/routing.md` | createBrowserRouter(전환 예정), 경로 상수, 라우트 분리, 인증 가드, 실기기 체크리스트 |
 | `docs/commit-convention.md` | 커밋 메시지 형식, 커밋 단위 |
 | `docs/code-style.md` | 주석 등 코드 작성 규칙 |
-| `docs/api/` | API 공통 규칙 (명세는 Swagger 확인). `common.md`, `auth-flow.md`, `enums.md` |
+| `docs/api/` | API 공통 규칙, TanStack Query 사용 규칙 (명세는 Swagger 확인). `common.md`, `auth-flow.md`, `enums.md` |
 
 ## 작업 방식
 
