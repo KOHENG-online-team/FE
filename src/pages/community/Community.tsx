@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import HomeBackground from "../../components/home/HomeBackground";
-import SocialTabs from "../../components/home/SocialTabs";
-import PostCard from "../../components/community/PostCard";
-import CircleGlassButton from "../../components/CircleGlassButton";
+import HomeBackground from "../../shared/components/HomeBackground";
+import SocialTabs from "../../shared/components/SocialTabs";
+import PostCard from "../../features/community/components/PostCard";
+import CircleGlassButton from "../../shared/components/CircleGlassButton";
 import writeIcon from "../../assets/imgs/community/write.svg";
-// import { communityPosts } from "./communityData"; // 더미 데이터 - 이제 API에서 불러옴
-import { mapApiPostToUi, type CommunityPost } from "./communityData";
-import { communityApi } from "../../api";
+// import { communityPosts } from "../../features/community/communityData"; // 더미 데이터 - 이제 API에서 불러옴
+import { mapApiPostToUi, type CommunityPost } from "../../features/community/communityData";
+import { communityApi } from "../../shared/api";
 
 type SortOrder = "latest" | "popular";
 

@@ -7,8 +7,8 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { applicationsApi, type ApplicationStatus } from "../../api";
-import { useAuth } from "../../context/AuthContext";
+import { applicationsApi, type ApplicationStatus } from "../../shared/api";
+import { useAuth } from "../../shared/context/AuthContext";
 
 /** CANCELLED는 getStatus가 반환하지 않아 실질적으로 쓰이지 않음 */
 export const APPLICATION_STATUS_LABEL: Record<ApplicationStatus, string> = {

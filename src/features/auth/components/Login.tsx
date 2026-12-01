@@ -1,17 +1,17 @@
 import { useState } from "react";
 import { SocialLogin } from "@capgo/capacitor-social-login";
-import googleLogo from "../../assets/imgs/login/google-logo.svg";
-import appleLogo from "../../assets/imgs/login/apple-logo.svg";
-import glowEllipse from "../../assets/imgs/login/glow-ellipse.svg";
-import { useAuth } from "../../context/AuthContext";
-import { useToast } from "../../components/ToastProvider";
-import { ApiError } from "../../api";
-import type { SocialLoginResult } from "../../api/auth";
+import googleLogo from "../../../assets/imgs/login/google-logo.svg";
+import appleLogo from "../../../assets/imgs/login/apple-logo.svg";
+import glowEllipse from "../../../assets/imgs/login/glow-ellipse.svg";
+import { useAuth } from "../../../shared/context/AuthContext";
+import { useToast } from "../../../shared/components/ToastProvider";
+import { ApiError } from "../../../shared/api";
+import type { SocialLoginResult } from "../../../shared/api/auth";
 import {
   hasAgreedToTerms,
   openTerms,
   saveTermsAgreement,
-} from "../../lib/terms";
+} from "../terms";
 
 /** 사용자가 소셜 로그인 창을 직접 닫거나 취소한 경우 에러 토스트를 띄우지 않기 위한 판별. */
 function isUserCancelled(error: unknown): boolean {

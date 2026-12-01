@@ -1,23 +1,23 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Navigate, useNavigate, useParams } from "react-router-dom";
-import BackButton from "../../components/BackButton";
-import GlassButton from "../../components/GlassButton";
-import ActionSheet from "../../components/ActionSheet";
-import Alert from "../../components/Alert";
-import CountryFlag from "../../components/CountryFlag";
-import { useToast } from "../../components/ToastProvider";
-import { useAuth } from "../../context/AuthContext";
+import BackButton from "../../shared/components/BackButton";
+import GlassButton from "../../shared/components/GlassButton";
+import ActionSheet from "../../shared/components/ActionSheet";
+import Alert from "../../shared/components/Alert";
+import CountryFlag from "../../shared/components/CountryFlag";
+import { useToast } from "../../shared/components/ToastProvider";
+import { useAuth } from "../../shared/context/AuthContext";
 import moreIcon from "../../assets/imgs/community/more.svg";
 // import heartIcon from "../../assets/imgs/community/heart.svg"; // 댓글 좋아요 숨김 처리로 미사용
 import commentIcon from "../../assets/imgs/community/comment.svg";
 import sendIcon from "../../assets/imgs/community/send.svg";
-// import { communityPosts } from "./communityData"; // 더미 데이터 - 이제 id로 API 단건 조회
+// import { communityPosts } from "../../features/community/communityData"; // 더미 데이터 - 이제 id로 API 단건 조회
 import {
   mapApiCommentToUi,
   mapApiPostToUi,
   type CommunityPost,
-} from "./communityData";
-import { communityApi, usersApi, ApiError } from "../../api";
+} from "../../features/community/communityData";
+import { communityApi, usersApi, ApiError } from "../../shared/api";
 
 // 신고 사유 입력 화면 디자인이 없어 서버 필수값인 reason을 기본 문구로 전송
 const DEFAULT_REPORT_REASON = "사용자가 앱에서 게시글을 신고했습니다.";

@@ -16,36 +16,37 @@ import {
   useNavigate,
   useParams,
 } from "react-router-dom";
-import { trackScreen } from "./lib/analytics";
-import bgVideo from "./assets/videos/bg.mp4";
-import bgPoster from "./assets/imgs/onboarding/bg-poster.jpg";
-import { AppliedMeetupsProvider } from "./pages/home/AppliedMeetupsContext";
-import { ToastProvider, useToast } from "./components/ToastProvider";
+import { trackScreen } from "../shared/lib/analytics";
+import bgVideo from "../assets/videos/bg.mp4";
+import bgPoster from "../assets/imgs/onboarding/bg-poster.jpg";
+// index.ts로 import하면 lazy 로딩할 모임 화면 코드까지 메인 번들에 포함돼 파일을 직접 import
+import { AppliedMeetupsProvider } from "../features/meetup/AppliedMeetupsContext";
+import { ToastProvider, useToast } from "../shared/components/ToastProvider";
 import {
   EXIT_CONFIRM_INTERVAL,
   setExitToastHandler,
-} from "./lib/backButton";
-import { AuthProvider, useAuth } from "./context/AuthContext";
+} from "../shared/lib/backButton";
+import { AuthProvider, useAuth } from "../shared/context/AuthContext";
 
-const loadOnboarding = () => import("./pages/onboarding/Onboarding");
-const loadOnboarding2 = () => import("./pages/onboarding/Onboarding2");
-const loadOnboarding3 = () => import("./pages/onboarding/Onboarding3");
-const loadOnboarding4 = () => import("./pages/onboarding/Onboarding4");
-const loadOnboarding5 = () => import("./pages/onboarding/Onboarding5");
-const loadOnboarding6 = () => import("./pages/onboarding/Onboarding6");
-const loadOnboarding7 = () => import("./pages/onboarding/Onboarding7");
-const loadOnboarding8 = () => import("./pages/onboarding/Onboarding8");
-const loadHome = () => import("./pages/home/Home");
-const loadMeetupDetail = () => import("./pages/detail/MeetupDetailRoute");
-const loadCommunity = () => import("./pages/community/Community");
+const loadOnboarding = () => import("../pages/onboarding/Onboarding");
+const loadOnboarding2 = () => import("../pages/onboarding/Onboarding2");
+const loadOnboarding3 = () => import("../pages/onboarding/Onboarding3");
+const loadOnboarding4 = () => import("../pages/onboarding/Onboarding4");
+const loadOnboarding5 = () => import("../pages/onboarding/Onboarding5");
+const loadOnboarding6 = () => import("../pages/onboarding/Onboarding6");
+const loadOnboarding7 = () => import("../pages/onboarding/Onboarding7");
+const loadOnboarding8 = () => import("../pages/onboarding/Onboarding8");
+const loadHome = () => import("../pages/home/Home");
+const loadMeetupDetail = () => import("../pages/meetup/MeetupDetailRoute");
+const loadCommunity = () => import("../pages/community/Community");
 const loadCommunityPostDetail = () =>
-  import("./pages/community/CommunityPostDetail");
-const loadCommunityWrite = () => import("./pages/community/CommunityWrite");
-const loadMyPage = () => import("./pages/mypage/MyPage");
-const loadCountrySelect = () => import("./pages/mypage/CountrySelect");
-const loadSchoolVerify = () => import("./pages/login/SchoolVerify");
+  import("../pages/community/CommunityPostDetail");
+const loadCommunityWrite = () => import("../pages/community/CommunityWrite");
+const loadMyPage = () => import("../pages/mypage/MyPage");
+const loadCountrySelect = () => import("../pages/mypage/CountrySelect");
+const loadSchoolVerify = () => import("../pages/auth/SchoolVerify");
 const loadSchoolVerifyComplete = () =>
-  import("./pages/login/SchoolVerifyComplete");
+  import("../pages/auth/SchoolVerifyComplete");
 
 const Onboarding = lazy(loadOnboarding);
 const Onboarding2 = lazy(loadOnboarding2);

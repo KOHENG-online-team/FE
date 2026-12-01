@@ -2,9 +2,9 @@ import defaultProfileImg from "../../assets/imgs/common/default-profile.svg";
 import type {
   CommunityPost as ApiCommunityPost,
   CommunityComment as ApiCommunityComment,
-} from "../../api/community";
-import type { PublicUser } from "../../api/types";
-import { formatRelativeTime } from "../../lib/relativeTime";
+} from "../../shared/api/community";
+import type { PublicUser } from "../../shared/api/types";
+import { formatRelativeTime } from "../../shared/lib/relativeTime";
 
 export interface Comment {
   id: string;

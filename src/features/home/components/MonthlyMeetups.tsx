@@ -1,5 +1,5 @@
-import type { Meetup } from "./homeData";
-import MeetupCard from "../../components/home/MeetupCard";
+import type { Meetup } from "../../meetup";
+import MeetupCard from "./MeetupCard";
 
 interface MonthlyMeetupsProps {
   month: string;

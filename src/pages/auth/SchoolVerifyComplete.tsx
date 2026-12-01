@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
-import BackButton from "../../components/BackButton";
-import GlassButton from "../../components/GlassButton";
+import BackButton from "../../shared/components/BackButton";
+import GlassButton from "../../shared/components/GlassButton";
 
 function SchoolVerifyComplete() {
   const navigate = useNavigate();

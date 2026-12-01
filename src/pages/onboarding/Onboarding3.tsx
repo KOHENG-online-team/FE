@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import ActionSheet from "../../components/ActionSheet";
+import ActionSheet from "../../shared/components/ActionSheet";
 
 function Onboarding3({
   onNext,

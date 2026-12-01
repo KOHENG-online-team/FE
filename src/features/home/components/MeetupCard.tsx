@@ -1,8 +1,9 @@
-import { cardVignette, type Meetup } from "../../pages/home/homeData";
 import {
   APPLICATION_STATUS_LABEL,
+  cardVignette,
   useAppliedMeetups,
-} from "../../pages/home/AppliedMeetupsContext";
+  type Meetup,
+} from "../../meetup";
 
 interface MeetupCardProps extends Meetup {
   onApply?: () => void;

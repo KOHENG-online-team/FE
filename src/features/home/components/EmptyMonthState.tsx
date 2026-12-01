@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { getRandomExperienceReview } from "./review";
-import CountryFlag from "../../components/CountryFlag";
+import { getRandomExperienceReview } from "../review";
+import CountryFlag from "../../../shared/components/CountryFlag";
 
 interface EmptyMonthStateProps {
   month: string;

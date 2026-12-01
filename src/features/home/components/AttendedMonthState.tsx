@@ -1,5 +1,5 @@
-import type { Attendee } from "./homeData";
-import CountryFlag from "../../components/CountryFlag";
+import type { Attendee } from "../homeData";
+import CountryFlag from "../../../shared/components/CountryFlag";
 
 interface AttendedMonthStateProps {
   month: string;

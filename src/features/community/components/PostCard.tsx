@@ -1,7 +1,7 @@
-import heartIcon from "../../assets/imgs/community/heart.svg";
-import commentIcon from "../../assets/imgs/community/comment.svg";
-import CountryFlag from "../CountryFlag";
-import type { CommunityPost } from "../../pages/community/communityData";
+import heartIcon from "../../../assets/imgs/community/heart.svg";
+import commentIcon from "../../../assets/imgs/community/comment.svg";
+import CountryFlag from "../../../shared/components/CountryFlag";
+import type { CommunityPost } from "../communityData";
 
 interface PostCardProps extends CommunityPost {
   onClick?: () => void;
