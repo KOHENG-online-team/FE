@@ -3,7 +3,7 @@
 ## 로그인과 토큰
 
 - 로그인/소셜 로그인(`/auth/login`, `/auth/social/google`, `/auth/social/apple`) 성공 시 `{ accessToken, user, nextStep }`을 받는다
-- `accessToken`은 `src/api/token.ts`로 저장/조회/삭제한다
+- `accessToken`은 `src/shared/api/token.ts`로 저장/조회/삭제한다
 - 인증이 필요한 요청에서 `401`이 오면 `request()`가 토큰을 삭제한다
 - 이메일 인증은 가입/로그인 조건이 아니다
 

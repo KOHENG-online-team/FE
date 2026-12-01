@@ -10,17 +10,17 @@ Figma가 정본이다. 코드 토큰은 `src/index.css`의 `@theme`에 정의하
 화면을 퍼블리싱할 때 화면 전체를 새로 만들지 않는다. **공통 컴포넌트가 있으면 반드시 그것을 쓴다.**
 
 1. 만들기 전에 먼저 찾는다
-   - 공용: `src/components/`
+   - 공용: `src/shared/components/`
    - 도메인: `src/features/{도메인}/components/`
    - Figma에서 컴포넌트(인스턴스)로 되어 있는지도 확인
 2. 있으면 그대로 사용한다. 조금 다르면 새로 만들지 말고 기존 컴포넌트에 props/variant를 추가하는 방향으로 맞춘다
 3. 없으면 만든다
-   - 두 개 이상의 도메인에서 쓰이면 `src/components/`, 한 도메인에서만 쓰이면 `src/features/{도메인}/components/`
+   - 두 개 이상의 도메인에서 쓰이면 `src/shared/components/`, 한 도메인에서만 쓰이면 `src/features/{도메인}/components/`
    - Figma 컴포넌트 이름과 variant(예: `state=normal|disable`)를 props 이름에 맞춘다
 4. 애매하면 물어본다
    - 기존 컴포넌트를 확장할지 새로 만들지, 공용인지 도메인 전용인지, Figma와 코드가 다를 때 어느 쪽을 따를지 등
 
-### 현재 공용 컴포넌트 (`src/components/`)
+### 현재 공용 컴포넌트 (`src/shared/components/`)
 
 | 컴포넌트            | 용도                       |
 | ------------------- | -------------------------- |
@@ -31,6 +31,8 @@ Figma가 정본이다. 코드 토큰은 `src/index.css`의 `@theme`에 정의하
 | `GlassButton`       | 글래스 버튼                |
 | `CountryFlag`       | 국기 표시                  |
 | `Toast`, `ToastProvider` | 토스트 메시지         |
+| `HomeBackground`    | 홈·커뮤니티 공통 배경      |
+| `SocialTabs`        | 홈·커뮤니티 상단 탭        |
 
 컴포넌트를 추가/삭제하면 이 표도 함께 갱신할 것.
 

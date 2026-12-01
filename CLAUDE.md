@@ -35,5 +35,5 @@
 
 ## 개발 주의사항
 
-- Capacitor 플러그인(@capacitor/core, @capgo/capacitor-social-login 등) 추가 및 초기화 코드는 여기서 작성 가능. 초기화 코드는 `src/lib/`에 모듈로 두고 `main.tsx`에서 앱 시작 시 한 번만 호출할 것
+- Capacitor 플러그인(@capacitor/core, @capgo/capacitor-social-login 등) 추가 및 초기화 코드는 여기서 작성 가능. 초기화 코드는 `src/shared/lib/`에 모듈로 두고 `main.tsx`에서 앱 시작 시 한 번만 호출할 것
 - 주석은 한글로, 설명이 필요한 부분에만 짧게 (`docs/code-style.md`)

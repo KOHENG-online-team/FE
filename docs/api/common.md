@@ -24,7 +24,7 @@
 | 기본 Content-Type        | `application/json`                    |
 | 파일 업로드 Content-Type | `multipart/form-data`                 |
 
-- 모든 요청은 `src/api/client.ts`의 `request()`를 통해 보낸다 (토큰 헤더, 에러 파싱, 401 시 토큰 삭제 처리)
+- 모든 요청은 `src/shared/api/client.ts`의 `request()`를 통해 보낸다 (토큰 헤더, 에러 파싱, 401 시 토큰 삭제 처리)
 
 ## 화면에서 데이터 사용 (TanStack Query)
 
@@ -32,7 +32,7 @@
 
 | 계층 | 위치 | 역할 |
 | --- | --- | --- |
-| 요청 | `src/api/client.ts` `request()` | fetch, 토큰, 에러 변환 (그대로 유지) |
+| 요청 | `src/shared/api/client.ts` `request()` | fetch, 토큰, 에러 변환 (그대로 유지) |
 | API 함수 | `features/{도메인}/api.ts` | `request()`를 호출하는 도메인별 함수 |
 | 쿼리 훅 | `features/{도메인}/hooks/` | `useQuery`/`useMutation`으로 API 함수를 감싼 훅 |
 | 화면 | `pages/`, 컴포넌트 | 쿼리 훅만 사용 |
@@ -90,7 +90,7 @@ Nest 기본 예외 응답 형식이다. `message`는 문자열 또는 문자열 
 }
 ```
 
-프론트에서는 `ApiError`(`src/api/client.ts`)로 받으며 `status`, `code`, `messages`로 구분한다.
+프론트에서는 `ApiError`(`src/shared/api/client.ts`)로 받으며 `status`, `code`, `messages`로 구분한다.
 
 ## 공통 상태 코드
 
