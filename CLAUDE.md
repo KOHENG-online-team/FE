@@ -22,5 +22,6 @@
 - Capacitor 연동 시작함 (네이티브 설정은 konnect-capacitor 레포에서 진행). 여기서는 관련 플러그인(@capacitor/core, @capgo/capacitor-social-login 등) 추가 및 초기화 코드 작성 가능. 플러그인 초기화 코드는 `src/lib/`에 모듈로 두고 `main.tsx`에서 앱 시작 시 한 번만 호출할 것
 - git commit은 한 줄로 간결하게
 - 페이지 이동은 hash router로 만들 것
-- API 연동 시 `docs/api/` 참고. 전체를 읽지 말고 작업 중인 도메인 파일 + `common.md`만 읽을 것
+- API 명세는 Swagger 확인, 공통 규칙은 `docs/api/` 참고 (`common.md`, 인증 흐름은 `auth-flow.md`, 공통 코드는 `enums.md`)
+- 폴더 구조와 파일 배치는 `docs/folder-structure.md`를 따를 것
 - 주석은 한글로 작성할 것

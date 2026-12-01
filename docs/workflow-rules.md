@@ -47,4 +47,7 @@ feat/*    ← 실제 작업 브랜치 (develop에서 분기)
 ### 미정
 
 - 배포된 버전의 긴급 수정(hotfix) 방식은 아직 정하지 않음. 필요해지면 사용자에게 확인
-- `main`/`develop` 직접 커밋 차단 훅은 하네스 작업 때 함께 추가 예정
+
+### 강제 장치
+
+- `.claude/hooks/protect-branches.mjs` 훅이 `main`·`develop`에서의 `git commit`, `main`·`develop`으로의 `git push`를 차단함
