@@ -16,7 +16,8 @@
 | `docs/folder-structure.md` | 폴더 구조, 파일 배치, 이름 규칙 |
 | `docs/design-system.md` | 컴포넌트 재사용, 타이포 토큰, 색상 (Figma 기준) |
 | `docs/routing.md` | HashRouter, 경로 상수, 라우트 분리, 인증 가드 |
-| `docs/commit-convention.md` | 커밋 메시지 형식 |
+| `docs/commit-convention.md` | 커밋 메시지 형식, 커밋 단위 |
+| `docs/code-style.md` | 주석 등 코드 작성 규칙 |
 | `docs/api/` | API 공통 규칙 (명세는 Swagger 확인). `common.md`, `auth-flow.md`, `enums.md` |
 
 ## 작업 방식
@@ -34,4 +35,4 @@
 ## 개발 주의사항
 
 - Capacitor 플러그인(@capacitor/core, @capgo/capacitor-social-login 등) 추가 및 초기화 코드는 여기서 작성 가능. 초기화 코드는 `src/lib/`에 모듈로 두고 `main.tsx`에서 앱 시작 시 한 번만 호출할 것
-- 주석은 한글로 작성할 것
+- 주석은 한글로, 설명이 필요한 부분에만 짧게 (`docs/code-style.md`)
