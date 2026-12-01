@@ -1,0 +1,43 @@
+# 작업 규칙
+
+앱이 배포된 상태이고 지금은 다음 버전을 개발하는 중이다. 아래 규칙은 모든 작업에 적용한다.
+
+## 1. 애매하면 반드시 물어보기
+
+- 요구사항, 이름, 구조, 범위 등 판단이 애매한 부분은 추측해서 진행하지 말 것
+- 선택지를 정리해서 사용자에게 묻고, 사용자가 고른 뒤에 진행할 것
+- 사소하고 결과가 명확한 것(오타, 스타일 값 변경 등)만 묻지 않고 바로 진행
+
+## 2. 브랜치 규칙
+
+### 구조
+
+```
+main      ← 배포된 버전. release/* 에서만 병합
+release/* ← 배포 준비(QA·버그픽스) 브랜치 (develop에서 분기)
+develop   ← 다음 버전 통합 브랜치
+feat/*    ← 실제 작업 브랜치 (develop에서 분기)
+```
+
+- `main`, `develop`에는 직접 커밋/푸시 금지
+- 작업 시작 전 `develop`에서 작업 브랜치를 새로 만들 것
+- 현재 브랜치가 `main`이나 `develop`이면 코드 수정 전에 먼저 브랜치부터 만들 것
+
+### 브랜치 이름
+
+- 형식: `type/설명` (설명은 영어 kebab-case)
+- type: `feat`, `fix`, `refactor`, `chore`, `docs` 등
+- 예: `refactor/folder-structure`, `feat/design-system`, `chore/harness`
+- 브랜치명이 애매하면 만들기 전에 사용자에게 확인
+
+### 병합
+
+- 작업 브랜치를 push 한 뒤 GitHub PR로 `develop`에 병합
+- 배포 시 `develop`에서 `release/x.y.z` 브랜치를 따서 QA·버그픽스 진행
+- QA 완료 후 `release/x.y.z` → `main` PR로 병합하고 태그(`vx.y.z`) 생성
+- `release/x.y.z`를 `develop`에도 병합 (QA 중 수정사항 반영)
+
+### 미정
+
+- 배포된 버전의 긴급 수정(hotfix) 방식은 아직 정하지 않음. 필요해지면 사용자에게 확인
+- `main`/`develop` 직접 커밋 차단 훅은 하네스 작업 때 함께 추가 예정
