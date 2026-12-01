@@ -32,9 +32,10 @@ feat/*    ← 실제 작업 브랜치 (develop에서 분기)
 
 ### 병합
 
-- 작업 브랜치를 push 한 뒤 GitHub PR로 `develop`에 병합
+- 작업 브랜치 하나당 PR 하나로 `develop`에 올릴 것 (여러 작업을 한 PR로 묶지 않음)
+- Claude는 브랜치 작업·커밋·push·PR 생성까지만 진행. PR 병합은 사용자가 직접 함
 - 배포 시 `develop`에서 `release/x.y.z` 브랜치를 따서 QA·버그픽스 진행
-- QA 완료 후 `release/x.y.z` → `main` PR로 병합하고 태그(`vx.y.z`) 생성
+- QA 완료 후 `release/x.y.z` → `main` PR로 병합(사용자가 병합)하고 태그(`vx.y.z`) 생성
 - `release/x.y.z`를 `develop`에도 병합 (QA 중 수정사항 반영)
 
 ### 미정
