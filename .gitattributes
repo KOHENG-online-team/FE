@@ -1,0 +1,2 @@
+# husky 훅은 sh로 실행되므로 Windows에서도 LF 유지
+.husky/** text eol=lf

@@ -1,0 +1,87 @@
+# 디자인 시스템
+
+기준: Figma `Konnect version2` 파일의 **디자인 시스템** 페이지
+https://www.figma.com/design/jPbX0joaz5lpZ0OaGpU21S/Konnect-version2-?node-id=40000116-1276
+
+Figma가 정본이다. 코드 토큰은 `src/index.css`의 `@theme`에 정의하고, Figma와 다르거나 Figma에 없는 값이 필요하면 임의로 만들지 말고 사용자에게 확인할 것.
+
+## 1. 컴포넌트 재사용 (퍼블리싱 규칙)
+
+화면을 퍼블리싱할 때 화면 전체를 새로 만들지 않는다. **공통 컴포넌트가 있으면 반드시 그것을 쓴다.**
+
+1. 만들기 전에 먼저 찾는다
+   - 공용: `src/components/`
+   - 도메인: `src/features/{도메인}/components/`
+   - Figma에서 컴포넌트(인스턴스)로 되어 있는지도 확인
+2. 있으면 그대로 사용한다. 조금 다르면 새로 만들지 말고 기존 컴포넌트에 props/variant를 추가하는 방향으로 맞춘다
+3. 없으면 만든다
+   - 두 개 이상의 도메인에서 쓰이면 `src/components/`, 한 도메인에서만 쓰이면 `src/features/{도메인}/components/`
+   - Figma 컴포넌트 이름과 variant(예: `state=normal|disable`)를 props 이름에 맞춘다
+4. 애매하면 물어본다
+   - 기존 컴포넌트를 확장할지 새로 만들지, 공용인지 도메인 전용인지, Figma와 코드가 다를 때 어느 쪽을 따를지 등
+
+### 현재 공용 컴포넌트 (`src/components/`)
+
+| 컴포넌트            | 용도                       |
+| ------------------- | -------------------------- |
+| `ActionSheet`       | 하단 액션 시트             |
+| `Alert`             | 확인/취소 알림창           |
+| `BackButton`        | 뒤로가기 버튼              |
+| `CircleGlassButton` | 원형 글래스 버튼           |
+| `GlassButton`       | 글래스 버튼                |
+| `CountryFlag`       | 국기 표시                  |
+| `Toast`, `ToastProvider` | 토스트 메시지         |
+
+컴포넌트를 추가/삭제하면 이 표도 함께 갱신할 것.
+
+### Figma에 정의된 컴포넌트
+
+| Figma 컴포넌트 | variant                                                        | 코드 |
+| -------------- | -------------------------------------------------------------- | ---- |
+| GNB            | 스타일=OS / main(socialing, commu, help) / sub(normal, check)   | 미구현 |
+| Icon           | size=XS·M·L·XL, name=back, check, more, bell, mypage, user, send, plus, comment, heart, thumb, chevronRight, Circle Close | 미구현 |
+| 버튼 (등록 버튼) | type=check, state=normal·disable                              | 미구현 |
+
+## 2. 타이포그래피
+
+- 폰트: **Pretendard**
+- 자간: 모든 단계 0
+- 굵기는 Figma에서 해당 요소에 적용된 값을 따른다 (`font-bold` 등 별도 클래스)
+
+### 반응형 원칙 (px 사용 금지)
+
+- 루트 글자 크기가 화면 폭에 따라 변한다: `html { font-size: clamp(14px, 4.1vw, 18px) }`
+- 그래서 글자 크기·행간은 **rem**으로 정의한다 (Figma px ÷ 16). px로 고정하지 않는다
+- Display·Title 단계는 좁은 화면에서 한 줄 제목이 넘치지 않도록 `clamp(최소rem, 디자인rem×4.1vw, 디자인rem)`으로 추가 축소한다
+- 토큰 하나에 크기와 행간을 함께 정의한다 (`--text-{이름}`, `--text-{이름}--line-height`). 클래스 하나로 둘 다 적용됨
+
+### 단계
+
+| Figma 이름     | 크기 / 행간 (px) | 코드 클래스            | 크기                  |
+| -------------- | ---------------- | ---------------------- | --------------------- |
+| Display 1      | 56 / 72          | `text-display-1`       | clamp (최대 3.5rem)   |
+| Display 2      | 40 / 52          | `text-display-2`       | clamp (최대 2.5rem)   |
+| Title 1        | 36 / 48          | `text-title-1`         | clamp (최대 2.25rem)  |
+| Title 2        | 28 / 38          | `text-title-2`         | clamp (최대 1.75rem)  |
+| Title 3        | 24 / 32          | `text-title-3`         | clamp (최대 1.5rem)   |
+| Heading 1      | 22 / 30          | `text-heading-1`       | 1.375rem              |
+| Heading 2      | 20 / 28          | `text-heading-2`       | 1.25rem               |
+| Headline 3     | 18 / 26          | `text-headline-3`      | 1.125rem              |
+| Body/Normal    | 16 / 24          | `text-body`            | 1rem                  |
+| Body/Reading   | 16 / 26          | `text-body-reading`    | 1rem                  |
+| Label 1/Normal | 14 / 20          | `text-label-1`         | 0.875rem              |
+| Label 1/Reading| 14 / 22          | `text-label-1-reading` | 0.875rem              |
+| Caption 1      | 12 / 16          | `text-caption-1`       | 0.75rem               |
+| Caption 2      | 10 / 14          | `text-caption-2`       | 0.625rem              |
+
+- 위 표에 없는 글자 크기(`text-[15px]` 같은 임의 값)는 쓰지 않는다
+- clamp 최소값은 코드 반영 시 화면에서 확인해 정한다
+- 현재 코드의 `text-display`, `text-title-2xl/xl/lg/md`는 위 이름으로 교체 예정 (별도 PR)
+
+## 3. 색상
+
+**미정.** 디자인 리뉴얼 예정이라 Primary·Sub·Semantic 색상은 아직 확정되지 않았다.
+
+- 현재 확정된 값은 Gray 10단계뿐이며 `src/index.css`에 `--color-gray-10` ~ `--color-gray-100`으로 정의돼 있다
+- 새 색상이 필요하면 hex 값을 임의로 넣지 말고 사용자에게 확인할 것
+- 색상이 확정되면 이 섹션과 `@theme`을 함께 갱신
