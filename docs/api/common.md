@@ -26,6 +26,23 @@
 
 - 모든 요청은 `src/api/client.ts`의 `request()`를 통해 보낸다 (토큰 헤더, 에러 파싱, 401 시 토큰 삭제 처리)
 
+## 화면에서 데이터 사용 (TanStack Query)
+
+서버 데이터는 **TanStack Query**로 다룬다. 현재 코드는 화면마다 `useEffect`로 불러오고 있으며, 도입·전환은 별도 PR에서 진행한다.
+
+| 계층 | 위치 | 역할 |
+| --- | --- | --- |
+| 요청 | `src/api/client.ts` `request()` | fetch, 토큰, 에러 변환 (그대로 유지) |
+| API 함수 | `features/{도메인}/api.ts` | `request()`를 호출하는 도메인별 함수 |
+| 쿼리 훅 | `features/{도메인}/hooks/` | `useQuery`/`useMutation`으로 API 함수를 감싼 훅 |
+| 화면 | `pages/`, 컴포넌트 | 쿼리 훅만 사용 |
+
+- 새 코드에서는 화면에서 `useEffect` + `useState`로 서버 데이터를 직접 불러오지 않는다
+- 쿼리 키는 도메인별로 한 곳에 모아 정의한다 (문자열 키를 화면마다 직접 쓰지 않음)
+- 생성·수정·삭제(`useMutation`) 후에는 영향받는 쿼리를 `invalidateQueries`로 갱신한다
+- 서버 데이터를 Context나 별도 전역 상태에 복사해 두지 않는다
+- `QueryClient` 기본 옵션(`staleTime`, `retry` 등)은 도입 PR에서 정하고 이 문서에 추가한다
+
 ## 인증 구분
 
 | 구분       | 설명                           |
