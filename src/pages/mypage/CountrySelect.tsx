@@ -4,50 +4,29 @@ import BackButton from "../../shared/components/BackButton";
 import CircleGlassButton from "../../shared/components/CircleGlassButton";
 import { useToast } from "../../shared/hooks/useToast";
 import { useAuth } from "../../shared/hooks/useAuth";
-import { countriesApi, usersApi, ApiError } from "../../shared/api";
-import type { Country } from "../../shared/api";
+import { ApiError } from "../../shared/api";
+import { useCountries } from "../../features/mypage/hooks/useCountries";
+import { useUpdateProfile } from "../../features/mypage/hooks/useUpdateProfile";
 
 function CountrySelect() {
   const navigate = useNavigate();
-  const { user, refreshUser } = useAuth();
+  const { user } = useAuth();
   const { showToast } = useToast();
-  const [countries, setCountries] = useState<Country[]>([]);
   const [selectedCode, setSelectedCode] = useState<string | null>(
     user?.nationalityCode ?? null,
   );
-  const [saving, setSaving] = useState(false);
+  const { data: countries = [], isError } = useCountries();
+  const updateProfile = useUpdateProfile();
+  const saving = updateProfile.isPending;
 
   useEffect(() => {
-    let cancelled = false;
-
-    countriesApi
-      .getCountries()
-      .then((res) => {
-        if (!cancelled) {
-          // 외국인 사용자가 많아 영문 국가명(name) 알파벳순으로 표시
-          setCountries([...res].sort((a, b) => a.name.localeCompare(b.name, "en")));
-        }
-      })
-      .catch((error) => {
-        if (!cancelled) {
-          console.error("[CountrySelect] getCountries 실패", error);
-          showToast("국가 목록을 불러오지 못했습니다.");
-        }
-      });
-
-    return () => {
-      cancelled = true;
-    };
-    // showToast는 렌더마다 새로 생성되는 함수라 의존성에 넣으면 재요청 루프가 생김 - 마운트 시 1회만 조회
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    if (isError) showToast("국가 목록을 불러오지 못했습니다.");
+  }, [isError, showToast]);
 
   const handleConfirm = async () => {
     if (!selectedCode || saving) return;
-    setSaving(true);
     try {
-      await usersApi.updateProfile({ nationalityCode: selectedCode });
-      await refreshUser();
+      await updateProfile.mutateAsync({ nationalityCode: selectedCode });
       navigate(-1);
     } catch (error) {
       let message = "저장에 실패했습니다.";
@@ -59,8 +38,6 @@ function CountrySelect() {
         }
       }
       showToast(message);
-    } finally {
-      setSaving(false);
     }
   };
 

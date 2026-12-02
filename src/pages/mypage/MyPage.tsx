@@ -8,7 +8,10 @@ import { useToast } from "../../shared/hooks/useToast";
 import chevronLeft from "../../assets/imgs/home/chevron-left.svg";
 import defaultProfileImg from "../../assets/imgs/common/default-profile.svg";
 import { useAuth } from "../../shared/hooks/useAuth";
-import { usersApi, ApiError } from "../../shared/api";
+import { ApiError } from "../../shared/api";
+import { useDeleteAccount } from "../../features/mypage/hooks/useDeleteAccount";
+import { useUpdateProfile } from "../../features/mypage/hooks/useUpdateProfile";
+import { useUploadProfileImage } from "../../features/mypage/hooks/useUploadProfileImage";
 import { ROUTES } from "../../shared/lib/routes";
 
 function MyPage() {
@@ -22,6 +25,9 @@ function MyPage() {
   const { user, logout, refreshUser } = useAuth();
   const { showToast } = useToast();
   const navigate = useNavigate();
+  const deleteAccount = useDeleteAccount();
+  const updateProfile = useUpdateProfile();
+  const uploadProfileImage = useUploadProfileImage();
 
   // 앱을 켜둔 사이 관리자가 학교 인증을 승인/반려했을 수 있어 진입 시 최신 상태로 갱신
   useEffect(() => {
@@ -50,7 +56,7 @@ function MyPage() {
   const handleWithdraw = async () => {
     setShowWithdrawConfirm(false);
     try {
-      await usersApi.deleteAccount();
+      await deleteAccount.mutateAsync();
       logout();
       navigate(ROUTES.onboarding(1), { replace: true });
     } catch (error) {
@@ -77,8 +83,7 @@ function MyPage() {
     setPreviewPhoto(previewUrl);
 
     try {
-      await usersApi.uploadProfileImage(file);
-      await refreshUser();
+      await uploadProfileImage.mutateAsync(file);
     } catch (error) {
       if (error instanceof ApiError) {
         showToast(
@@ -105,8 +110,7 @@ function MyPage() {
     const trimmed = nicknameInput.trim();
     if (!trimmed || trimmed === user?.name) return;
     try {
-      await usersApi.updateProfile({ name: trimmed });
-      await refreshUser();
+      await updateProfile.mutateAsync({ name: trimmed });
     } catch {
       showToast("닉네임 변경에 실패했습니다.");
     }
