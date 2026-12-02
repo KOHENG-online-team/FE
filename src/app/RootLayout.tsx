@@ -1,7 +1,8 @@
 import { Suspense, useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { trackScreen } from "../shared/lib/analytics";
-import { ToastProvider, useToast } from "../shared/components/ToastProvider";
+import { ToastProvider } from "../shared/components/ToastProvider";
+import { useToast } from "../shared/hooks/useToast";
 import {
   EXIT_CONFIRM_INTERVAL,
   setExitToastHandler,

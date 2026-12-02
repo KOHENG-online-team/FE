@@ -1,4 +1,5 @@
-import { request } from "./client";
+import { request } from "../../shared/api";
+import type { ApiMeetup } from "../meetup";
 
 export interface MonthlyFriend {
   userId: string;
@@ -27,4 +28,15 @@ export function getMonthlyFriends(
   month?: number,
 ): Promise<GetMonthlyFriendsResponse> {
   return request("/friends/monthly", { query: { year, month } });
+}
+
+export interface HomeResponse {
+  intro: unknown;
+  meetupListPath: string;
+  recommendedMeetups: ApiMeetup[];
+  popularMeetups: ApiMeetup[];
+}
+
+export function getHome(lang?: string): Promise<HomeResponse> {
+  return request("/home", { query: { lang } });
 }

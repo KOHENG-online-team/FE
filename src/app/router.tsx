@@ -3,6 +3,7 @@ import { createBrowserRouter } from "react-router-dom";
 import RootLayout from "./RootLayout";
 import RootRedirect from "./RootRedirect";
 import RequireAuth from "./RequireAuth";
+import RequireGuest from "./RequireGuest";
 import { ROUTE_PATHS } from "../shared/lib/routes";
 // 첫 화면이고 배경 영상을 바로 불러와야 해서 lazy 없이 import (단계별 화면은 내부에서 lazy)
 import OnboardingRoute from "../pages/onboarding/OnboardingRoute";
@@ -19,7 +20,13 @@ export const router = createBrowserRouter([
     HydrateFallback: () => null,
     children: [
       { index: true, element: <RootRedirect /> },
-      { path: ROUTE_PATHS.onboarding, element: <OnboardingRoute /> },
+      {
+        // 로그인하지 않은 사용자만 보는 화면
+        element: <RequireGuest />,
+        children: [
+          { path: ROUTE_PATHS.onboarding, element: <OnboardingRoute /> },
+        ],
+      },
       {
         // 로그인이 필요한 화면
         element: <RequireAuth />,

@@ -2,9 +2,10 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import BackButton from "../../shared/components/BackButton";
 import CircleGlassButton from "../../shared/components/CircleGlassButton";
-import { useToast } from "../../shared/components/ToastProvider";
+import { useToast } from "../../shared/hooks/useToast";
 import checkIcon from "../../assets/imgs/community/check.svg";
-import { communityApi, ApiError } from "../../shared/api";
+import { ApiError } from "../../shared/api";
+import { useCreatePost } from "../../features/community/hooks/useCreatePost";
 import { ROUTES } from "../../shared/lib/routes";
 
 const MAX_LENGTH = 2000;
@@ -12,15 +13,15 @@ const MAX_LENGTH = 2000;
 function CommunityWrite() {
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
-  const [submitting, setSubmitting] = useState(false);
   const navigate = useNavigate();
   const { showToast } = useToast();
+  const createPost = useCreatePost();
+  const submitting = createPost.isPending;
 
   const handleSubmit = async () => {
     if (!title.trim() || !body.trim() || submitting) return;
-    setSubmitting(true);
     try {
-      await communityApi.createCommunityPost({ title: title.trim(), body });
+      await createPost.mutateAsync({ title: title.trim(), body });
       navigate(ROUTES.community);
       showToast("작성이 완료되었습니다.");
     } catch (error) {
@@ -33,8 +34,6 @@ function CommunityWrite() {
         }
       }
       showToast(message);
-    } finally {
-      setSubmitting(false);
     }
   };
 

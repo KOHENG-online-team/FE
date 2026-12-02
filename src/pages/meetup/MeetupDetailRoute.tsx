@@ -1,44 +1,17 @@
-import { useEffect, useState } from "react";
 import { Navigate, useNavigate, useParams } from "react-router-dom";
 // import { meetups } from "../../features/meetup/meetupData"; // 더미 데이터 - 이제 id로 API 단건 조회
-import { mapApiMeetupToCard, type Meetup } from "../../features/meetup";
-import { meetupsApi } from "../../shared/api";
+import { useMeetup } from "../../features/meetup";
 import Detail from "./Detail";
 import { ROUTES } from "../../shared/lib/routes";
 
 function MeetupDetailRoute() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const [meetup, setMeetup] = useState<Meetup | null>(null);
-  const [notFound, setNotFound] = useState(false);
+  const { data: meetup, isError } = useMeetup(id);
 
-  useEffect(() => {
-    if (!id) return;
-    let cancelled = false;
-
-    meetupsApi
-      .getMeetup(id)
-      // 리스트 밖에서 단건 조회라 index 정보가 없어 tint는 항상 팔레트 첫 값으로 고정됨
-      .then((res) => {
-        if (!cancelled) setMeetup(mapApiMeetupToCard(res, 0));
-      })
-      .catch((error) => {
-        if (cancelled) return;
-        console.error("[MeetupDetailRoute] getMeetup 실패", error);
-        setNotFound(true);
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [id]);
-
-  if (notFound) {
-    return <Navigate to={ROUTES.home} replace />;
-  }
-
+  // 백그라운드 재조회 실패 시에는 받아 둔 데이터를 그대로 보여주고, 처음 조회에 실패했을 때만 홈으로
   if (!meetup) {
-    return null;
+    return isError ? <Navigate to={ROUTES.home} replace /> : null;
   }
 
   return <Detail meetup={meetup} onBack={() => navigate(ROUTES.home)} />;

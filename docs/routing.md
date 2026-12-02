@@ -28,7 +28,8 @@
 | `src/app/App.tsx` | Provider 조립 + `<RouterProvider>` |
 | `src/app/router.tsx` | 라우트 목록 (`createBrowserRouter`) |
 | `src/app/RootLayout.tsx` | 모든 화면 공통 처리: 화면 추적, 뒤로가기 토스트, `ToastProvider`, 화면 영역 |
-| `src/app/RequireAuth.tsx` | 인증 가드 레이아웃 |
+| `src/app/RequireAuth.tsx` | 인증 가드 레이아웃 (로그인 필요 화면) |
+| `src/app/RequireGuest.tsx` | 비로그인 가드 레이아웃 (온보딩) |
 | `src/app/RootRedirect.tsx` | 루트(`/`)·없는 경로 진입 시 홈/온보딩으로 이동 |
 
 - 화면은 라우트 객체의 `lazy`로 불러온다 (`router.tsx`의 `page()` 사용). 다음 화면을 다 불러온 뒤 전환돼 빈 화면이 깜빡이지 않는다
@@ -45,13 +46,14 @@
   - 미제출·반려 → 학교 인증 화면, 승인 대기·승인 → 홈
   - `nextStep`을 쓰지 않는 이유: 앱에 프로필 입력 화면이 없어 `PROFILE` 단계에서 보낼 곳이 없음. 프로필 화면이 생기면 `nextStep` 기준으로 전환
 - 앱 시작(루트)에서는 로그인 여부만 보고 홈/온보딩으로 보낸다. 인증 상태로 보내면 미인증 사용자가 앱을 켤 때마다 뒤로 갈 곳 없는 인증 화면에 갇힘
+- 온보딩은 `RequireGuest` 아래에 둔다. 로그인한 사용자가 뒤로가기 등으로 온보딩에 들어오면 홈으로 보낸다
 - 화면 안에서 직접 리다이렉트 로직을 반복하지 않는다
 
 ## 경로
 
 | 도메인       | 경로                    | 상수               | 가드 |
 | ------------ | ----------------------- | ------------------ | ---- |
-| `onboarding` | `/onboarding/:step`     | `onboarding`       | 없음 |
+| `onboarding` | `/onboarding/:step`     | `onboarding`       | 비로그인 |
 | `auth`       | `/auth/verify`          | `verify`           | 로그인 |
 | `auth`       | `/auth/verify/complete` | `verifyComplete`   | 로그인 |
 | `home`       | `/home`                 | `home`             | 로그인 |
@@ -88,6 +90,7 @@ iOS·Android 실기기에서 각각 확인한다.
 - [ ] Android 하드웨어 뒤로가기: 이전 화면 이동, 루트 화면에서 종료 확인 토스트 동작
 - [ ] iOS 스와이프 뒤로가기 동작
 - [ ] 인증 가드: 비로그인 상태로 보호 화면 진입 시 온보딩으로 이동
+- [ ] 로그인 직후 뒤로가기 시 온보딩·로그인 화면으로 돌아가지 않음
 - [ ] 소셜 로그인(Google, Apple) 후 학교 인증 상태에 맞는 화면으로 이동
 - [ ] 외부 링크(이용약관 등) 열기 후 앱 복귀 시 화면 유지
 - [ ] API 요청 정상 (웹뷰 Origin이 바뀌지 않았는지, CORS 에러 없음)

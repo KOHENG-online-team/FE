@@ -3,7 +3,7 @@ import week1Img from "../../assets/imgs/home/week1.jpg";
 import konnectLogoImg from "../../assets/imgs/detail/konnect-logo.png";
 // 지도 이미지는 실제 지도 연동 전까지 보류 - 주소 글 + 외부 지도 링크로 대체
 // import mapImg from "../../assets/imgs/home/map.png";
-import type { Meetup as ApiMeetup } from "../../shared/api/meetups";
+import type { Meetup as ApiMeetup } from "./api";
 
 export const cardVignette =
   "url(\"data:image/svg+xml;utf8,<svg viewBox='0 0 358 358' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%25' width='100%25' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(-6.8222e-15 21.4 -21.4 -1.7498e-14 179 179)'><stop stop-color='rgba(0,0,0,0)' offset='0.65865'/><stop stop-color='rgba(0,0,0,0.4)' offset='1'/></radialGradient></defs></svg>\")";

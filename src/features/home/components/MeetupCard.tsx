@@ -1,7 +1,7 @@
 import {
   APPLICATION_STATUS_LABEL,
   cardVignette,
-  useAppliedMeetups,
+  useApplicationStatus,
   type Meetup,
 } from "../../meetup";
 
@@ -19,8 +19,8 @@ function MeetupCard({
   button,
   onApply,
 }: MeetupCardProps) {
-  const { getStatus } = useAppliedMeetups();
-  const status = button.variant === "primary" ? getStatus(id) : null;
+  const applicationStatus = useApplicationStatus(id);
+  const status = button.variant === "primary" ? applicationStatus : null;
   // 모집완료 모임도 이전 활동을 볼 수 있도록 상세로 이동 (상세에서 공유/신청은 막힘)
   const canOpenDetail =
     button.variant === "primary" || badge.variant === "closed";
