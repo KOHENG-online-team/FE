@@ -35,7 +35,7 @@ export function initAnalytics(): void {
   );
 }
 
-/** HashRouter 경로가 바뀔 때마다 화면 조회(screen_view)를 기록 */
+/** 경로가 바뀔 때마다 화면 조회(screen_view)를 기록 */
 export function trackScreen(pathname: string): void {
   if (!isEnabled) return;
   FirebaseAnalytics.setCurrentScreen({

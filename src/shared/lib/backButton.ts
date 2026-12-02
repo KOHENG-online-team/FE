@@ -31,9 +31,8 @@ export function setExitToastHandler(
   showExitToast = handler;
 }
 
-/** HashRouter라 실제 경로는 # 뒤에 있음 */
 function getCurrentPath(): string {
-  return window.location.hash.replace(/^#/, "").split("?")[0] || "/";
+  return window.location.pathname;
 }
 
 function isRootPath(): boolean {
