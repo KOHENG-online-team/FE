@@ -121,11 +121,11 @@ function Login({
       />
 
       <div className="relative flex flex-col items-center gap-2 text-center">
-        <div className="flex flex-col text-title-md font-bold leading-9 text-gray-100">
+        <div className="flex flex-col text-title-3 font-bold text-gray-100">
           <p>{titleLines[0]}</p>
           <p>{titleLines[1]}</p>
         </div>
-        <p className="text-[0.9375rem] font-medium tracking-[-0.01875rem] leading-[1.3125rem] text-gray-70">
+        <p className="text-label-1 font-medium text-gray-70">
           로그인 후 참가비 결제가 가능해요.
         </p>
       </div>
@@ -160,14 +160,14 @@ function Login({
                 </svg>
               )}
             </span>
-            <span className="text-[0.8125rem] font-normal tracking-[-0.01625rem] leading-[1.125rem] text-gray-80">
+            <span className="text-label-1 font-normal text-gray-80">
               (필수) 이용약관 및 커뮤니티 운영정책에 동의합니다
             </span>
           </button>
           <button
             type="button"
             onClick={openTerms}
-            className="shrink-0 py-1 text-[0.8125rem] font-normal leading-[1.125rem] text-gray-70 underline underline-offset-2"
+            className="shrink-0 py-1 text-label-1 font-normal text-gray-70 underline underline-offset-2"
           >
             보기
           </button>
@@ -179,7 +179,7 @@ function Login({
           className="flex h-13 w-full items-center justify-center gap-[0.9375rem] rounded-[1.25rem] border border-[#ccced3] bg-white p-[0.9375rem] disabled:opacity-50"
         >
           <img src={googleLogo} alt="" className="size-5" />
-          <span className="text-[1rem] font-medium text-[#0f0f0f]">
+          <span className="text-body font-medium text-[#0f0f0f]">
             {googleLabel}
           </span>
         </button>
@@ -191,7 +191,7 @@ function Login({
             className="flex h-13 w-full items-center justify-center gap-[0.9375rem] rounded-[1.25rem] border border-[#ccced3] bg-white p-[0.9375rem] disabled:opacity-50"
           >
             <img src={appleLogo} alt="" className="size-5.5" />
-            <span className="text-[1rem] font-medium text-[#0f0f0f]">
+            <span className="text-body font-medium text-[#0f0f0f]">
               애플 로그인
             </span>
           </button>
@@ -201,7 +201,7 @@ function Login({
           onClick={onBack}
           className="flex h-12 w-full items-center justify-center"
         >
-          <span className="text-[0.875rem] font-normal tracking-[-0.0175rem] text-gray-70">
+          <span className="text-label-1 font-normal text-gray-70">
             돌아가기
           </span>
         </button>

@@ -37,17 +37,17 @@ function PostCard({
                 className="absolute left-6.5 top-5"
               />
             </div>
-            <p className="text-[0.875rem] font-medium text-gray-80">
+            <p className="text-label-1 font-medium text-gray-80">
               {author.name}
             </p>
           </div>
-          <p className="text-[0.75rem] font-normal text-gray-70">{timestamp}</p>
+          <p className="text-caption-1 font-normal text-gray-70">{timestamp}</p>
         </div>
         <div className="flex flex-col gap-1 items-start w-full">
-          <p className="text-[1rem] font-bold leading-5 text-gray-90 w-full">
+          <p className="text-body font-bold text-gray-90 w-full">
             {title}
           </p>
-          <p className="text-[0.875rem] leading-5 font-normal text-gray-80 w-full line-clamp-2">
+          <p className="text-label-1 font-normal text-gray-80 w-full line-clamp-2">
             {body}
           </p>
         </div>
@@ -55,11 +55,11 @@ function PostCard({
       <div className="flex gap-3 items-center">
         <div className="flex gap-1 items-center">
           <img src={heartIcon} alt="" className="size-4" />
-          <p className="text-[0.75rem] font-medium text-gray-60">{likes}</p>
+          <p className="text-caption-1 font-medium text-gray-60">{likes}</p>
         </div>
         <div className="flex gap-1 items-center">
           <img src={commentIcon} alt="" className="size-4" />
-          <p className="text-[0.75rem] font-medium text-gray-60">
+          <p className="text-caption-1 font-medium text-gray-60">
             {comments.length}
           </p>
         </div>

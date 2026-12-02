@@ -49,7 +49,7 @@ function Toast({
       }}
     >
       <span
-        className={`text-[0.9375rem] font-medium text-white text-center ${
+        className={`text-label-1 font-medium text-white text-center ${
           multiline ? "whitespace-pre-wrap break-words" : "whitespace-nowrap"
         }`}
       >

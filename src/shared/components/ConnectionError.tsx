@@ -9,10 +9,10 @@ interface ConnectionErrorProps {
 function ConnectionError({ onRetry }: ConnectionErrorProps) {
   return (
     <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-gray-10 px-6 text-center">
-      <p className="text-[1.125rem] font-bold text-gray-90">
+      <p className="text-headline-3 font-bold text-gray-90">
         인터넷 연결을 확인해 주세요
       </p>
-      <p className="text-[0.875rem] text-gray-70">
+      <p className="text-label-1 text-gray-70">
         연결되면 자동으로 다시 불러와요
       </p>
       <GlassButton label="다시 시도" className="relative h-12 px-6" onClick={onRetry} />

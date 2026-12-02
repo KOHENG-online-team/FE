@@ -41,7 +41,7 @@ function CommunityWrite() {
     <div className="relative w-full h-full bg-gray-10 overflow-hidden">
       <BackButton className="absolute left-4 top-13.75" />
 
-      <p className="absolute left-1/2 -translate-x-1/2 top-16.75 text-[1.125rem] font-normal text-gray-60 whitespace-nowrap">
+      <p className="absolute left-1/2 -translate-x-1/2 top-16.75 text-headline-3 font-normal text-gray-60 whitespace-nowrap">
         {body.length}/{MAX_LENGTH}
       </p>
 
@@ -58,14 +58,14 @@ function CommunityWrite() {
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           placeholder="제목"
-          className="shrink-0 text-[1.25rem] font-bold leading-5 text-gray-90 placeholder:text-gray-60 w-full outline-none"
+          className="shrink-0 text-heading-2 font-bold text-gray-90 placeholder:text-gray-60 w-full outline-none"
         />
         <div className="shrink-0 bg-gray-30 h-px w-full" />
         <textarea
           value={body}
           onChange={(e) => setBody(e.target.value.slice(0, MAX_LENGTH))}
           placeholder="글쓰기..."
-          className="flex-1 min-h-0 text-[1.125rem] font-normal leading-normal text-gray-90 placeholder:text-gray-60 w-full outline-none resize-none"
+          className="flex-1 min-h-0 text-headline-3 font-normal text-gray-90 placeholder:text-gray-60 w-full outline-none resize-none"
         />
       </div>
     </div>

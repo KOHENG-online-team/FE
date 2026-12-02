@@ -59,7 +59,7 @@ function MeetupCard({
           }}
         >
           {/* 고정 너비면 큰 글꼴 설정 기기에서 "Wee/k"로 줄바꿈돼 숫자와 겹쳐서 한 줄 고정 */}
-          <p className="col-start-1 row-start-1 text-[1rem] whitespace-nowrap">
+          <p className="col-start-1 row-start-1 text-body whitespace-nowrap">
             Week
           </p>
           <p className="col-start-1 row-start-1 mt-3.5 text-display whitespace-nowrap">
@@ -69,13 +69,13 @@ function MeetupCard({
         {badge.variant === "open" ? (
           <div className="flex gap-1 items-center px-[0.6rem] py-[0.5rem] rounded-[0.75rem] bg-[#480701] backdrop-blur-sm badge-blink">
             <div className="size-1 rounded-full bg-[#ff5a4b]" />
-            <p className="text-[0.875rem] font-bold text-[#ff5a4b] whitespace-nowrap">
+            <p className="text-label-1 font-bold text-[#ff5a4b] whitespace-nowrap">
               {badge.label}
             </p>
           </div>
         ) : (
           <div className="flex items-center px-[0.6rem] py-[0.5rem] rounded-[0.75rem] bg-white/20 backdrop-blur-sm">
-            <p className="text-[0.875rem] font-bold text-white/60 whitespace-nowrap">
+            <p className="text-label-1 font-bold text-white/60 whitespace-nowrap">
               {badge.label}
             </p>
           </div>
@@ -83,13 +83,13 @@ function MeetupCard({
       </div>
 
       <div className="relative flex flex-col gap-4 items-start w-full">
-        <p className="text-title-xl font-bold text-white/80 whitespace-nowrap mix-blend-lighten">
+        <p className="text-title-2 font-bold text-white/80 whitespace-nowrap mix-blend-lighten">
           {title}
         </p>
         <button
           type="button"
           onClick={canOpenDetail ? onApply : undefined}
-          className={`flex items-center justify-center gap-1 w-full h-[3rem] px-[0.38rem] py-1.5 rounded-[1.25rem] border border-white/20 backdrop-blur-[6px] backdrop-saturate-150 text-[1.0625rem] font-medium ${
+          className={`flex items-center justify-center gap-1 w-full h-[3rem] px-[0.38rem] py-1.5 rounded-[1.25rem] border border-white/20 backdrop-blur-[6px] backdrop-saturate-150 text-body font-medium ${
             button.variant === "primary"
               ? "bg-[rgba(0,145,255,0.85)] text-white"
               : "bg-white/85 text-[#007aff]"

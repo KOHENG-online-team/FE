@@ -73,11 +73,11 @@ function SchoolVerify() {
       <BackButton className="absolute left-4 top-13.75" />
 
       <div className="absolute left-4 top-35.75 flex flex-col gap-3.5">
-        <div className="flex flex-col text-title-lg font-bold leading-[1.3] text-gray-90 whitespace-nowrap">
+        <div className="flex flex-col text-title-2 font-bold text-gray-90 whitespace-nowrap">
           <p>안전한 커뮤니티 이용을 위해</p>
           <p>학교 인증을 먼저 해주세요</p>
         </div>
-        <div className="flex flex-col text-[1.125rem] font-medium leading-[1.4] text-gray-70 whitespace-nowrap">
+        <div className="flex flex-col text-headline-3 font-medium text-gray-70 whitespace-nowrap">
           <p>아래 인증 방법중 한가지를 골라</p>
           <p>사진을 업로드 해주세요</p>
         </div>

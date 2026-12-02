@@ -34,7 +34,7 @@ function HomeHeader({
       <SocialTabs active="social" onOpenMyPage={onOpenMyPage} />
       <div
         ref={tabsRef}
-        className="month-tabs flex items-center gap-12 w-full overflow-x-auto text-[1.25rem] font-semibold text-center"
+        className="month-tabs flex items-center gap-12 w-full overflow-x-auto text-heading-2 font-semibold text-center"
       >
         {months.map((month) => (
           <button

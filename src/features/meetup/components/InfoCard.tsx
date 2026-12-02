@@ -13,7 +13,7 @@ function InfoCard({ title, children, noBorderTop }: InfoCardProps) {
         noBorderTop ? "border-t-0" : ""
       }`}
     >
-      <p className="text-[1rem] font-bold text-white">{title}</p>
+      <p className="text-body font-bold text-white">{title}</p>
       {children}
     </div>
   );
