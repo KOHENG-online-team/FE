@@ -7,20 +7,21 @@
 
 ```
 src/
-├─ app/                # 앱 조립: App.tsx, router.tsx, providers(QueryClient 등), 인증 가드 레이아웃
+├─ app/                # 앱 조립: App.tsx, router.tsx, queryClient.ts, 레이아웃·가드
 ├─ pages/              # 라우트 화면. features와 shared를 조립만 함
 │  └─ {도메인}/
 ├─ features/           # 도메인별 컴포넌트·API·훅
 │  └─ {도메인}/
 │     ├─ components/
 │     ├─ hooks/
-│     ├─ api.ts
+│     ├─ api.ts        # API 함수와 응답 타입
+│     ├─ queryKeys.ts  # 쿼리 키
 │     ├─ types.ts
 │     └─ index.ts      # 다른 feature·pages에 공개하는 진입점 (필요할 때만)
 ├─ shared/             # 2개 이상 feature에서 쓰는 것
 │  ├─ components/
 │  ├─ hooks/
-│  ├─ api/             # client, token, config, 공용 타입
+│  ├─ api/             # client, token, config, auth·users API, 공용 타입·쿼리 키
 │  ├─ lib/
 │  └─ context/
 ├─ assets/
@@ -47,7 +48,7 @@ src/
 
 ### app/
 
-- 앱 전체를 조립하는 파일만 둔다: `App.tsx`, `router.tsx`, providers(QueryClient, Auth, Toast 등), 인증 가드 레이아웃
+- 앱 전체를 조립하는 파일만 둔다: `App.tsx`(Provider 조립), `router.tsx`, `queryClient.ts`, 레이아웃·가드
 - 화면이나 도메인 로직은 두지 않는다
 - 앱 시작 시 바로 불러오는 곳이라 feature의 `index.ts` 대신 필요한 파일을 직접 import 한다 (아래 features 규칙 참고)
 
@@ -71,7 +72,7 @@ src/
 - `shared/components/`: 도메인 지식이 없는 UI만 (Alert, Toast, GlassButton 등). API 호출 금지
   - 임시 예외: `SocialTabs`는 탭 이름과 이동 경로(경로 상수)를 직접 갖고 있다. 별도 PR에서 Figma GNB 컴포넌트로 정리
 - `shared/hooks/`: 여러 feature에서 쓰는 훅
-- `shared/api/`: `request()` 클라이언트, 토큰, 환경 설정, 여러 도메인이 쓰는 응답 타입
+- `shared/api/`: `request()` 클라이언트, 토큰, 환경 설정, 여러 도메인이 쓰는 API(`auth`, `users`)·응답 타입·쿼리 키(`userKeys`)
 - `shared/lib/`: 공용 유틸. 플러그인 초기화는 여기 모듈로 두고 `main.tsx`에서 한 번만 호출
 - `shared/context/`: 앱 전체에서 쓰는 전역 상태만. 한 도메인 안에서만 쓰는 Context는 그 feature 안에 둔다
 
@@ -87,6 +88,6 @@ src/
 ## 현재 상태
 
 - 컴포넌트·데이터 파일은 이 구조로 이동 완료
-- `app/`에는 `App.tsx`, `router.tsx`, `RootLayout.tsx`, `RequireAuth.tsx`, `RootRedirect.tsx`가 있다 (`docs/routing.md`). providers 분리는 TanStack Query 도입 PR에서 `QueryClientProvider`와 함께 진행
-- 도메인별 API 함수는 아직 `src/shared/api/`에 있다. TanStack Query 도입 PR에서 `features/{도메인}/api.ts`로 옮긴다
-- 페이지 안의 로직(데이터 불러오기 등)을 feature 훅으로 빼는 작업도 TanStack Query 도입 PR에서 진행
+- `app/`에는 `App.tsx`, `router.tsx`, `queryClient.ts`, `RootLayout.tsx`, `RequireAuth.tsx`, `RequireGuest.tsx`, `RootRedirect.tsx`가 있다 (`docs/routing.md`)
+- 도메인별 API는 `features/{도메인}/api.ts`, 서버 데이터 조회·변경은 `features/{도메인}/hooks/`의 쿼리 훅으로 한다 (`docs/api/common.md`)
+- `shared/hooks/`에는 `useAuth`, `useToast`가 있고, 각 Provider는 `shared/context/AuthProvider.tsx`, `shared/components/ToastProvider.tsx`에 있다

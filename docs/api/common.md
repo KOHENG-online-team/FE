@@ -28,20 +28,46 @@
 
 ## 화면에서 데이터 사용 (TanStack Query)
 
-서버 데이터는 **TanStack Query**로 다룬다. 현재 코드는 화면마다 `useEffect`로 불러오고 있으며, 도입·전환은 별도 PR에서 진행한다.
+서버 데이터는 **TanStack Query**(v5)로 다룬다.
 
 | 계층 | 위치 | 역할 |
 | --- | --- | --- |
-| 요청 | `src/shared/api/client.ts` `request()` | fetch, 토큰, 에러 변환 (그대로 유지) |
-| API 함수 | `features/{도메인}/api.ts` | `request()`를 호출하는 도메인별 함수 |
-| 쿼리 훅 | `features/{도메인}/hooks/` | `useQuery`/`useMutation`으로 API 함수를 감싼 훅 |
+| 요청 | `src/shared/api/client.ts` `request()` | fetch, 토큰, 에러 변환 |
+| API 함수 | `features/{도메인}/api.ts` | `request()`를 호출하는 도메인별 함수와 응답 타입 |
+| 쿼리 키 | `features/{도메인}/queryKeys.ts` | 도메인별 쿼리 키 |
+| 쿼리 훅 | `features/{도메인}/hooks/` | `useQuery`/`useMutation`으로 API 함수를 감싼 훅 (파일 하나에 훅 하나) |
 | 화면 | `pages/`, 컴포넌트 | 쿼리 훅만 사용 |
 
-- 새 코드에서는 화면에서 `useEffect` + `useState`로 서버 데이터를 직접 불러오지 않는다
-- 쿼리 키는 도메인별로 한 곳에 모아 정의한다 (문자열 키를 화면마다 직접 쓰지 않음)
-- 생성·수정·삭제(`useMutation`) 후에는 영향받는 쿼리를 `invalidateQueries`로 갱신한다
+- 여러 도메인이 함께 쓰는 API(`auth`, `users`)와 키(`userKeys`)는 `src/shared/api/`에 둔다. `AuthProvider`(shared)가 쓰기 때문
+- 화면에서 `useEffect` + `useState`로 서버 데이터를 직접 불러오지 않는다
+- 쿼리 키는 `queryKeys.ts`에만 정의한다 (화면에서 배열 키를 직접 쓰지 않음)
+- API 응답을 화면용 데이터로 바꾸는 변환(`mapApi...`)은 훅의 `select`에서 한다. `select` 함수는 컴포넌트 밖에 정의한다
 - 서버 데이터를 Context나 별도 전역 상태에 복사해 두지 않는다
-- `QueryClient` 기본 옵션(`staleTime`, `retry` 등)은 도입 PR에서 정하고 이 문서에 추가한다
+- 조회 실패 로그는 `QueryClient`에서 한 번에 남기므로 화면마다 `console.error`를 쓰지 않는다
+
+### 기본 옵션 (`src/app/queryClient.ts`)
+
+| 옵션 | 값 | 이유 |
+| --- | --- | --- |
+| `staleTime` | 30초 | 화면을 오갈 때 같은 데이터를 매번 다시 요청하지 않음 |
+| 조회 `retry` | 1회. 4xx는 재시도 안 함 | 일시적인 네트워크·서버 오류만 재시도. 4xx는 다시 요청해도 결과가 같음 |
+| 변경 `retry` | 안 함 | 같은 요청이 두 번 처리되지 않게 |
+| 앱 복귀 시 재조회 | 기본값(켜짐) | 앱이 백그라운드에서 돌아오면 오래된 데이터 갱신 |
+
+쿼리별로 다르게 둔 것:
+
+| 쿼리 | 옵션 | 이유 |
+| --- | --- | --- |
+| 내 신청 목록 | `staleTime: 0` | 어드민 입금 확인(참가 확정)을 화면에 들어올 때마다 반영 |
+| 국가 목록 | `staleTime: Infinity` | 거의 바뀌지 않음 |
+
+### 변경(`useMutation`) 후 캐시 갱신
+
+- 응답에 바뀐 데이터가 그대로 오면 `setQueryData`로 바로 반영한다 (예: 프로필 수정 → 내 정보)
+- 그 외에는 영향받는 쿼리를 `invalidateQueries`로 다시 조회한다 (예: 글쓰기 → 게시글 목록)
+- 게시글 상세는 댓글 작성·삭제·좋아요 결과를 `setQueryData`로 반영하고 다시 조회하지 않는다
+- 화면에서는 `mutateAsync`를 `try/catch`로 감싸 에러 토스트를 띄우고, 진행 중 상태는 `isPending`을 쓴다
+- 로그인·로그아웃은 `AuthProvider`에서 처리한다 (로그인 응답을 내 정보 캐시에 넣고, 로그아웃 시 캐시 전체 삭제)
 
 ## 인증 구분
 
