@@ -5,8 +5,10 @@ import type { PublicUser } from "../api/types";
 interface AuthContextValue {
   user: PublicUser | null;
   isAuthenticated: boolean;
-  /** accessToken 유무로 최초 로그인 상태를 확인하는 동안 true */
+  /** 로그인 상태에서 내 정보를 받아오는 동안 true */
   isLoading: boolean;
+  /** 로그인 상태인데 네트워크 오류로 내 정보를 받지 못함 (재연결 시 자동으로 다시 조회) */
+  isConnectionError: boolean;
   login: typeof authApi.login;
   signup: typeof authApi.signup;
   loginWithGoogle: typeof authApi.loginWithGoogle;
