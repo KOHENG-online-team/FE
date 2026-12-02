@@ -77,8 +77,23 @@ Figma가 정본이다. 코드 토큰은 `src/index.css`의 `@theme`에 정의하
 | Caption 2      | 10 / 14          | `text-caption-2`       | 0.625rem              |
 
 - 위 표에 없는 글자 크기(`text-[15px]` 같은 임의 값)는 쓰지 않는다
-- clamp 최소값은 코드 반영 시 화면에서 확인해 정한다
-- 현재 코드의 `text-display`, `text-title-2xl/xl/lg/md`는 위 이름으로 교체 예정 (별도 PR)
+- 행간은 토큰에 포함돼 있으므로 `leading-*`를 따로 주지 않는다. 버튼 글자 세로 정렬용 `leading-none`만 예외
+- 자간은 0이므로 `tracking-*`를 주지 않는다
+- 게시글 본문, 댓글, 모임 소개처럼 여러 줄인 긴 글은 Reading(`text-body-reading`, `text-label-1-reading`), 나머지는 Normal
+- Display·Title clamp 최소값은 디자인 크기의 약 75~83% (`src/index.css`)
+
+### 판단 기준
+
+- Figma 화면 디자인에는 텍스트 스타일이 연결돼 있지 않은 경우가 많다. 스타일 연결 여부가 아니라 **값이 어느 단계와 같은지**로 판단한다
+- 디자인 시스템 컴포넌트 기준값: GNB main 탭 28px(Title 2), GNB main 월 선택 20px(Heading 2), GNB sub 제목 18px(Headline 3)
+- 표에 없는 크기가 나오면 임의로 고르지 말고 사용자에게 확인
+
+### 예외
+
+| 위치 | 값 | 이유 |
+| --- | --- | --- |
+| `ActionSheet`, `Alert` | 17px, 자간 포함 | iOS 시스템 화면 기본 크기를 따름 |
+| 홈 모임 카드 주차 숫자 (`text-display`) | 최대 48px | 어느 단계로 바꿀지 디자이너 확인 중. 답을 받으면 교체 후 토큰 삭제 |
 
 ## 3. 색상
 
