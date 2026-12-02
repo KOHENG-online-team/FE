@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import myProfileIcon from "../../assets/imgs/home/myprofile.svg";
+import { ROUTES } from "../lib/routes";
 
 interface SocialTabsProps {
   active: "social" | "community";
@@ -14,14 +15,14 @@ function SocialTabs({ active, onOpenMyPage }: SocialTabsProps) {
       <div className="flex items-center gap-4.25 text-title-xl font-bold whitespace-nowrap">
         <button
           type="button"
-          onClick={() => navigate("/home")}
+          onClick={() => navigate(ROUTES.home)}
           className={active === "social" ? "text-gray-100" : "text-gray-60 opacity-60"}
         >
           소셜링
         </button>
         <button
           type="button"
-          onClick={() => navigate("/home/community")}
+          onClick={() => navigate(ROUTES.community)}
           className={active === "community" ? "text-gray-100" : "text-gray-60 opacity-60"}
         >
           커뮤니티

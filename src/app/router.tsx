@@ -2,6 +2,7 @@ import type { ComponentType } from "react";
 import { createBrowserRouter } from "react-router-dom";
 import RootLayout from "./RootLayout";
 import RootRedirect from "./RootRedirect";
+import { ROUTE_PATHS } from "../shared/lib/routes";
 // 첫 화면이고 배경 영상을 바로 불러와야 해서 lazy 없이 import (단계별 화면은 내부에서 lazy)
 import OnboardingRoute from "../pages/onboarding/OnboardingRoute";
 
@@ -17,32 +18,38 @@ export const router = createBrowserRouter([
     HydrateFallback: () => null,
     children: [
       { index: true, element: <RootRedirect /> },
-      { path: "/onboarding/:step", element: <OnboardingRoute /> },
-      { path: "/home", lazy: page(() => import("../pages/home/Home")) },
+      { path: ROUTE_PATHS.onboarding, element: <OnboardingRoute /> },
+      { path: ROUTE_PATHS.home, lazy: page(() => import("../pages/home/Home")) },
       {
-        path: "/home/meetup/:id",
+        path: ROUTE_PATHS.meetupDetail,
         lazy: page(() => import("../pages/meetup/MeetupDetailRoute")),
       },
       {
-        path: "/home/community",
+        path: ROUTE_PATHS.community,
         lazy: page(() => import("../pages/community/Community")),
       },
       {
-        path: "/home/community/write",
+        path: ROUTE_PATHS.communityWrite,
         lazy: page(() => import("../pages/community/CommunityWrite")),
       },
       {
-        path: "/home/community/:id",
+        path: ROUTE_PATHS.communityPost,
         lazy: page(() => import("../pages/community/CommunityPostDetail")),
       },
-      { path: "/mypage", lazy: page(() => import("../pages/mypage/MyPage")) },
       {
-        path: "/mypage/country",
+        path: ROUTE_PATHS.mypage,
+        lazy: page(() => import("../pages/mypage/MyPage")),
+      },
+      {
+        path: ROUTE_PATHS.countrySelect,
         lazy: page(() => import("../pages/mypage/CountrySelect")),
       },
-      { path: "/verify", lazy: page(() => import("../pages/auth/SchoolVerify")) },
       {
-        path: "/verify-complete",
+        path: ROUTE_PATHS.verify,
+        lazy: page(() => import("../pages/auth/SchoolVerify")),
+      },
+      {
+        path: ROUTE_PATHS.verifyComplete,
         lazy: page(() => import("../pages/auth/SchoolVerifyComplete")),
       },
       { path: "*", element: <RootRedirect /> },

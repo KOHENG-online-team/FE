@@ -4,6 +4,7 @@ import { Navigate, useNavigate, useParams } from "react-router-dom";
 import { mapApiMeetupToCard, type Meetup } from "../../features/meetup";
 import { meetupsApi } from "../../shared/api";
 import Detail from "./Detail";
+import { ROUTES } from "../../shared/lib/routes";
 
 function MeetupDetailRoute() {
   const { id } = useParams();
@@ -33,14 +34,14 @@ function MeetupDetailRoute() {
   }, [id]);
 
   if (notFound) {
-    return <Navigate to="/home" replace />;
+    return <Navigate to={ROUTES.home} replace />;
   }
 
   if (!meetup) {
     return null;
   }
 
-  return <Detail meetup={meetup} onBack={() => navigate("/home")} />;
+  return <Detail meetup={meetup} onBack={() => navigate(ROUTES.home)} />;
 }
 
 export default MeetupDetailRoute;

@@ -9,6 +9,7 @@ import {
 import { Navigate, useNavigate, useParams } from "react-router-dom";
 import bgVideo from "../../assets/videos/bg.mp4";
 import bgPoster from "../../assets/imgs/onboarding/bg-poster.jpg";
+import { ROUTES } from "../../shared/lib/routes";
 
 const loadOnboarding = () => import("./Onboarding");
 const loadOnboarding2 = () => import("./Onboarding2");
@@ -103,14 +104,14 @@ function OnboardingRoute() {
   }, []);
 
   if (!isValidStep) {
-    return <Navigate to="/onboarding/1" replace />;
+    return <Navigate to={ROUTES.onboarding(1)} replace />;
   }
 
   const StepComponent = onboardingSteps[step - 1];
   const goNext = () => {
     startTransition(() => {
       navigate(
-        step === TOTAL_ONBOARDING_STEPS ? "/home" : `/onboarding/${step + 1}`,
+        step === TOTAL_ONBOARDING_STEPS ? ROUTES.home : ROUTES.onboarding(step + 1),
       );
     });
   };
@@ -119,7 +120,7 @@ function OnboardingRoute() {
   // 마지막 단계의 로그인 화면을 바로 열도록 state를 넘김
   const skipToLogin = () => {
     startTransition(() => {
-      navigate(`/onboarding/${TOTAL_ONBOARDING_STEPS}`, {
+      navigate(ROUTES.onboarding(TOTAL_ONBOARDING_STEPS), {
         state: { showLogin: true },
       });
     });

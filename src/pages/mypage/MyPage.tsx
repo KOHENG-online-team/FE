@@ -9,6 +9,7 @@ import chevronLeft from "../../assets/imgs/home/chevron-left.svg";
 import defaultProfileImg from "../../assets/imgs/common/default-profile.svg";
 import { useAuth } from "../../shared/context/AuthContext";
 import { usersApi, ApiError } from "../../shared/api";
+import { ROUTES } from "../../shared/lib/routes";
 
 function MyPage() {
   const [showMenu, setShowMenu] = useState(false);
@@ -38,12 +39,12 @@ function MyPage() {
       showToast("학교 인증 승인 대기중입니다.");
       return;
     }
-    navigate("/verify");
+    navigate(ROUTES.verify);
   };
 
   const handleLogout = () => {
     logout();
-    navigate("/onboarding/1");
+    navigate(ROUTES.onboarding(1));
   };
 
   const handleWithdraw = async () => {
@@ -51,7 +52,7 @@ function MyPage() {
     try {
       await usersApi.deleteAccount();
       logout();
-      navigate("/onboarding/1");
+      navigate(ROUTES.onboarding(1));
     } catch (error) {
       showToast(
         error instanceof ApiError &&
@@ -153,7 +154,7 @@ function MyPage() {
       <div className="absolute inset-x-4 top-59.5 flex flex-col items-center bg-white rounded-[1.625rem] overflow-hidden">
         <button
           type="button"
-          onClick={() => navigate("/mypage/country")}
+          onClick={() => navigate(ROUTES.countrySelect)}
           className="flex h-13 items-center justify-between w-full px-4"
         >
           <span className="text-[1.0625rem] text-black">국가/ 언어 선택</span>

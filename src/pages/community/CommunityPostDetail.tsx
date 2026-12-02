@@ -18,6 +18,7 @@ import {
   type CommunityPost,
 } from "../../features/community/communityData";
 import { communityApi, usersApi, ApiError } from "../../shared/api";
+import { ROUTES } from "../../shared/lib/routes";
 
 // 신고 사유 입력 화면 디자인이 없어 서버 필수값인 reason을 기본 문구로 전송
 const DEFAULT_REPORT_REASON = "사용자가 앱에서 게시글을 신고했습니다.";
@@ -156,7 +157,7 @@ function CommunityPostDetail() {
     setShowDeletePostConfirm(false);
     try {
       await communityApi.deleteCommunityPost(post.id);
-      navigate("/home/community");
+      navigate(ROUTES.community);
     } catch (error) {
       let message = "게시글 삭제에 실패했습니다.";
       if (error instanceof ApiError) {
@@ -244,7 +245,7 @@ function CommunityPostDetail() {
   };
 
   if (notFound) {
-    return <Navigate to="/home/community" replace />;
+    return <Navigate to={ROUTES.community} replace />;
   }
 
   if (!post) {

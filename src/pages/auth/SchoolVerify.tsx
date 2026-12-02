@@ -5,6 +5,7 @@ import GlassButton from "../../shared/components/GlassButton";
 import { useToast } from "../../shared/components/ToastProvider";
 import { usersApi, ApiError } from "../../shared/api";
 import { useAuth } from "../../shared/context/AuthContext";
+import { ROUTES } from "../../shared/lib/routes";
 
 const EVIDENCE_TYPE = "ENROLLMENT_OR_ADMISSION_CERTIFICATE";
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
@@ -33,7 +34,7 @@ function SchoolVerify() {
     setSubmitting(true);
     try {
       await usersApi.submitStudentVerification(EVIDENCE_TYPE, file);
-      navigate("/verify-complete");
+      navigate(ROUTES.verifyComplete);
     } catch (error) {
       // 이미 제출(승인대기)했거나 승인된 계정은 에러로 막지 않고 최신 상태로 갱신 후 홈으로 보냄
       if (
@@ -47,7 +48,7 @@ function SchoolVerify() {
             ? "이미 학교 인증 승인 대기 중이에요."
             : "이미 학교 인증이 완료되었어요.",
         );
-        navigate("/home", { replace: true });
+        navigate(ROUTES.home, { replace: true });
         return;
       }
 

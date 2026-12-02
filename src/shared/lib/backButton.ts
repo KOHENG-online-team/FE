@@ -1,5 +1,6 @@
 import { Capacitor } from "@capacitor/core";
 import { App } from "@capacitor/app";
+import { ROUTES } from "./routes";
 
 /**
  * 네이티브 앱 뒤로가기 처리.
@@ -11,7 +12,7 @@ import { App } from "@capacitor/app";
  */
 
 /** 더 돌아갈 화면이 없는 최상위 화면 - 여기서는 이전 기록이 있어도 뒤로 가지 않음 */
-const ROOT_PATHS = ["/home", "/onboarding/1"];
+const ROOT_PATHS = [ROUTES.home, ROUTES.onboarding(1)];
 
 /** 이 시간 안에 한 번 더 누르면 종료 (안내 토스트 노출 시간과 같게 맞춤) */
 export const EXIT_CONFIRM_INTERVAL = 2000;

@@ -8,6 +8,7 @@ import writeIcon from "../../assets/imgs/community/write.svg";
 // import { communityPosts } from "../../features/community/communityData"; // 더미 데이터 - 이제 API에서 불러옴
 import { mapApiPostToUi, type CommunityPost } from "../../features/community/communityData";
 import { communityApi } from "../../shared/api";
+import { ROUTES } from "../../shared/lib/routes";
 
 type SortOrder = "latest" | "popular";
 
@@ -46,7 +47,7 @@ function Community() {
       <div className="absolute inset-x-4 top-20.5">
         <SocialTabs
           active="community"
-          onOpenMyPage={() => navigate("/mypage")}
+          onOpenMyPage={() => navigate(ROUTES.mypage)}
         />
       </div>
 
@@ -87,14 +88,14 @@ function Community() {
           <PostCard
             key={post.id}
             {...post}
-            onClick={() => navigate(`/home/community/${post.id}`)}
+            onClick={() => navigate(ROUTES.communityPost(post.id))}
           />
         ))}
       </div>
 
       <CircleGlassButton
         ariaLabel="글쓰기"
-        onClick={() => navigate("/home/community/write")}
+        onClick={() => navigate(ROUTES.communityWrite)}
         className="absolute right-6.5 bottom-[max(2.5rem,calc(env(safe-area-inset-bottom)+1rem))] size-15"
       >
         <img src={writeIcon} alt="" className="size-7" />

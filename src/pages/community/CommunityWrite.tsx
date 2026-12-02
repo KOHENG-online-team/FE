@@ -5,6 +5,7 @@ import CircleGlassButton from "../../shared/components/CircleGlassButton";
 import { useToast } from "../../shared/components/ToastProvider";
 import checkIcon from "../../assets/imgs/community/check.svg";
 import { communityApi, ApiError } from "../../shared/api";
+import { ROUTES } from "../../shared/lib/routes";
 
 const MAX_LENGTH = 2000;
 
@@ -20,7 +21,7 @@ function CommunityWrite() {
     setSubmitting(true);
     try {
       await communityApi.createCommunityPost({ title: title.trim(), body });
-      navigate("/home/community");
+      navigate(ROUTES.community);
       showToast("작성이 완료되었습니다.");
     } catch (error) {
       let message = "작성에 실패했습니다.";

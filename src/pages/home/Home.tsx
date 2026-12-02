@@ -16,6 +16,7 @@ import {
 } from "../../features/meetup";
 import { friendsApi, meetupsApi } from "../../shared/api";
 import type { GetMonthlyFriendsResponse } from "../../shared/api/friends";
+import { ROUTES } from "../../shared/lib/routes";
 
 const CURRENT_MONTH_NUM = new Date().getMonth() + 1;
 
@@ -118,7 +119,7 @@ function Home() {
         selectedMonth={selectedMonth}
         onSelectMonth={setSelectedMonth}
         monthRefs={monthRefs}
-        onOpenMyPage={() => navigate("/mypage")}
+        onOpenMyPage={() => navigate(ROUTES.mypage)}
       />
 
       {/* 컨텐츠: 이번 달 요약/카드 또는 빈 상태 */}
@@ -136,7 +137,7 @@ function Home() {
             meetups={monthMeetups ?? []}
             newFriendCount={monthlyFriends?.newFriendCount}
             reunitedFriendCount={monthlyFriends?.reunitedFriendCount}
-            onSelectMeetup={(meetup) => navigate(`/home/meetup/${meetup.id}`)}
+            onSelectMeetup={(meetup) => navigate(ROUTES.meetupDetail(meetup.id))}
           />
         ) : isFutureMonth ? (
           monthMeetups === null ? null : monthMeetups.length > 0 ? (
@@ -145,7 +146,7 @@ function Home() {
               meetups={monthMeetups}
               newFriendCount={monthlyFriends?.newFriendCount}
               reunitedFriendCount={monthlyFriends?.reunitedFriendCount}
-              onSelectMeetup={(meetup) => navigate(`/home/meetup/${meetup.id}`)}
+              onSelectMeetup={(meetup) => navigate(ROUTES.meetupDetail(meetup.id))}
             />
           ) : (
             monthSummary
