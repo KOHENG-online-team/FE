@@ -1,5 +1,5 @@
-import { request } from "./client";
-import type { PaginatedResult, PublicUser } from "./types";
+import { request } from "../../shared/api";
+import type { PaginatedResult, PublicUser } from "../../shared/api";
 
 export interface CommunityComment {
   id: string;

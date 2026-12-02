@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { Navigate, useNavigate, useParams } from "react-router-dom";
 import BackButton from "../../shared/components/BackButton";
 import GlassButton from "../../shared/components/GlassButton";
@@ -12,12 +12,16 @@ import moreIcon from "../../assets/imgs/community/more.svg";
 import commentIcon from "../../assets/imgs/community/comment.svg";
 import sendIcon from "../../assets/imgs/community/send.svg";
 // import { communityPosts } from "../../features/community/communityData"; // 더미 데이터 - 이제 id로 API 단건 조회
-import {
-  mapApiCommentToUi,
-  mapApiPostToUi,
-  type CommunityPost,
-} from "../../features/community/communityData";
-import { communityApi, usersApi, ApiError } from "../../shared/api";
+import type { CommunityPost } from "../../features/community/communityData";
+import { useCommunityPost } from "../../features/community/hooks/useCommunityPost";
+import { useCreateComment } from "../../features/community/hooks/useCreateComment";
+import { useDeleteComment } from "../../features/community/hooks/useDeleteComment";
+import { useDeletePost } from "../../features/community/hooks/useDeletePost";
+import { useToggleLike } from "../../features/community/hooks/useToggleLike";
+import { useReportPost } from "../../features/community/hooks/useReportPost";
+import { useReportComment } from "../../features/community/hooks/useReportComment";
+import { useBlockUser } from "../../features/community/hooks/useBlockUser";
+import { ApiError } from "../../shared/api";
 import { ROUTES } from "../../shared/lib/routes";
 
 // 신고 사유 입력 화면 디자인이 없어 서버 필수값인 reason을 기본 문구로 전송
@@ -40,9 +44,15 @@ function getFeatureLockedMessage(
 }
 
 function CommunityPostDetail() {
-  const { id } = useParams();
-  const [post, setPost] = useState<CommunityPost | null>(null);
-  const [notFound, setNotFound] = useState(false);
+  const { id = "" } = useParams();
+  const { data: post, isError } = useCommunityPost(id);
+  const createComment = useCreateComment(id);
+  const deleteComment = useDeleteComment(id);
+  const deletePost = useDeletePost();
+  const toggleLike = useToggleLike(id);
+  const reportPost = useReportPost();
+  const reportComment = useReportComment();
+  const blockUser = useBlockUser();
   const [commentBody, setCommentBody] = useState("");
   const [showMenu, setShowMenu] = useState(false);
   const [showDeletePostConfirm, setShowDeletePostConfirm] = useState(false);
@@ -68,47 +78,11 @@ function CommunityPostDetail() {
     el.style.height = `${el.scrollHeight}px`;
   }, [commentBody]);
 
-  useEffect(() => {
-    if (!id) return;
-    let cancelled = false;
-
-    communityApi
-      .getCommunityPost(id)
-      .then((res) => {
-        if (!cancelled) setPost(mapApiPostToUi(res));
-      })
-      .catch((error) => {
-        if (cancelled) return;
-        console.error("[CommunityPostDetail] getCommunityPost 실패", error);
-        setNotFound(true);
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [id]);
-
   const handleSubmitComment = async () => {
     if (!id || !commentBody.trim()) return;
     try {
-      const created = await communityApi.createCommunityComment(id, {
-        body: commentBody.trim(),
-      });
+      await createComment.mutateAsync({ body: commentBody.trim() });
       setCommentBody("");
-      // 작성 응답에는 author가 없음(조회 시에만 포함) - 로그인한 내 정보로 채워서 반영
-      if (user) {
-        setPost((prev) =>
-          prev
-            ? {
-                ...prev,
-                comments: [
-                  ...prev.comments,
-                  mapApiCommentToUi({ ...created, author: user }),
-                ],
-              }
-            : prev,
-        );
-      }
     } catch (error) {
       showToast(
         getFeatureLockedMessage(
@@ -124,24 +98,14 @@ function CommunityPostDetail() {
     if (!post) return;
     const wasLiked = liked;
 
-    // 낙관적으로 먼저 반영
+    // 낙관적으로 먼저 반영 (좋아요 수는 useToggleLike에서 반영·복구)
     setLiked(!wasLiked);
-    setPost((prev) =>
-      prev ? { ...prev, likes: prev.likes + (wasLiked ? -1 : 1) } : prev,
-    );
 
     try {
-      const result = wasLiked
-        ? await communityApi.unlikeCommunityPost(post.id)
-        : await communityApi.likeCommunityPost(post.id);
+      const result = await toggleLike.mutateAsync(wasLiked);
       setLiked(result.liked);
-      setPost((prev) => (prev ? { ...prev, likes: result.likeCount } : prev));
     } catch (error) {
-      // 실패 시 되돌리기
       setLiked(wasLiked);
-      setPost((prev) =>
-        prev ? { ...prev, likes: prev.likes + (wasLiked ? 1 : -1) } : prev,
-      );
       showToast(
         getFeatureLockedMessage(
           error,
@@ -156,7 +120,7 @@ function CommunityPostDetail() {
     if (!post) return;
     setShowDeletePostConfirm(false);
     try {
-      await communityApi.deleteCommunityPost(post.id);
+      await deletePost.mutateAsync(post.id);
       navigate(ROUTES.community);
     } catch (error) {
       let message = "게시글 삭제에 실패했습니다.";
@@ -175,7 +139,8 @@ function CommunityPostDetail() {
     if (!post) return;
     setShowMenu(false);
     try {
-      await communityApi.reportCommunityPost(post.id, {
+      await reportPost.mutateAsync({
+        postId: post.id,
         reason: DEFAULT_REPORT_REASON,
       });
       showToast("신고가 완료되었습니다.");
@@ -193,7 +158,8 @@ function CommunityPostDetail() {
   const handleReportComment = async (commentId: string) => {
     setMenuComment(null);
     try {
-      await communityApi.reportCommunityComment(commentId, {
+      await reportComment.mutateAsync({
+        commentId,
         reason: DEFAULT_COMMENT_REPORT_REASON,
       });
       showToast("신고가 완료되었습니다.");
@@ -212,7 +178,7 @@ function CommunityPostDetail() {
     setShowMenu(false);
     setMenuComment(null);
     try {
-      await usersApi.blockUser(userId);
+      await blockUser.mutateAsync(userId);
       showToast("차단되었습니다.");
     } catch {
       showToast("차단에 실패했습니다.");
@@ -222,15 +188,7 @@ function CommunityPostDetail() {
   const handleDeleteComment = async (commentId: string) => {
     setDeletingCommentId(null);
     try {
-      await communityApi.deleteCommunityComment(commentId);
-      setPost((prev) =>
-        prev
-          ? {
-              ...prev,
-              comments: prev.comments.filter((c) => c.id !== commentId),
-            }
-          : prev,
-      );
+      await deleteComment.mutateAsync(commentId);
     } catch (error) {
       let message = "댓글 삭제에 실패했습니다.";
       if (error instanceof ApiError) {
@@ -244,12 +202,9 @@ function CommunityPostDetail() {
     }
   };
 
-  if (notFound) {
-    return <Navigate to={ROUTES.community} replace />;
-  }
-
+  // 백그라운드 재조회 실패 시에는 받아 둔 데이터를 그대로 보여주고, 처음 조회에 실패했을 때만 목록으로
   if (!post) {
-    return null;
+    return isError ? <Navigate to={ROUTES.community} replace /> : null;
   }
 
   return (
