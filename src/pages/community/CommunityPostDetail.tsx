@@ -241,20 +241,20 @@ function CommunityPostDetail() {
                   className="absolute left-6.5 top-5"
                 />
               </div>
-              <p className="text-[0.875rem] font-medium text-gray-80">
+              <p className="text-label-1 font-medium text-gray-80">
                 {post.author.name}
               </p>
             </div>
-            <p className="text-[0.75rem] font-normal text-gray-70">
+            <p className="text-caption-1 font-normal text-gray-70">
               {post.timestamp}
             </p>
           </div>
 
           <div className="flex flex-col gap-1 items-start w-full">
-            <p className="text-[1rem] font-bold leading-5 text-gray-90 w-full">
+            <p className="text-body font-bold text-gray-90 w-full">
               {post.title}
             </p>
-            <p className="text-[0.875rem] leading-normal font-normal text-gray-80 w-full whitespace-pre-wrap break-words">
+            <p className="text-label-1-reading font-normal text-gray-80 w-full whitespace-pre-wrap break-words">
               {post.body}
             </p>
           </div>
@@ -278,14 +278,14 @@ function CommunityPostDetail() {
                 />
               </svg>
               <p
-                className={`text-[0.875rem] font-medium ${liked ? "text-[#ff3b30]" : "text-gray-60"}`}
+                className={`text-label-1 font-medium ${liked ? "text-[#ff3b30]" : "text-gray-60"}`}
               >
                 {post.likes}
               </p>
             </button>
             <div className="flex gap-1 items-center">
               <img src={commentIcon} alt="" className="size-5" />
-              <p className="text-[0.875rem] font-medium text-gray-60">
+              <p className="text-label-1 font-medium text-gray-60">
                 {post.comments.length}
               </p>
             </div>
@@ -294,7 +294,7 @@ function CommunityPostDetail() {
 
         {post.comments.length === 0 ? (
           <div className="mt-9 shrink-0 flex flex-col gap-4 items-center">
-            <p className="text-[1rem] font-medium text-gray-80 text-center whitespace-nowrap">
+            <p className="text-body font-medium text-gray-80 text-center whitespace-nowrap">
               첫 번째로 댓글을 남겨보세요!
             </p>
             <GlassButton
@@ -327,12 +327,12 @@ function CommunityPostDetail() {
                             className="absolute left-5.25 top-4"
                           />
                         </div>
-                        <p className="text-[0.875rem] font-medium text-gray-80">
+                        <p className="text-label-1 font-medium text-gray-80">
                           {comment.author.name}
                         </p>
                       </div>
                       <div className="flex gap-2 items-center">
-                        <p className="text-[0.75rem] font-normal text-gray-70">
+                        <p className="text-caption-1 font-normal text-gray-70">
                           {comment.timestamp}
                         </p>
                         <button
@@ -345,14 +345,14 @@ function CommunityPostDetail() {
                         </button>
                       </div>
                     </div>
-                    <p className="text-[0.875rem] leading-normal font-normal text-gray-80 w-full whitespace-pre-wrap break-words">
+                    <p className="text-label-1-reading font-normal text-gray-80 w-full whitespace-pre-wrap break-words">
                       {comment.body}
                     </p>
                   </div>
                   {/* TODO: 댓글 좋아요 API 연동 - 백엔드에 댓글 좋아요 엔드포인트/likeCount 필드가 없어 숨김 처리. API 생기면 주석 해제
                   <div className="flex gap-1 items-center">
                     <img src={heartIcon} alt="" className="size-5" />
-                    <p className="text-[0.875rem] font-medium text-gray-60">
+                    <p className="text-label-1 font-medium text-gray-60">
                       {comment.likes}
                     </p>
                   </div>
@@ -381,7 +381,7 @@ function CommunityPostDetail() {
             value={commentBody}
             onChange={(e) => setCommentBody(e.target.value)}
             placeholder="댓글을 남겨주세요"
-            className="relative flex-1 block py-1.75 max-h-[7.75rem] resize-none bg-transparent text-[1.0625rem] leading-5.5 text-gray-90 placeholder:text-gray-60 outline-none scrollbar-hide"
+            className="relative flex-1 block py-1.75 max-h-[7.75rem] resize-none bg-transparent text-body text-gray-90 placeholder:text-gray-60 outline-none scrollbar-hide"
           />
           {/* send.svg 색이 회색으로 고정돼 있어 마스크로 써서 입력 여부에 따라 색을 바꿈 */}
           <button

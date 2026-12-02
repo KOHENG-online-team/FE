@@ -35,7 +35,7 @@ function Community() {
         <button
           type="button"
           onClick={() => setSort("latest")}
-          className={`px-2.5 py-1.5 rounded-xl text-[0.875rem] font-bold ${
+          className={`px-2.5 py-1.5 rounded-xl text-label-1 font-bold ${
             sort === "latest"
               ? "bg-gray-90 text-white"
               : "bg-gray-20 text-gray-50"
@@ -46,7 +46,7 @@ function Community() {
         <button
           type="button"
           onClick={() => setSort("popular")}
-          className={`px-2.5 py-1.5 rounded-xl text-[0.875rem] font-bold ${
+          className={`px-2.5 py-1.5 rounded-xl text-label-1 font-bold ${
             sort === "popular"
               ? "bg-gray-90 text-white"
               : "bg-gray-20 text-gray-50"

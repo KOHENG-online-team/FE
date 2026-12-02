@@ -44,7 +44,7 @@ function CountrySelect() {
   return (
     <div className="relative w-full h-full bg-gray-10 overflow-hidden">
       <BackButton className="absolute left-4 top-13.75" />
-      <p className="absolute left-1/2 -translate-x-1/2 top-15.25 text-[1.125rem] font-bold text-gray-80 whitespace-nowrap">
+      <p className="absolute left-1/2 -translate-x-1/2 top-15.25 text-headline-3 font-bold text-gray-80 whitespace-nowrap">
         국가/ 언어 선택
       </p>
       <CircleGlassButton
@@ -79,7 +79,7 @@ function CountrySelect() {
             onClick={() => setSelectedCode(country.code)}
             className="flex h-13 shrink-0 items-center justify-between w-full px-4 border-t border-[#e6e6e6] first:border-t-0"
           >
-            <span className="text-[1.0625rem] text-black">
+            <span className="text-body text-black">
               {country.name}
             </span>
             {selectedCode === country.code && (

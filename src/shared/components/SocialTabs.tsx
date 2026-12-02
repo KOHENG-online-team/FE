@@ -12,7 +12,7 @@ function SocialTabs({ active, onOpenMyPage }: SocialTabsProps) {
 
   return (
     <div className="flex items-center justify-between w-full">
-      <div className="flex items-center gap-4.25 text-title-xl font-bold whitespace-nowrap">
+      <div className="flex items-center gap-4.25 text-title-2 font-bold whitespace-nowrap">
         <button
           type="button"
           onClick={() => navigate(ROUTES.home)}

@@ -14,7 +14,7 @@ function EmptyMonthState({ month, onJoinCurrentMonth }: EmptyMonthStateProps) {
     <div className="flex flex-col gap-10 items-center w-full">
       {/* 다른 사람들 경험 카드 */}
       <div className="flex flex-col gap-3.25 items-start w-full pt-5 pb-7 px-5 rounded-4xl bg-white/60 backdrop-blur-[20px] backdrop-saturate-180 border border-white/40 shadow-[0px_8px_40px_0px_rgba(0,0,0,0.08)]">
-        <p className="text-[1rem] font-bold text-gray-80">
+        <p className="text-body font-bold text-gray-80">
           다른 사람들은 이런 경험을 했어요
         </p>
         <div className="flex flex-col gap-2.5 items-start w-full">
@@ -31,11 +31,11 @@ function EmptyMonthState({ month, onJoinCurrentMonth }: EmptyMonthStateProps) {
                 className="absolute left-6.5 top-5"
               />
             </div>
-            <p className="text-[0.875rem] font-medium text-gray-80">
+            <p className="text-label-1 font-medium text-gray-80">
               {review.name}
             </p>
           </div>
-          <div className="text-[0.875rem] leading-5 font-medium text-black">
+          <div className="text-label-1 font-medium text-black">
             {review.lines.map((line, i) => (
               <p key={i}>{line}</p>
             ))}
@@ -45,7 +45,7 @@ function EmptyMonthState({ month, onJoinCurrentMonth }: EmptyMonthStateProps) {
 
       {/* 참여한 모임 없음 안내 */}
       <div className="flex flex-col gap-4 items-center w-full">
-        <div className="flex flex-col gap-1 items-center text-center w-full text-[1rem] leading-5">
+        <div className="flex flex-col gap-1 items-center text-center w-full text-body">
           <p className="font-medium text-gray-80 w-full">
             {month}에 참여한 모임이 없어요
           </p>
@@ -54,7 +54,7 @@ function EmptyMonthState({ month, onJoinCurrentMonth }: EmptyMonthStateProps) {
         <button
           type="button"
           onClick={onJoinCurrentMonth}
-          className="flex items-center justify-center gap-1 w-50 h-12 px-5 py-1.5 rounded-[1.25rem] bg-[rgba(0,145,255,0.85)] backdrop-blur-[20px] backdrop-saturate-180 text-white text-[1.0625rem] font-medium"
+          className="flex items-center justify-center gap-1 w-50 h-12 px-5 py-1.5 rounded-[1.25rem] bg-[rgba(0,145,255,0.85)] backdrop-blur-[20px] backdrop-saturate-180 text-white text-body font-medium"
           style={{ boxShadow: "0px 8px 40px 0px rgba(0,0,0,0.12)" }}
         >
           소셜링 참여하기

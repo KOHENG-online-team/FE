@@ -142,14 +142,14 @@ function MyPage() {
               className="absolute left-9 top-9"
             />
           </div>
-          <p className="text-[1rem] font-medium text-gray-80">
+          <p className="text-body font-medium text-gray-80">
             {user?.name || "이름 미설정"}
           </p>
         </div>
         <button
           type="button"
           onClick={() => setShowMenu(true)}
-          className="text-[0.875rem] font-normal text-gray-70 underline"
+          className="text-label-1 font-normal text-gray-70 underline"
         >
           편집
         </button>
@@ -161,9 +161,9 @@ function MyPage() {
           onClick={() => navigate(ROUTES.countrySelect)}
           className="flex h-13 items-center justify-between w-full px-4"
         >
-          <span className="text-[1.0625rem] text-black">국가/ 언어 선택</span>
+          <span className="text-body text-black">국가/ 언어 선택</span>
           <span className="flex items-center gap-4">
-            <span className="text-[1.0625rem] text-black/60">
+            <span className="text-body text-black/60">
               {user?.nationalityName || "국가 미선택"}
             </span>
             <img
@@ -180,7 +180,7 @@ function MyPage() {
           onClick={handleSchoolVerify}
           className="flex h-13 items-center justify-between w-full px-4"
         >
-          <span className="text-[1.0625rem] text-black">학교 인증</span>
+          <span className="text-body text-black">학교 인증</span>
           <img
             src={chevronLeft}
             alt=""
@@ -195,7 +195,7 @@ function MyPage() {
           onClick={() => setShowWithdrawConfirm(true)}
           className="flex h-10 w-35 items-center justify-center p-2.5"
         >
-          <span className="text-[0.875rem] text-gray-60">탈퇴하기</span>
+          <span className="text-label-1 text-gray-60">탈퇴하기</span>
         </button>
         <div className="h-3 w-0.5 bg-gray-40" />
         <button
@@ -203,7 +203,7 @@ function MyPage() {
           onClick={() => setShowLogoutConfirm(true)}
           className="flex h-10 w-35 items-center justify-center p-2.5"
         >
-          <span className="text-[0.875rem] text-gray-60">로그아웃</span>
+          <span className="text-label-1 text-gray-60">로그아웃</span>
         </button>
       </div>
 
@@ -289,7 +289,7 @@ function MyPage() {
                         }}
                         onBlur={handleSaveNickname}
                         placeholder="닉네임을 입력해주세요"
-                        className="h-[3rem] w-full rounded-full bg-[rgba(120,120,128,0.16)] text-[1.0625rem] font-medium text-black text-center px-4 outline-none"
+                        className="h-[3rem] w-full rounded-full bg-[rgba(120,120,128,0.16)] text-body font-medium text-black text-center px-4 outline-none"
                       />
                     ),
                   }

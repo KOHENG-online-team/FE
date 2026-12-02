@@ -8,7 +8,7 @@ function MapLinkButton({ href, label }: { href: string; label: string }) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="flex flex-1 min-w-0 h-9 items-center justify-center rounded-full border border-white/40 bg-white/15 text-[0.8125rem] font-medium text-white"
+      className="flex flex-1 min-w-0 h-9 items-center justify-center rounded-full border border-white/40 bg-white/15 text-label-1 font-medium text-white"
     >
       {label}
     </a>
@@ -23,7 +23,7 @@ function MeetupInfoCards({ detail }: MeetupInfoCardsProps) {
   return (
     <div className="flex flex-col gap-4 items-start w-full px-4 pt-4 pb-32">
       <InfoCard title="모임 소개" noBorderTop>
-        <div className="text-[0.875rem] leading-5 font-medium text-white text-center">
+        <div className="text-label-1-reading font-medium text-white text-center">
           {detail.intro.map((line, i) => (
             <p key={i}>{line}</p>
           ))}
@@ -45,7 +45,7 @@ function MeetupInfoCards({ detail }: MeetupInfoCardsProps) {
                 className="absolute left-6.5 top-5"
               />
             </div>
-            <p className="text-[0.875rem] font-medium font-weight-500 text-white">
+            <p className="text-label-1 font-medium font-weight-500 text-white">
               {detail.host.name}
             </p>
           </div>
@@ -54,7 +54,7 @@ function MeetupInfoCards({ detail }: MeetupInfoCardsProps) {
 
       {detail.content.length > 0 && (
         <InfoCard title="모임 컨텐츠">
-          <div className="text-[0.875rem] leading-5 font-medium text-white text-center">
+          <div className="text-label-1-reading font-medium text-white text-center">
             {detail.content.map((line, i) => (
               <p key={i}>{line}</p>
             ))}
@@ -63,26 +63,26 @@ function MeetupInfoCards({ detail }: MeetupInfoCardsProps) {
       )}
 
       <InfoCard title="참가 안내">
-        <div className="text-[0.875rem] leading-5 font-medium text-white text-center">
+        <div className="text-label-1 font-medium text-white text-center">
           <p>{detail.price}</p>
           {detail.bankAccount && <p>{detail.bankAccount}</p>}
         </div>
       </InfoCard>
 
       <InfoCard title="장소">
-        <p className="text-[0.875rem] leading-5 font-medium text-white text-center">
+        <p className="text-label-1 font-medium text-white text-center">
           {detail.location.name}
         </p>
         {/* 상세 주소와 찾아오는 길 안내는 한 묶음으로 붙여서 표시 */}
         {(detail.location.address || detail.location.guide.length > 0) && (
           <div className="text-center">
             {detail.location.address && (
-              <p className="text-[0.875rem] leading-5 font-medium text-white/70">
+              <p className="text-label-1 font-medium text-white/70">
                 {detail.location.address}
               </p>
             )}
             {detail.location.guide.map((line, i) => (
-              <p key={i} className="text-[0.8125rem] leading-5 text-white/80">
+              <p key={i} className="text-label-1 text-white/80">
                 {line}
               </p>
             ))}

@@ -112,11 +112,11 @@ function Detail({ meetup, onBack }: DetailProps) {
                   "4px 8px 20px rgba(0,0,0,0.1), 0px 0px 40px rgba(0,0,0,0.1), 0px 0px 60px rgba(0,0,0,0.05)",
               }}
             >
-              <div className="flex items-center text-[1rem]">
+              <div className="flex items-center text-body">
                 <p className="w-11.5 shrink-0 whitespace-nowrap">Week</p>
                 <p className="whitespace-nowrap">{meetup.week}</p>
               </div>
-              <p className="text-title-xl text-left text-white/80">
+              <p className="text-title-2 text-left text-white/80">
                 {meetup.title}
               </p>
             </div>
@@ -124,13 +124,13 @@ function Detail({ meetup, onBack }: DetailProps) {
             {meetup.badge.variant === "open" ? (
               <div className="flex gap-1 items-center px-[0.7rem] py-[0.5rem] rounded-xl bg-[#480701]">
                 <div className="size-1 rounded-full bg-[#ff5a4b]" />
-                <p className="text-[0.875rem] font-bold text-[#ff5a4b] whitespace-nowrap">
+                <p className="text-label-1 font-bold text-[#ff5a4b] whitespace-nowrap">
                   {meetup.badge.label}
                 </p>
               </div>
             ) : (
               <div className="flex items-center px-[0.7rem] py-[0.5rem] rounded-xl bg-white/20 backdrop-blur-sm">
-                <p className="text-[0.875rem] font-bold text-white/60 whitespace-nowrap">
+                <p className="text-label-1 font-bold text-white/60 whitespace-nowrap">
                   {meetup.badge.label}
                 </p>
               </div>
@@ -149,14 +149,14 @@ function Detail({ meetup, onBack }: DetailProps) {
             type="button"
             onClick={isClosed ? undefined : handleShare}
             disabled={isClosed}
-            className="relative flex-[8.5_1_0%] min-w-0 max-w-[8.5rem] h-[3rem] flex items-center justify-center gap-1 px-5 py-1.5 rounded-full overflow-hidden backdrop-blur-[20px] backdrop-saturate-180 text-[1.0625rem] font-medium"
+            className="relative flex-[8.5_1_0%] min-w-0 max-w-[8.5rem] h-[3rem] flex items-center justify-center gap-1 px-5 py-1.5 rounded-full overflow-hidden backdrop-blur-[20px] backdrop-saturate-180 text-body font-medium"
             style={{ boxShadow: "0px 8px 40px 0px rgba(0,0,0,0.12)" }}
           >
             <div className="absolute inset-0 bg-white/65" />
             <div className="absolute inset-0 bg-[#dddddd] mix-blend-color-burn" />
             <div className="absolute inset-0 bg-[#f7f7f7] mix-blend-darken" />
             <span
-              className={`relative text-[1.0625rem] leading-none font-medium not-italic text-center text-[#1a1a1a] mix-blend-plus-darker ${isClosed ? "opacity-40" : ""}`}
+              className={`relative text-body leading-none font-medium not-italic text-center text-[#1a1a1a] mix-blend-plus-darker ${isClosed ? "opacity-40" : ""}`}
             >
               모임 공유
             </span>
@@ -165,7 +165,7 @@ function Detail({ meetup, onBack }: DetailProps) {
             type="button"
             onClick={applyDisabled ? undefined : handleApply}
             disabled={applyDisabled}
-            className="relative isolate flex-[13.5_1_0%] min-w-0 max-w-[13.5rem] h-[3rem] flex items-center justify-center gap-1 px-4 py-1.5 rounded-[62.5rem] overflow-hidden backdrop-blur-[20px] backdrop-saturate-180 text-[1.0625rem] font-medium"
+            className="relative isolate flex-[13.5_1_0%] min-w-0 max-w-[13.5rem] h-[3rem] flex items-center justify-center gap-1 px-4 py-1.5 rounded-[62.5rem] overflow-hidden backdrop-blur-[20px] backdrop-saturate-180 text-body font-medium"
             style={{ boxShadow: "0px 8px 40px 0px rgba(0,0,0,0.12)" }}
           >
             <div className="absolute inset-0 bg-white/75" />
