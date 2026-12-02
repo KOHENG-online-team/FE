@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import BackButton from "../../components/BackButton";
-import CircleGlassButton from "../../components/CircleGlassButton";
-import { useToast } from "../../components/ToastProvider";
+import BackButton from "../../shared/components/BackButton";
+import CircleGlassButton from "../../shared/components/CircleGlassButton";
+import { useToast } from "../../shared/components/ToastProvider";
 import checkIcon from "../../assets/imgs/community/check.svg";
-import { communityApi, ApiError } from "../../api";
+import { communityApi, ApiError } from "../../shared/api";
 
 const MAX_LENGTH = 2000;
 

@@ -1,49 +1,9 @@
 import week1Img from "../../assets/imgs/home/week1.jpg";
 // import week2Img from "../../assets/imgs/home/week2.png"; // 더미 meetups 배열 주석 처리하며 같이 보류
-import defaultProfileImg from "../../assets/imgs/common/default-profile.svg";
 import konnectLogoImg from "../../assets/imgs/detail/konnect-logo.png";
 // 지도 이미지는 실제 지도 연동 전까지 보류 - 주소 글 + 외부 지도 링크로 대체
 // import mapImg from "../../assets/imgs/home/map.png";
-import type { Meetup as ApiMeetup } from "../../api/meetups";
-import type { MonthlyFriend } from "../../api/friends";
-
-export const months = Array.from({ length: 12 }, (_, i) => `${i + 1}월`);
-// export const CURRENT_MONTH = "6월"; // 하드코딩 - 실제 오늘 날짜 기준으로 계산하도록 교체
-export const CURRENT_MONTH = `${new Date().getMonth() + 1}월`;
-
-export interface Attendee {
-  name: string;
-  avatar: string;
-  nationalityCode: string | null;
-}
-
-export interface MonthlyAttendance {
-  newFriends: number;
-  reconnectedFriends: number;
-  attendees: Attendee[];
-}
-
-// 더미 데이터 - GET /friends/monthly API 연동 완료 후 실제 사용처 없음. 만약을 대비해 삭제 대신 주석 처리.
-// export const monthlyAttendance: Record<string, MonthlyAttendance> = {
-//   "5월": {
-//     newFriends: 7,
-//     reconnectedFriends: 8,
-//     attendees: Array.from({ length: 4 }, () => ({
-//       name: "Sofia Rossi",
-//       avatar: profileImg,
-//       nationalityCode: "IT",
-//     })),
-//   },
-// };
-
-// TODO: 프로필 사진 - API v1에는 프로필 사진이 없어 플레이스홀더로 대체
-export function mapMonthlyFriendToAttendee(friend: MonthlyFriend): Attendee {
-  return {
-    name: friend.name ?? "이름 미설정",
-    avatar: defaultProfileImg,
-    nationalityCode: friend.nationalityCode,
-  };
-}
+import type { Meetup as ApiMeetup } from "../../shared/api/meetups";
 
 export const cardVignette =
   "url(\"data:image/svg+xml;utf8,<svg viewBox='0 0 358 358' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%25' width='100%25' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(-6.8222e-15 21.4 -21.4 -1.7498e-14 179 179)'><stop stop-color='rgba(0,0,0,0)' offset='0.65865'/><stop stop-color='rgba(0,0,0,0.4)' offset='1'/></radialGradient></defs></svg>\")";

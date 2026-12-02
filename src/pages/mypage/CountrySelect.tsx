@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import BackButton from "../../components/BackButton";
-import CircleGlassButton from "../../components/CircleGlassButton";
-import { useToast } from "../../components/ToastProvider";
-import { useAuth } from "../../context/AuthContext";
-import { countriesApi, usersApi, ApiError } from "../../api";
-import type { Country } from "../../api";
+import BackButton from "../../shared/components/BackButton";
+import CircleGlassButton from "../../shared/components/CircleGlassButton";
+import { useToast } from "../../shared/components/ToastProvider";
+import { useAuth } from "../../shared/context/AuthContext";
+import { countriesApi, usersApi, ApiError } from "../../shared/api";
+import type { Country } from "../../shared/api";
 
 function CountrySelect() {
   const navigate = useNavigate();

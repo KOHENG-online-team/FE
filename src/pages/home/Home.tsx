@@ -1,19 +1,21 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import HomeBackground from "../../components/home/HomeBackground";
-import HomeHeader from "../../components/home/HomeHeader";
-import MonthlyMeetups from "./MonthlyMeetups";
-import EmptyMonthState from "./EmptyMonthState";
-import AttendedMonthState from "./AttendedMonthState";
+import HomeBackground from "../../shared/components/HomeBackground";
+import HomeHeader from "../../features/home/components/HomeHeader";
+import MonthlyMeetups from "../../features/home/components/MonthlyMeetups";
+import EmptyMonthState from "../../features/home/components/EmptyMonthState";
+import AttendedMonthState from "../../features/home/components/AttendedMonthState";
 import {
   CURRENT_MONTH,
-  mapApiMeetupToCard,
   mapMonthlyFriendToAttendee,
+} from "../../features/home/homeData";
+import {
+  mapApiMeetupToCard,
+  useAppliedMeetups,
   type Meetup,
-} from "./homeData";
-import { useAppliedMeetups } from "./AppliedMeetupsContext";
-import { friendsApi, meetupsApi } from "../../api";
-import type { GetMonthlyFriendsResponse } from "../../api/friends";
+} from "../../features/meetup";
+import { friendsApi, meetupsApi } from "../../shared/api";
+import type { GetMonthlyFriendsResponse } from "../../shared/api/friends";
 
 const CURRENT_MONTH_NUM = new Date().getMonth() + 1;
 

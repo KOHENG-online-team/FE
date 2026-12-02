@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import { useNavigate } from "react-router-dom";
-import BackButton from "../../components/BackButton";
-import ActionSheet from "../../components/ActionSheet";
-import Alert from "../../components/Alert";
-import CountryFlag from "../../components/CountryFlag";
-import { useToast } from "../../components/ToastProvider";
+import BackButton from "../../shared/components/BackButton";
+import ActionSheet from "../../shared/components/ActionSheet";
+import Alert from "../../shared/components/Alert";
+import CountryFlag from "../../shared/components/CountryFlag";
+import { useToast } from "../../shared/components/ToastProvider";
 import chevronLeft from "../../assets/imgs/home/chevron-left.svg";
 import defaultProfileImg from "../../assets/imgs/common/default-profile.svg";
-import { useAuth } from "../../context/AuthContext";
-import { usersApi, ApiError } from "../../api";
+import { useAuth } from "../../shared/context/AuthContext";
+import { usersApi, ApiError } from "../../shared/api";
 
 function MyPage() {
   const [showMenu, setShowMenu] = useState(false);

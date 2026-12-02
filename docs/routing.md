@@ -7,7 +7,7 @@
   - 현재 코드는 `<HashRouter>`이며, 전환은 라우팅 정리 PR에서 진행
 - 경로는 **도메인별 최상위**로 둔다. 도메인은 `docs/folder-structure.md`의 features 도메인과 맞춘다
 - 경로 문자열은 **상수 한 곳**에서만 정의한다
-- 라우트 정의는 `App.tsx`에서 분리한다
+- 라우트 정의는 `src/app/router.tsx`로 분리한다
 - 모든 화면은 **lazy import**로 불러온다
 - 로그인/가입 단계에 따른 접근 제어는 **인증 가드**로 처리한다
 
@@ -19,8 +19,8 @@
 
 ## 라우트 정의
 
-- 라우트 목록은 `createBrowserRouter`에 넘기는 객체 배열로 별도 router 파일에 둔다
-- `App.tsx`(또는 `main.tsx`)에는 Provider 조립과 `<RouterProvider>`만 남긴다
+- 라우트 목록은 `createBrowserRouter`에 넘기는 객체 배열로 `src/app/router.tsx`에 둔다
+- `src/app/App.tsx`에는 Provider 조립(`src/app/providers`)과 `<RouterProvider>`만 남긴다. 인증 가드 레이아웃도 `src/app/`에 둔다
 - 화면 컴포넌트는 `src/pages/`에서 lazy import 한다 (라우트 객체의 `lazy` 또는 `React.lazy`)
 - 라우트 안에서만 쓰는 공통 처리(화면 추적, 뒤로가기 토스트 등)는 루트 레이아웃 라우트에 둔다
 
@@ -54,9 +54,9 @@
 | 위치 | 현재 | 변경 | 이유 |
 | --- | --- | --- | --- |
 | `vite.config.ts` | `base: './'` | `base: '/'` | 상대 경로면 `/community/1` 같은 하위 경로에서 JS·CSS·이미지 경로가 깨짐 |
-| `src/App.tsx` | `<HashRouter>` + `<Routes>` | router 파일 + `<RouterProvider>` | 데이터 라우터 방식으로 전환 |
-| `src/lib/backButton.ts` | `window.location.hash`로 현재 경로 판단 | `window.location.pathname` (또는 라우터 location) | hash가 비어 항상 `/`로 판단됨 → 종료 토스트 오동작 |
-| `src/lib/analytics.ts` | `SCREEN_PATTERNS`가 현재 경로 기준 | 목표 경로로 갱신 | 화면 이름이 경로 패턴과 안 맞으면 원래 경로로 기록됨 |
+| `src/app/App.tsx` | `<HashRouter>` + `<Routes>` | router 파일 + `<RouterProvider>` | 데이터 라우터 방식으로 전환 |
+| `src/shared/lib/backButton.ts` | `window.location.hash`로 현재 경로 판단 | `window.location.pathname` (또는 라우터 location) | hash가 비어 항상 `/`로 판단됨 → 종료 토스트 오동작 |
+| `src/shared/lib/analytics.ts` | `SCREEN_PATTERNS`가 현재 경로 기준 | 목표 경로로 갱신 | 화면 이름이 경로 패턴과 안 맞으면 원래 경로로 기록됨 |
 | `navigate()` 호출부 | 경로 문자열 직접 사용 | 경로 상수 사용 | 경로 변경을 한 곳에서 관리 |
 | Capacitor 설정 (konnect-capacitor 레포) | — | `server.url`(라이브 리로드) 사용 여부, 앱 시작 경로 확인 | 웹뷰가 하위 경로에서 `index.html`을 돌려주는지에 의존 |
 

@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Navigate, useNavigate, useParams } from "react-router-dom";
-// import { meetups } from "../home/homeData"; // 더미 데이터 - 이제 id로 API 단건 조회
-import { mapApiMeetupToCard, type Meetup } from "../home/homeData";
-import { meetupsApi } from "../../api";
+// import { meetups } from "../../features/meetup/meetupData"; // 더미 데이터 - 이제 id로 API 단건 조회
+import { mapApiMeetupToCard, type Meetup } from "../../features/meetup";
+import { meetupsApi } from "../../shared/api";
 import Detail from "./Detail";
 
 function MeetupDetailRoute() {

@@ -1,10 +1,10 @@
 import { useRef, useState, type ChangeEvent } from "react";
 import { useNavigate } from "react-router-dom";
-import BackButton from "../../components/BackButton";
-import GlassButton from "../../components/GlassButton";
-import { useToast } from "../../components/ToastProvider";
-import { usersApi, ApiError } from "../../api";
-import { useAuth } from "../../context/AuthContext";
+import BackButton from "../../shared/components/BackButton";
+import GlassButton from "../../shared/components/GlassButton";
+import { useToast } from "../../shared/components/ToastProvider";
+import { usersApi, ApiError } from "../../shared/api";
+import { useAuth } from "../../shared/context/AuthContext";
 
 const EVIDENCE_TYPE = "ENROLLMENT_OR_ADMISSION_CERTIFICATE";
 const MAX_FILE_SIZE = 5 * 1024 * 1024;

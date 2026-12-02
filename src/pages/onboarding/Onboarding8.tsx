@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import ActionSheet from "../../components/ActionSheet";
-import Login from "../login/Login";
-import type { StudentVerificationStatus } from "../../api/types";
-import type { SocialLoginResult } from "../../api/auth";
+import ActionSheet from "../../shared/components/ActionSheet";
+import { Login } from "../../features/auth";
+import type { StudentVerificationStatus } from "../../shared/api/types";
+import type { SocialLoginResult } from "../../shared/api/auth";
 
 /**
  * 로그인 직후 학교 인증 상태로 이동할 화면을 정함.

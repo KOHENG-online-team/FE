@@ -2,10 +2,10 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import 'flag-icons/css/flag-icons.min.css'
 import './index.css'
-import App from './App.tsx'
-import { initSocialLogin } from './lib/socialLogin'
-import { initAnalytics } from './lib/analytics'
-import { initBackButton } from './lib/backButton'
+import App from './app/App.tsx'
+import { initSocialLogin } from './shared/lib/socialLogin'
+import { initAnalytics } from './shared/lib/analytics'
+import { initBackButton } from './shared/lib/backButton'
 
 initAnalytics()
 initBackButton()

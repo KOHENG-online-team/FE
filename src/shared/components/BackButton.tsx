@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import chevronLeft from "../assets/imgs/home/chevron-left.svg";
+import chevronLeft from "../../assets/imgs/home/chevron-left.svg";
 
 interface BackButtonProps {
   onClick?: () => void;

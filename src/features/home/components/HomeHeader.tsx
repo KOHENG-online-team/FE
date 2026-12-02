@@ -1,6 +1,6 @@
 import { useEffect, useRef, type RefObject } from "react";
-import { months } from "../../pages/home/homeData";
-import SocialTabs from "./SocialTabs";
+import { months } from "../homeData";
+import SocialTabs from "../../../shared/components/SocialTabs";
 
 interface HomeHeaderProps {
   selectedMonth: string;

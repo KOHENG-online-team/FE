@@ -1,16 +1,16 @@
 import { useEffect, useState } from "react";
-import type { Meetup } from "../home/homeData";
-import MeetupInfoCards from "./MeetupInfoCards";
-// import Login from "../login/Login"; // 참가 신청 시 로그인 유도가 다시 필요해지면 복구
-import chevronLeft from "../../assets/imgs/home/chevron-left.svg";
 import {
   APPLICATION_STATUS_LABEL,
+  MeetupInfoCards,
   useAppliedMeetups,
-} from "../home/AppliedMeetupsContext";
-import { useAuth } from "../../context/AuthContext";
-import { useToast } from "../../components/ToastProvider";
-import { applicationsApi, ApiError } from "../../api";
-import { copyText } from "../../lib/clipboard";
+  type Meetup,
+} from "../../features/meetup";
+// import { Login } from "../../features/auth"; // 참가 신청 시 로그인 유도가 다시 필요해지면 복구
+import chevronLeft from "../../assets/imgs/home/chevron-left.svg";
+import { useAuth } from "../../shared/context/AuthContext";
+import { useToast } from "../../shared/components/ToastProvider";
+import { applicationsApi, ApiError } from "../../shared/api";
+import { copyText } from "../../shared/lib/clipboard";
 
 interface DetailProps {
   meetup: Meetup;

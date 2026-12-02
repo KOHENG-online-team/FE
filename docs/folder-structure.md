@@ -1,28 +1,33 @@
 # 폴더 구조
 
-도메인(feature) 기준으로 모으고, 여러 도메인에서 쓰는 것만 공용 폴더에 둔다.
+도메인(feature) 기준으로 모으고, 2개 이상의 feature에서 쓰는 것만 `shared/`에 둔다.
 프로젝트 규모에 맞게 단순하게 유지하고, 새 레이어를 추가하기 전에는 사용자에게 확인할 것.
 
 ## 구조
 
 ```
 src/
-├─ pages/              # 라우트 화면. features와 공용 컴포넌트를 조립만 함
+├─ app/                # 앱 조립: App.tsx, router.tsx, providers(QueryClient 등), 인증 가드 레이아웃
+├─ pages/              # 라우트 화면. features와 shared를 조립만 함
 │  └─ {도메인}/
 ├─ features/           # 도메인별 컴포넌트·API·훅
 │  └─ {도메인}/
 │     ├─ components/
 │     ├─ hooks/
 │     ├─ api.ts
-│     └─ types.ts
-├─ components/         # 여러 도메인에서 쓰는 공용 UI
-├─ api/                # API 클라이언트(client, token, config), 공용 타입
-├─ hooks/              # 여러 도메인에서 쓰는 공용 훅
-├─ context/            # 전역 상태 (AuthContext 등)
-├─ lib/                # 플러그인 초기화 모듈, 공용 유틸
-└─ assets/
-   ├─ imgs/{도메인 또는 common}/
-   └─ videos/
+│     ├─ types.ts
+│     └─ index.ts      # 다른 feature·pages에 공개하는 진입점 (필요할 때만)
+├─ shared/             # 2개 이상 feature에서 쓰는 것
+│  ├─ components/
+│  ├─ hooks/
+│  ├─ api/             # client, token, config, 공용 타입
+│  ├─ lib/
+│  └─ context/
+├─ assets/
+│  ├─ imgs/{도메인 또는 common}/
+│  └─ videos/
+├─ main.tsx            # Vite 진입점 (index.html이 참조). 플러그인 초기화 후 app/App 렌더
+└─ index.css           # Tailwind @theme 토큰, 전역 스타일
 ```
 
 ## 도메인
@@ -40,24 +45,35 @@ src/
 
 ## 배치 규칙
 
+### app/
+
+- 앱 전체를 조립하는 파일만 둔다: `App.tsx`, `router.tsx`, providers(QueryClient, Auth, Toast 등), 인증 가드 레이아웃
+- 화면이나 도메인 로직은 두지 않는다
+- 앱 시작 시 바로 불러오는 곳이라 feature의 `index.ts` 대신 필요한 파일을 직접 import 한다 (아래 features 규칙 참고)
+
 ### pages/
 
 - 라우트 하나당 화면 컴포넌트 하나
 - API 호출·상태 로직은 직접 두지 않고 `features/{도메인}`의 훅/컴포넌트를 사용
-- 라우트는 hash router 사용
+- 라우팅 규칙은 `docs/routing.md`
 
 ### features/{도메인}/
 
-- 그 도메인에서만 쓰는 컴포넌트, 훅, API 함수, 타입, 상수/목데이터를 둔다
-- 다른 feature 폴더를 import 하지 않는다. 두 개 이상의 도메인에서 필요해지면 공용 폴더(`components/`, `hooks/`, `lib/`)로 옮긴다
-- 하위 폴더는 필요할 때만 만든다 (파일이 하나뿐이면 `api.ts`처럼 파일로 둠)
+- 그 도메인에서만 쓰는 컴포넌트, 훅, API 함수, 타입, 상수/목데이터, Context를 둔다
+- 다른 feature 폴더의 내부 파일을 import 하지 않는다. 두 개 이상의 feature에서 필요해지면 `shared/`로 옮긴다
+- **예외**: 한 도메인에 속하는 것이 분명한데 다른 도메인에서도 쓰는 경우(예: auth의 `Login`, meetup의 `Meetup` 타입·신청 상태 Context)는 그 feature의 `index.ts`(공개 진입점)에서 export 하고, 다른 feature는 `index.ts`로만 import 한다
+- `pages/`도 feature에 `index.ts`가 있으면 `index.ts`로 import 한다
+- 단, `app/`처럼 앱 시작 시 바로 불러오는 파일은 `index.ts` 대신 필요한 파일을 직접 import 한다. `index.ts`로 import하면 lazy 로딩할 화면 코드까지 메인 번들에 포함되기 때문
+- 컴포넌트는 개수와 상관없이 항상 `components/` 폴더에 둔다. 컴포넌트가 아닌 파일(`api.ts`, `types.ts` 등)은 하나뿐이면 폴더 없이 파일로 둔다
 
-### 공용 폴더
+### shared/
 
-- `components/`: 도메인 지식이 없는 UI만 (Alert, Toast, GlassButton 등). API 호출 금지
-- `api/`: `request()` 클라이언트, 토큰, 환경 설정, 여러 도메인이 쓰는 응답 타입
-- `lib/`: 플러그인 초기화는 여기 모듈로 두고 `main.tsx`에서 한 번만 호출
-- `context/`: 앱 전체에서 쓰는 전역 상태만. 한 도메인 안에서만 쓰는 Context는 그 feature 안에 둔다
+- `shared/components/`: 도메인 지식이 없는 UI만 (Alert, Toast, GlassButton 등). API 호출 금지
+  - 임시 예외: `SocialTabs`는 경로·탭 이름을 직접 갖고 있다. 라우팅 정리 PR에서 경로 상수 적용 + Figma GNB 컴포넌트로 정리
+- `shared/hooks/`: 여러 feature에서 쓰는 훅
+- `shared/api/`: `request()` 클라이언트, 토큰, 환경 설정, 여러 도메인이 쓰는 응답 타입
+- `shared/lib/`: 공용 유틸. 플러그인 초기화는 여기 모듈로 두고 `main.tsx`에서 한 번만 호출
+- `shared/context/`: 앱 전체에서 쓰는 전역 상태만. 한 도메인 안에서만 쓰는 Context는 그 feature 안에 둔다
 
 ## 이름 규칙
 
@@ -70,5 +86,6 @@ src/
 
 ## 현재 상태
 
-- 아직 `features/`로 옮기기 전이다. 기존 파일 이동은 별도 PR에서 진행 (브랜치명은 그때 사용자에게 확인)
-- 이동 전이라도 **새로 만드는 파일은 이 구조를 따른다**
+- 컴포넌트·데이터 파일은 이 구조로 이동 완료 (`app/`에는 아직 `App.tsx`만 있음. router·providers·인증 가드 분리는 라우팅 정리 PR에서 진행)
+- 도메인별 API 함수는 아직 `src/shared/api/`에 있다. TanStack Query 도입 PR에서 `features/{도메인}/api.ts`로 옮긴다
+- 페이지 안의 로직(데이터 불러오기 등)을 feature 훅으로 빼는 작업도 TanStack Query 도입 PR에서 진행

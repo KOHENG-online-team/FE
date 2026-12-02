@@ -1,6 +1,6 @@
-import type { MeetupDetail } from "../home/homeData";
-import InfoCard from "../../components/detail/InfoCard";
-import CountryFlag from "../../components/CountryFlag";
+import type { MeetupDetail } from "../meetupData";
+import InfoCard from "./InfoCard";
+import CountryFlag from "../../../shared/components/CountryFlag";
 
 function MapLinkButton({ href, label }: { href: string; label: string }) {
   return (
