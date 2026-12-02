@@ -1,9 +1,10 @@
-import { useRef, useState, type ChangeEvent } from "react";
+import { useRef, type ChangeEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import BackButton from "../../shared/components/BackButton";
 import GlassButton from "../../shared/components/GlassButton";
 import { useToast } from "../../shared/hooks/useToast";
-import { usersApi, ApiError } from "../../shared/api";
+import { ApiError } from "../../shared/api";
+import { useSubmitStudentVerification } from "../../features/auth";
 import { useAuth } from "../../shared/hooks/useAuth";
 import { ROUTES } from "../../shared/lib/routes";
 
@@ -15,7 +16,8 @@ function SchoolVerify() {
   const { showToast } = useToast();
   const { refreshUser } = useAuth();
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const [submitting, setSubmitting] = useState(false);
+  const submitVerification = useSubmitStudentVerification();
+  const submitting = submitVerification.isPending;
 
   async function handleFileChange(e: ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
@@ -31,9 +33,11 @@ function SchoolVerify() {
       return;
     }
 
-    setSubmitting(true);
     try {
-      await usersApi.submitStudentVerification(EVIDENCE_TYPE, file);
+      await submitVerification.mutateAsync({
+        evidenceType: EVIDENCE_TYPE,
+        image: file,
+      });
       navigate(ROUTES.verifyComplete);
     } catch (error) {
       // 이미 제출(승인대기)했거나 승인된 계정은 에러로 막지 않고 최신 상태로 갱신 후 홈으로 보냄
@@ -61,8 +65,6 @@ function SchoolVerify() {
         }
       }
       showToast(message);
-    } finally {
-      setSubmitting(false);
     }
   }
 
