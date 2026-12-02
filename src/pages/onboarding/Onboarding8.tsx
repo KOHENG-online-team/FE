@@ -4,6 +4,7 @@ import ActionSheet from "../../shared/components/ActionSheet";
 import { Login } from "../../features/auth";
 import type { StudentVerificationStatus } from "../../shared/api/types";
 import type { SocialLoginResult } from "../../shared/api/auth";
+import { ROUTES } from "../../shared/lib/routes";
 
 /**
  * 로그인 직후 학교 인증 상태로 이동할 화면을 정함.
@@ -15,9 +16,9 @@ function routeForVerificationStatus(status: StudentVerificationStatus): string {
   switch (status) {
     case "PENDING":
     case "APPROVED":
-      return "/home";
+      return ROUTES.home;
     default:
-      return "/verify";
+      return ROUTES.verify;
   }
 }
 
@@ -38,7 +39,7 @@ function Onboarding8() {
   // "돌아가기": 버튼 시트가 내려간 뒤 온보딩 처음(1단계)부터 다시 보여줌
   const handleRestart = () => {
     setExiting(true);
-    setTimeout(() => navigate("/onboarding/1"), 400);
+    setTimeout(() => navigate(ROUTES.onboarding(1)), 400);
   };
 
   const handleBackFromLogin = () => {
@@ -47,6 +48,7 @@ function Onboarding8() {
     setReturning(true);
   };
 
+  // TODO: push 이동이라 인증 화면에서 뒤로가기 하면 로그인된 상태로 이 화면에 돌아옴. 별도 PR에서 replace 이동으로 수정
   const handleLoginSuccess = (result: SocialLoginResult) => {
     navigate(routeForVerificationStatus(result.user.studentVerificationStatus));
   };

@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import BackButton from "../../shared/components/BackButton";
 import GlassButton from "../../shared/components/GlassButton";
+import { ROUTES } from "../../shared/lib/routes";
 
 function SchoolVerifyComplete() {
   const navigate = useNavigate();
@@ -22,7 +23,7 @@ function SchoolVerifyComplete() {
 
       <GlassButton
         label="확인"
-        onClick={() => navigate("/home")}
+        onClick={() => navigate(ROUTES.home)}
         className="absolute left-4 right-4 bottom-[max(3rem,calc(env(safe-area-inset-bottom)+1rem))] h-12"
       />
     </div>

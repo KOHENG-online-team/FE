@@ -1,6 +1,7 @@
 import { Capacitor } from "@capacitor/core";
 import { FirebaseAnalytics } from "@capacitor-firebase/analytics";
 import { matchPath } from "react-router-dom";
+import { ROUTE_PATHS } from "./routes";
 
 /**
  * Firebase Analytics는 네이티브(Android/iOS) 앱에서만 수집한다.
@@ -13,9 +14,9 @@ const isEnabled = Capacitor.isNativePlatform();
  * 위에서부터 순서대로 매칭하므로 고정 경로(write)를 :id 패턴보다 먼저 둘 것.
  */
 const SCREEN_PATTERNS = [
-  "/home/meetup/:id",
-  "/home/community/write",
-  "/home/community/:id",
+  ROUTE_PATHS.meetupDetail,
+  ROUTE_PATHS.communityWrite,
+  ROUTE_PATHS.communityPost,
 ];
 
 function toScreenName(pathname: string): string {
@@ -35,7 +36,7 @@ export function initAnalytics(): void {
   );
 }
 
-/** HashRouter 경로가 바뀔 때마다 화면 조회(screen_view)를 기록 */
+/** 경로가 바뀔 때마다 화면 조회(screen_view)를 기록 */
 export function trackScreen(pathname: string): void {
   if (!isEnabled) return;
   FirebaseAnalytics.setCurrentScreen({
