@@ -42,6 +42,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .then((me) => {
         if (!cancelled) setUser(me);
       })
+      // TODO: 오프라인 등 네트워크 오류도 로그아웃으로 처리돼 인증 가드가 온보딩으로 보냄. 401일 때만 로그아웃하도록 별도 PR에서 수정
       .catch(() => {
         if (!cancelled) setUser(null);
       })

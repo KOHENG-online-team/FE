@@ -44,7 +44,7 @@ function MyPage() {
 
   const handleLogout = () => {
     logout();
-    navigate(ROUTES.onboarding(1));
+    navigate(ROUTES.onboarding(1), { replace: true });
   };
 
   const handleWithdraw = async () => {
@@ -52,7 +52,7 @@ function MyPage() {
     try {
       await usersApi.deleteAccount();
       logout();
-      navigate(ROUTES.onboarding(1));
+      navigate(ROUTES.onboarding(1), { replace: true });
     } catch (error) {
       showToast(
         error instanceof ApiError &&
