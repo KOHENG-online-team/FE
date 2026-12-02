@@ -4,10 +4,10 @@ import BackButton from "../../shared/components/BackButton";
 import ActionSheet from "../../shared/components/ActionSheet";
 import Alert from "../../shared/components/Alert";
 import CountryFlag from "../../shared/components/CountryFlag";
-import { useToast } from "../../shared/components/ToastProvider";
+import { useToast } from "../../shared/hooks/useToast";
 import chevronLeft from "../../assets/imgs/home/chevron-left.svg";
 import defaultProfileImg from "../../assets/imgs/common/default-profile.svg";
-import { useAuth } from "../../shared/context/AuthContext";
+import { useAuth } from "../../shared/hooks/useAuth";
 import { usersApi, ApiError } from "../../shared/api";
 import { ROUTES } from "../../shared/lib/routes";
 

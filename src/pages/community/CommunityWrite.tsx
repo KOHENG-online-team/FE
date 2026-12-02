@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import BackButton from "../../shared/components/BackButton";
 import CircleGlassButton from "../../shared/components/CircleGlassButton";
-import { useToast } from "../../shared/components/ToastProvider";
+import { useToast } from "../../shared/hooks/useToast";
 import checkIcon from "../../assets/imgs/community/check.svg";
 import { communityApi, ApiError } from "../../shared/api";
 import { ROUTES } from "../../shared/lib/routes";

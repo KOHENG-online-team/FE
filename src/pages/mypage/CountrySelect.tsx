@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import BackButton from "../../shared/components/BackButton";
 import CircleGlassButton from "../../shared/components/CircleGlassButton";
-import { useToast } from "../../shared/components/ToastProvider";
-import { useAuth } from "../../shared/context/AuthContext";
+import { useToast } from "../../shared/hooks/useToast";
+import { useAuth } from "../../shared/hooks/useAuth";
 import { countriesApi, usersApi, ApiError } from "../../shared/api";
 import type { Country } from "../../shared/api";
 

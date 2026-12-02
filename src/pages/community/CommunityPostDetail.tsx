@@ -5,8 +5,8 @@ import GlassButton from "../../shared/components/GlassButton";
 import ActionSheet from "../../shared/components/ActionSheet";
 import Alert from "../../shared/components/Alert";
 import CountryFlag from "../../shared/components/CountryFlag";
-import { useToast } from "../../shared/components/ToastProvider";
-import { useAuth } from "../../shared/context/AuthContext";
+import { useToast } from "../../shared/hooks/useToast";
+import { useAuth } from "../../shared/hooks/useAuth";
 import moreIcon from "../../assets/imgs/community/more.svg";
 // import heartIcon from "../../assets/imgs/community/heart.svg"; // 댓글 좋아요 숨김 처리로 미사용
 import commentIcon from "../../assets/imgs/community/comment.svg";

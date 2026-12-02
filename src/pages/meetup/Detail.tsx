@@ -7,8 +7,8 @@ import {
 } from "../../features/meetup";
 // import { Login } from "../../features/auth"; // 참가 신청 시 로그인 유도가 다시 필요해지면 복구
 import chevronLeft from "../../assets/imgs/home/chevron-left.svg";
-import { useAuth } from "../../shared/context/AuthContext";
-import { useToast } from "../../shared/components/ToastProvider";
+import { useAuth } from "../../shared/hooks/useAuth";
+import { useToast } from "../../shared/hooks/useToast";
 import { applicationsApi, ApiError } from "../../shared/api";
 import { copyText } from "../../shared/lib/clipboard";
 

@@ -3,8 +3,8 @@ import { SocialLogin } from "@capgo/capacitor-social-login";
 import googleLogo from "../../../assets/imgs/login/google-logo.svg";
 import appleLogo from "../../../assets/imgs/login/apple-logo.svg";
 import glowEllipse from "../../../assets/imgs/login/glow-ellipse.svg";
-import { useAuth } from "../../../shared/context/AuthContext";
-import { useToast } from "../../../shared/components/ToastProvider";
+import { useAuth } from "../../../shared/hooks/useAuth";
+import { useToast } from "../../../shared/hooks/useToast";
 import { ApiError } from "../../../shared/api";
 import type { SocialLoginResult } from "../../../shared/api/auth";
 import {

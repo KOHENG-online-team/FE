@@ -2,9 +2,9 @@ import { useRef, useState, type ChangeEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import BackButton from "../../shared/components/BackButton";
 import GlassButton from "../../shared/components/GlassButton";
-import { useToast } from "../../shared/components/ToastProvider";
+import { useToast } from "../../shared/hooks/useToast";
 import { usersApi, ApiError } from "../../shared/api";
-import { useAuth } from "../../shared/context/AuthContext";
+import { useAuth } from "../../shared/hooks/useAuth";
 import { ROUTES } from "../../shared/lib/routes";
 
 const EVIDENCE_TYPE = "ENROLLMENT_OR_ADMISSION_CERTIFICATE";
