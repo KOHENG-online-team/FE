@@ -69,7 +69,7 @@ src/
 ### shared/
 
 - `shared/components/`: 도메인 지식이 없는 UI만 (Alert, Toast, GlassButton 등). API 호출 금지
-  - 임시 예외: `SocialTabs`는 경로·탭 이름을 직접 갖고 있다. 라우팅 정리 PR에서 경로 상수 적용 + Figma GNB 컴포넌트로 정리
+  - 임시 예외: `SocialTabs`는 탭 이름과 이동 경로(경로 상수)를 직접 갖고 있다. 별도 PR에서 Figma GNB 컴포넌트로 정리
 - `shared/hooks/`: 여러 feature에서 쓰는 훅
 - `shared/api/`: `request()` 클라이언트, 토큰, 환경 설정, 여러 도메인이 쓰는 응답 타입
 - `shared/lib/`: 공용 유틸. 플러그인 초기화는 여기 모듈로 두고 `main.tsx`에서 한 번만 호출
@@ -86,6 +86,7 @@ src/
 
 ## 현재 상태
 
-- 컴포넌트·데이터 파일은 이 구조로 이동 완료 (`app/`에는 아직 `App.tsx`만 있음. router·providers·인증 가드 분리는 라우팅 정리 PR에서 진행)
+- 컴포넌트·데이터 파일은 이 구조로 이동 완료
+- `app/`에는 `App.tsx`, `router.tsx`, `RootLayout.tsx`, `RequireAuth.tsx`, `RootRedirect.tsx`가 있다 (`docs/routing.md`). providers 분리는 TanStack Query 도입 PR에서 `QueryClientProvider`와 함께 진행
 - 도메인별 API 함수는 아직 `src/shared/api/`에 있다. TanStack Query 도입 PR에서 `features/{도메인}/api.ts`로 옮긴다
 - 페이지 안의 로직(데이터 불러오기 등)을 feature 훅으로 빼는 작업도 TanStack Query 도입 PR에서 진행
