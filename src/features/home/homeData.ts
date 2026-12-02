@@ -1,5 +1,5 @@
 import defaultProfileImg from "../../assets/imgs/common/default-profile.svg";
-import type { MonthlyFriend } from "../../shared/api/friends";
+import type { MonthlyFriend } from "./api";
 
 export const months = Array.from({ length: 12 }, (_, i) => `${i + 1}월`);
 // export const CURRENT_MONTH = "6월"; // 하드코딩 - 실제 오늘 날짜 기준으로 계산하도록 교체

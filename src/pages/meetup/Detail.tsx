@@ -1,15 +1,15 @@
-import { useEffect, useState } from "react";
 import {
   APPLICATION_STATUS_LABEL,
   MeetupInfoCards,
-  useAppliedMeetups,
+  useApplicationStatus,
+  useApplyToMeetup,
   type Meetup,
 } from "../../features/meetup";
 // import { Login } from "../../features/auth"; // 참가 신청 시 로그인 유도가 다시 필요해지면 복구
 import chevronLeft from "../../assets/imgs/home/chevron-left.svg";
 import { useAuth } from "../../shared/hooks/useAuth";
 import { useToast } from "../../shared/hooks/useToast";
-import { applicationsApi, ApiError } from "../../shared/api";
+import { ApiError } from "../../shared/api";
 import { copyText } from "../../shared/lib/clipboard";
 
 interface DetailProps {
@@ -22,35 +22,28 @@ function Detail({ meetup, onBack }: DetailProps) {
   // 참가 신청 시 로그인 오버레이를 띄우던 부분. 지금은 임시로 꺼둠 — 되돌리려면
   // 아래 주석 처리된 useState/Login 관련 줄들과 "react"의 useState import를 복구할 것
   // const [showLogin, setShowLogin] = useState(false);
-  const { getStatus, applyToMeetup, refresh } = useAppliedMeetups();
   const { user } = useAuth();
   const { showToast: showGlobalToast } = useToast();
   // 이 화면의 토스트는 하단 버튼을 가리지 않도록 버튼 위에 띄움
   const showToast = (message: string) =>
     showGlobalToast(message, undefined, false, "above-action-bar");
-  const [isApplying, setIsApplying] = useState(false);
-  const status = getStatus(meetup.id);
+  const status = useApplicationStatus(meetup.id);
+  const applyMutation = useApplyToMeetup();
+  const isApplying = applyMutation.isPending;
   const applied = status !== null;
   // 모집완료 모임은 이전 활동 열람용이라 공유/신청 막음
   const isClosed = meetup.badge.variant === "closed";
   const applyDisabled = isClosed || applied || isApplying;
 
-  // 상세 화면 진입 시 신청 상태 다시 조회 (어드민 입금 확인 → 참가 확정 반영)
-  useEffect(() => {
-    refresh();
-  }, [meetup.id, refresh]);
-
   const handleApply = async () => {
     // setShowLogin(true); // 참가 신청과 함께 로그인을 다시 유도하고 싶으면 주석 해제
     if (isApplying) return;
-    setIsApplying(true);
     try {
       // 입금자명 입력 모달 없이 계정 이름으로 자동 채움 (디자인 확정 전 임시)
-      await applicationsApi.createApplication({
+      await applyMutation.mutateAsync({
         meetupId: meetup.id,
         depositorName: user?.name ?? "",
       });
-      applyToMeetup(meetup.id);
     } catch (error) {
       if (error instanceof ApiError) {
         if (error.code === "PROFILE_INCOMPLETE") {
@@ -69,8 +62,6 @@ function Detail({ meetup, onBack }: DetailProps) {
       } else {
         showToast("신청에 실패했어요. 다시 시도해주세요.");
       }
-    } finally {
-      setIsApplying(false);
     }
   };
 
