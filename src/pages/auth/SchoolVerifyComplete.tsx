@@ -1,10 +1,12 @@
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import BackButton from "../../shared/components/BackButton";
 import GlassButton from "../../shared/components/GlassButton";
 import { ROUTES } from "../../shared/lib/routes";
 
 function SchoolVerifyComplete() {
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   return (
     <div className="absolute inset-0 z-30 bg-gray-10 overflow-hidden">
@@ -12,17 +14,17 @@ function SchoolVerifyComplete() {
 
       <div className="absolute left-4 top-35.75 flex flex-col gap-3.5">
         <div className="flex flex-col text-title-2 font-bold text-gray-90 whitespace-nowrap">
-          <p>인증 사진 업로드가</p>
-          <p>완료되었어요</p>
+          <p>{t("auth.verifyCompleteTitle1")}</p>
+          <p>{t("auth.verifyCompleteTitle2")}</p>
         </div>
         <div className="flex flex-col text-headline-3 font-medium text-gray-70 whitespace-nowrap">
-          <p>확인 후 1-2일 안에</p>
-          <p>인증이 완료될 예정이에요</p>
+          <p>{t("auth.verifyCompleteDescription1")}</p>
+          <p>{t("auth.verifyCompleteDescription2")}</p>
         </div>
       </div>
 
       <GlassButton
-        label="확인"
+        label={t("common.confirm")}
         onClick={() => navigate(ROUTES.home)}
         className="absolute left-4 right-4 bottom-[max(3rem,calc(env(safe-area-inset-bottom)+1rem))] h-12"
       />

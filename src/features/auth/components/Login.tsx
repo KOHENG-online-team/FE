@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { SocialLogin } from "@capgo/capacitor-social-login";
+import i18n from "i18next";
+import { useTranslation } from "react-i18next";
 import googleLogo from "../../../assets/imgs/login/google-logo.svg";
 import appleLogo from "../../../assets/imgs/login/apple-logo.svg";
 import glowEllipse from "../../../assets/imgs/login/glow-ellipse.svg";
@@ -23,11 +25,16 @@ function isUserCancelled(error: unknown): boolean {
 }
 
 /** 로그인 실패 토스트 문구. 상세 원인은 콘솔 로그로만 남김 */
-function getLoginErrorMessage(error: unknown, providerName: string): string {
+function getLoginErrorMessage(
+  error: unknown,
+  provider: "google" | "apple",
+): string {
   if (error instanceof ApiError && error.status === 409) {
-    return "이미 다른 계정에 연결된 소셜 계정입니다.";
+    return i18n.t("auth.socialAccountInUse");
   }
-  return `${providerName} 로그인에 실패했습니다.`;
+  return provider === "google"
+    ? i18n.t("auth.googleLoginFailed")
+    : i18n.t("auth.appleLoginFailed");
 }
 
 interface LoginProps {
@@ -43,10 +50,15 @@ function Login({
   onBack,
   onGoogleLogin,
   onAppleLogin,
-  titleLines = ["지금 로그인하고", "모임 참가 신청을 이어가세요!"],
-  googleLabel = "Google로 계속하기",
+  titleLines,
+  googleLabel,
   showAppleLogin = false,
 }: LoginProps) {
+  const { t } = useTranslation();
+  const [titleLine1, titleLine2] = titleLines ?? [
+    t("auth.loginTitle1"),
+    t("auth.loginTitle2"),
+  ];
   const { loginWithGoogle, loginWithApple } = useAuth();
   const { showToast } = useToast();
   // 로그인 진행 중 버튼 연타로 handleGoogleLogin/handleAppleLogin이
@@ -77,7 +89,7 @@ function Login({
       // 사용자가 직접 취소한 경우는 조용히 종료
       if (isUserCancelled(error)) return;
       console.error("[Login] 구글 로그인 실패", error);
-      showToast(getLoginErrorMessage(error, "구글"));
+      showToast(getLoginErrorMessage(error, "google"));
     } finally {
       setPendingProvider(null);
     }
@@ -100,7 +112,7 @@ function Login({
     } catch (error) {
       if (isUserCancelled(error)) return;
       console.error("[Login] 애플 로그인 실패", error);
-      showToast(getLoginErrorMessage(error, "애플"));
+      showToast(getLoginErrorMessage(error, "apple"));
     } finally {
       setPendingProvider(null);
     }
@@ -122,11 +134,11 @@ function Login({
 
       <div className="relative flex flex-col items-center gap-2 text-center">
         <div className="flex flex-col text-title-3 font-bold text-gray-100">
-          <p>{titleLines[0]}</p>
-          <p>{titleLines[1]}</p>
+          <p>{titleLine1}</p>
+          <p>{titleLine2}</p>
         </div>
         <p className="text-label-1 font-medium text-gray-70">
-          로그인 후 참가비 결제가 가능해요.
+          {t("auth.loginDescription")}
         </p>
       </div>
 
@@ -161,7 +173,7 @@ function Login({
               )}
             </span>
             <span className="text-label-1 font-normal text-gray-80">
-              (필수) 이용약관 및 커뮤니티 운영정책에 동의합니다
+              {t("auth.termsAgree")}
             </span>
           </button>
           <button
@@ -169,7 +181,7 @@ function Login({
             onClick={openTerms}
             className="shrink-0 py-1 text-label-1 font-normal text-gray-70 underline underline-offset-2"
           >
-            보기
+            {t("auth.viewTerms")}
           </button>
         </div>
         <button
@@ -180,7 +192,7 @@ function Login({
         >
           <img src={googleLogo} alt="" className="size-5" />
           <span className="text-body font-medium text-[#0f0f0f]">
-            {googleLabel}
+            {googleLabel ?? t("auth.continueWithGoogle")}
           </span>
         </button>
         {showAppleLogin && (
@@ -192,7 +204,7 @@ function Login({
           >
             <img src={appleLogo} alt="" className="size-5.5" />
             <span className="text-body font-medium text-[#0f0f0f]">
-              애플 로그인
+              {t("auth.appleLogin")}
             </span>
           </button>
         )}
@@ -202,7 +214,7 @@ function Login({
           className="flex h-12 w-full items-center justify-center"
         >
           <span className="text-label-1 font-normal text-gray-70">
-            돌아가기
+            {t("common.goBack")}
           </span>
         </button>
       </div>
