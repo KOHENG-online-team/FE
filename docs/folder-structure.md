@@ -24,6 +24,7 @@ src/
 │  ├─ api/             # client, token, config, auth·users API, 공용 타입·쿼리 키
 │  ├─ lib/
 │  └─ context/
+├─ locales/           # 번역 파일 ko/en/zh.json (docs/i18n.md)
 ├─ assets/
 │  ├─ imgs/{도메인 또는 common}/
 │  └─ videos/
