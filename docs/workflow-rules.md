@@ -37,9 +37,21 @@ feat/*    ← 실제 작업 브랜치 (develop에서 분기)
 - 작업 브랜치 하나당 PR 하나로 `develop`에 올릴 것 (여러 작업을 한 PR로 묶지 않음)
 - PR 생성 시 Claude가 커밋 내역을 보고 `.github/pull_request_template.md`(작업 내용 / 변경 이유) 양식에 맞춰 PR 제목과 설명을 작성해 사용자에게 전달
 - Claude는 브랜치 작업·커밋·push·PR 생성까지만 진행. PR 병합은 사용자가 직접 함
-- 배포 시 `develop`에서 `release/x.y.z` 브랜치를 따서 QA·버그픽스 진행
-- QA 완료 후 `release/x.y.z` → `main` PR로 병합(사용자가 병합)하고 태그(`vx.y.z`) 생성
-- `release/x.y.z`를 `develop`에도 병합 (QA 중 수정사항 반영)
+- 배포 시 `develop`에서 `release/x.y.z` 브랜치를 따서 QA·버그픽스 진행 (네이티브 빌드·TestFlight 확인 순서는 konnect-capacitor 레포 CLAUDE.md 참고)
+- QA 완료 후 `release/x.y.z` → `main` PR로 병합(사용자가 병합)하고 `main`에 태그(`vx.y.z`) 생성
+- 이어서 `main` → `develop` PR로 병합 (QA 중 수정사항 반영)
+  - GitHub의 병합 후 브랜치 자동 삭제로 `release/x.y.z`가 지워지므로 `release` → `develop`이 아니라 `main` → `develop`으로 맞춘다
+- 버전: 기능 추가는 부 버전(1.**1**.0), 버그 수정만은 수정 버전(1.0.**1**), 리브랜딩·전면 개편은 주 버전(**2**.0.0)
+
+### 브랜치 삭제
+
+| 브랜치 | 삭제 시점 |
+| --- | --- |
+| 작업 브랜치(`feat/*` 등) | `develop` 병합 후 (자동 삭제) |
+| `release/x.y.z` | `main` 병합 후 자동 삭제됨. 태그 `vx.y.z`로 그 시점 코드를 볼 수 있음 |
+
+- 심사 반려 등으로 배포 버전을 다시 고쳐야 하면, 병합된 PR의 **Restore branch**로 `release/x.y.z`를 되살리거나 태그에서 새로 따서 고친다
+- `main` → `develop` 병합 전에는 QA 수정사항이 `develop`에 없으므로 이 병합을 빼먹지 않는다
 
 ### 코드 리뷰
 
