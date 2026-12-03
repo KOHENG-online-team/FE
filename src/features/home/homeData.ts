@@ -1,9 +1,21 @@
+import i18n from "i18next";
 import defaultProfileImg from "../../assets/imgs/common/default-profile.svg";
+import { getIntlLocale } from "../../shared/lib/i18n";
 import type { MonthlyFriend } from "./api";
 
-export const months = Array.from({ length: 12 }, (_, i) => `${i + 1}월`);
-// export const CURRENT_MONTH = "6월"; // 하드코딩 - 실제 오늘 날짜 기준으로 계산하도록 교체
-export const CURRENT_MONTH = `${new Date().getMonth() + 1}월`;
+/** 1~12월 */
+export const months = Array.from({ length: 12 }, (_, i) => i + 1);
+export const CURRENT_MONTH = new Date().getMonth() + 1;
+
+/** 월 표기. short는 월 탭용("10월", "Oct"), long은 문장용("10월", "October") */
+export function formatMonth(month: number, style: "short" | "long"): string {
+  const locale = getIntlLocale();
+  // 중국어 long은 "十月"이라 탭("10月")과 표기가 달라져서 short로 통일
+  const monthStyle = locale.startsWith("zh") ? "short" : style;
+  return new Intl.DateTimeFormat(locale, { month: monthStyle }).format(
+    new Date(2000, month - 1, 1),
+  );
+}
 
 export interface Attendee {
   name: string;
@@ -33,7 +45,7 @@ export interface MonthlyAttendance {
 // TODO: 프로필 사진 - API v1에는 프로필 사진이 없어 플레이스홀더로 대체
 export function mapMonthlyFriendToAttendee(friend: MonthlyFriend): Attendee {
   return {
-    name: friend.name ?? "이름 미설정",
+    name: friend.name ?? i18n.t("common.nameNotSet"),
     avatar: defaultProfileImg,
     nationalityCode: friend.nationalityCode,
   };

@@ -1,8 +1,9 @@
-import type { Attendee } from "../homeData";
+import { Trans } from "react-i18next";
+import { formatMonth, type Attendee } from "../homeData";
 import CountryFlag from "../../../shared/components/CountryFlag";
 
 interface AttendedMonthStateProps {
-  month: string;
+  month: number;
   newFriends: number;
   reconnectedFriends: number;
   attendees: Attendee[];
@@ -18,13 +19,18 @@ function AttendedMonthState({
     <>
       <div className="text-title-3 font-bold text-gray-100">
         <p>
-          <span className="text-gray-60">{month}에 새로 만난 친구는 </span>
-          <span>{newFriends}명,</span>
+          <Trans
+            i18nKey="home.newFriends"
+            values={{ month: formatMonth(month, "long"), count: newFriends }}
+            components={{ gray: <span className="text-gray-60" /> }}
+          />
         </p>
         <p>
-          <span className="text-gray-60">다시 만난 친구는 </span>
-          <span>{reconnectedFriends}명</span>
-          <span className="text-gray-60">이에요</span>
+          <Trans
+            i18nKey="home.reunitedFriends"
+            values={{ count: reconnectedFriends }}
+            components={{ gray: <span className="text-gray-60" /> }}
+          />
         </p>
       </div>
 
