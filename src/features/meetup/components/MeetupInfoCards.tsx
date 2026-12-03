@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { MeetupDetail } from "../meetupData";
 import InfoCard from "./InfoCard";
 import CountryFlag from "../../../shared/components/CountryFlag";
@@ -20,9 +21,11 @@ interface MeetupInfoCardsProps {
 }
 
 function MeetupInfoCards({ detail }: MeetupInfoCardsProps) {
+  const { t } = useTranslation();
+
   return (
     <div className="flex flex-col gap-4 items-start w-full px-4 pt-4 pb-32">
-      <InfoCard title="모임 소개" noBorderTop>
+      <InfoCard title={t("meetup.intro")} noBorderTop>
         <div className="text-label-1-reading font-medium text-white text-center">
           {detail.intro.map((line, i) => (
             <p key={i}>{line}</p>
@@ -30,7 +33,7 @@ function MeetupInfoCards({ detail }: MeetupInfoCardsProps) {
         </div>
       </InfoCard>
 
-      <InfoCard title="주최자">
+      <InfoCard title={t("meetup.host")}>
         <div className="flex flex-col items-center gap-1">
           <div className="flex flex-col gap-1 items-center">
             <div className="relative shrink-0 size-10">
@@ -53,7 +56,7 @@ function MeetupInfoCards({ detail }: MeetupInfoCardsProps) {
       </InfoCard>
 
       {detail.content.length > 0 && (
-        <InfoCard title="모임 컨텐츠">
+        <InfoCard title={t("meetup.content")}>
           <div className="text-label-1-reading font-medium text-white text-center">
             {detail.content.map((line, i) => (
               <p key={i}>{line}</p>
@@ -62,14 +65,14 @@ function MeetupInfoCards({ detail }: MeetupInfoCardsProps) {
         </InfoCard>
       )}
 
-      <InfoCard title="참가 안내">
+      <InfoCard title={t("meetup.participation")}>
         <div className="text-label-1 font-medium text-white text-center">
           <p>{detail.price}</p>
           {detail.bankAccount && <p>{detail.bankAccount}</p>}
         </div>
       </InfoCard>
 
-      <InfoCard title="장소">
+      <InfoCard title={t("meetup.location")}>
         <p className="text-label-1 font-medium text-white text-center">
           {detail.location.name}
         </p>
@@ -90,8 +93,8 @@ function MeetupInfoCards({ detail }: MeetupInfoCardsProps) {
         )}
         {/* 외부 지도 앱/웹으로 열기 - Capacitor가 외부 링크는 웹뷰 밖(지도 앱 또는 브라우저)으로 넘김 */}
         <div className="flex gap-2 w-full">
-          <MapLinkButton href={detail.location.googleMapUrl} label="구글맵에서 보기" />
-          <MapLinkButton href={detail.location.naverMapUrl} label="네이버맵에서 보기" />
+          <MapLinkButton href={detail.location.googleMapUrl} label={t("meetup.viewGoogleMap")} />
+          <MapLinkButton href={detail.location.naverMapUrl} label={t("meetup.viewNaverMap")} />
         </div>
         {/* TODO: 지도 이미지 - 실제 지도 연동 전까지 보류
         <div className="aspect-336/200 relative rounded-xl w-full overflow-hidden">

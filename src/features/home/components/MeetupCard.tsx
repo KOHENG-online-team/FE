@@ -1,5 +1,6 @@
+import { useTranslation } from "react-i18next";
 import {
-  APPLICATION_STATUS_LABEL,
+  APPLICATION_STATUS_LABEL_KEY,
   cardVignette,
   useApplicationStatus,
   type Meetup,
@@ -19,6 +20,7 @@ function MeetupCard({
   button,
   onApply,
 }: MeetupCardProps) {
+  const { t } = useTranslation();
   const applicationStatus = useApplicationStatus(id);
   const status = button.variant === "primary" ? applicationStatus : null;
   // 모집완료 모임도 이전 활동을 볼 수 있도록 상세로 이동 (상세에서 공유/신청은 막힘)
@@ -100,7 +102,7 @@ function MeetupCard({
           }}
         >
           <span className={status ? "opacity-60" : ""}>
-            {status ? APPLICATION_STATUS_LABEL[status] : button.label}
+            {status ? t(APPLICATION_STATUS_LABEL_KEY[status]) : button.label}
           </span>
         </button>
       </div>
