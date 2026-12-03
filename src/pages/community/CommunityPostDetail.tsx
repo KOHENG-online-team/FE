@@ -1,5 +1,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { Navigate, useNavigate, useParams } from "react-router-dom";
+import i18n from "i18next";
+import { useTranslation } from "react-i18next";
 import BackButton from "../../shared/components/BackButton";
 import GlassButton from "../../shared/components/GlassButton";
 import ActionSheet from "../../shared/components/ActionSheet";
@@ -24,7 +26,7 @@ import { useBlockUser } from "../../features/community/hooks/useBlockUser";
 import { ApiError } from "../../shared/api";
 import { ROUTES } from "../../shared/lib/routes";
 
-// 신고 사유 입력 화면 디자인이 없어 서버 필수값인 reason을 기본 문구로 전송
+// 신고 사유 입력 화면 디자인이 없어 서버 필수값인 reason을 기본 문구로 전송 (운영자가 보는 값이라 번역하지 않음)
 const DEFAULT_REPORT_REASON = "사용자가 앱에서 게시글을 신고했습니다.";
 const DEFAULT_COMMENT_REPORT_REASON = "사용자가 앱에서 댓글을 신고했습니다.";
 
@@ -35,9 +37,9 @@ function getFeatureLockedMessage(
 ): string {
   if (error instanceof ApiError) {
     if (error.code === "SCHOOL_VERIFICATION_REQUIRED")
-      return "학교 인증이 필요합니다.";
+      return i18n.t("common.schoolVerificationRequired");
     if (error.code === "PROFILE_INCOMPLETE")
-      return "프로필을 먼저 완성해주세요.";
+      return i18n.t("common.profileIncomplete");
     if (error.status === 404) return notFoundMessage;
   }
   return fallback;
@@ -64,6 +66,7 @@ function CommunityPostDetail() {
   >(null);
   // API 응답에 "내가 좋아요 눌렀는지" 필드가 없어서 세션 내에서만 추적 - 새로고침하면 초기화됨
   const [liked, setLiked] = useState(false);
+  const { t } = useTranslation();
   const { showToast } = useToast();
   const { user } = useAuth();
   const navigate = useNavigate();
@@ -87,8 +90,8 @@ function CommunityPostDetail() {
       showToast(
         getFeatureLockedMessage(
           error,
-          "댓글 작성에 실패했습니다.",
-          "게시글을 찾을 수 없습니다.",
+          t("community.commentFailed"),
+          t("community.postNotFound"),
         ),
       );
     }
@@ -109,8 +112,8 @@ function CommunityPostDetail() {
       showToast(
         getFeatureLockedMessage(
           error,
-          "좋아요 처리에 실패했습니다.",
-          "게시글을 찾을 수 없습니다.",
+          t("community.likeFailed"),
+          t("community.postNotFound"),
         ),
       );
     }
@@ -123,12 +126,12 @@ function CommunityPostDetail() {
       await deletePost.mutateAsync(post.id);
       navigate(ROUTES.community);
     } catch (error) {
-      let message = "게시글 삭제에 실패했습니다.";
+      let message = t("community.deletePostFailed");
       if (error instanceof ApiError) {
         if (error.status === 403) {
-          message = "본인 게시글만 삭제할 수 있습니다.";
+          message = t("community.deleteOwnPostOnly");
         } else if (error.status === 404) {
-          message = "게시글을 찾을 수 없습니다.";
+          message = t("community.postNotFound");
         }
       }
       showToast(message);
@@ -143,13 +146,13 @@ function CommunityPostDetail() {
         postId: post.id,
         reason: DEFAULT_REPORT_REASON,
       });
-      showToast("신고가 완료되었습니다.");
+      showToast(t("community.reported"));
     } catch (error) {
       showToast(
         getFeatureLockedMessage(
           error,
-          "신고에 실패했습니다.",
-          "게시글을 찾을 수 없습니다.",
+          t("community.reportFailed"),
+          t("community.postNotFound"),
         ),
       );
     }
@@ -162,13 +165,13 @@ function CommunityPostDetail() {
         commentId,
         reason: DEFAULT_COMMENT_REPORT_REASON,
       });
-      showToast("신고가 완료되었습니다.");
+      showToast(t("community.reported"));
     } catch (error) {
       showToast(
         getFeatureLockedMessage(
           error,
-          "신고에 실패했습니다.",
-          "댓글을 찾을 수 없습니다.",
+          t("community.reportFailed"),
+          t("community.commentNotFound"),
         ),
       );
     }
@@ -179,9 +182,9 @@ function CommunityPostDetail() {
     setMenuComment(null);
     try {
       await blockUser.mutateAsync(userId);
-      showToast("차단되었습니다.");
+      showToast(t("community.blocked"));
     } catch {
-      showToast("차단에 실패했습니다.");
+      showToast(t("community.blockFailed"));
     }
   };
 
@@ -190,12 +193,12 @@ function CommunityPostDetail() {
     try {
       await deleteComment.mutateAsync(commentId);
     } catch (error) {
-      let message = "댓글 삭제에 실패했습니다.";
+      let message = t("community.deleteCommentFailed");
       if (error instanceof ApiError) {
         if (error.status === 403) {
-          message = "본인 댓글만 삭제할 수 있습니다.";
+          message = t("community.deleteOwnCommentOnly");
         } else if (error.status === 404) {
-          message = "댓글을 찾을 수 없습니다.";
+          message = t("community.commentNotFound");
         }
       }
       showToast(message);
@@ -215,7 +218,7 @@ function CommunityPostDetail() {
         onClick={() => setShowMenu(true)}
         className="absolute z-10 right-4 top-13.75 flex items-center justify-center size-10"
       >
-        <img src={moreIcon} alt="더보기" className="size-6" />
+        <img src={moreIcon} alt={t("common.more")} className="size-6" />
       </button>
 
       <div
@@ -295,10 +298,10 @@ function CommunityPostDetail() {
         {post.comments.length === 0 ? (
           <div className="mt-9 shrink-0 flex flex-col gap-4 items-center">
             <p className="text-body font-medium text-gray-80 text-center whitespace-nowrap">
-              첫 번째로 댓글을 남겨보세요!
+              {t("community.firstComment")}
             </p>
             <GlassButton
-              label="댓글 남기기"
+              label={t("community.leaveComment")}
               className="h-10 px-5"
               onClick={() => document.getElementById("comment-input")?.focus()}
             />
@@ -337,7 +340,7 @@ function CommunityPostDetail() {
                         </p>
                         <button
                           type="button"
-                          aria-label="댓글 메뉴"
+                          aria-label={t("community.commentMenu")}
                           onClick={() => setMenuComment(comment)}
                           className="shrink-0"
                         >
@@ -380,13 +383,13 @@ function CommunityPostDetail() {
             rows={1}
             value={commentBody}
             onChange={(e) => setCommentBody(e.target.value)}
-            placeholder="댓글을 남겨주세요"
+            placeholder={t("community.commentPlaceholder")}
             className="relative flex-1 block py-1.75 max-h-[7.75rem] resize-none bg-transparent text-body text-gray-90 placeholder:text-gray-60 outline-none scrollbar-hide"
           />
           {/* send.svg 색이 회색으로 고정돼 있어 마스크로 써서 입력 여부에 따라 색을 바꿈 */}
           <button
             type="button"
-            aria-label="댓글 등록"
+            aria-label={t("community.submitComment")}
             onClick={handleSubmitComment}
             className="relative shrink-0 flex items-center justify-center h-9"
           >
@@ -411,7 +414,7 @@ function CommunityPostDetail() {
         <>
           <button
             type="button"
-            aria-label="닫기"
+            aria-label={t("common.close")}
             onClick={() => setShowMenu(false)}
             className="absolute inset-0"
           />
@@ -421,7 +424,7 @@ function CommunityPostDetail() {
               isOwnPost
                 ? [
                     {
-                      label: "삭제하기",
+                      label: t("community.delete"),
                       variant: "destructive",
                       onClick: () => {
                         setShowMenu(false);
@@ -429,24 +432,24 @@ function CommunityPostDetail() {
                       },
                     },
                     {
-                      label: "취소",
+                      label: t("common.cancel"),
                       variant: "default",
                       onClick: () => setShowMenu(false),
                     },
                   ]
                 : [
                     {
-                      label: "신고하기",
+                      label: t("community.report"),
                       variant: "destructive",
                       onClick: handleReportPost,
                     },
                     {
-                      label: "차단하기",
+                      label: t("community.block"),
                       variant: "destructive",
                       onClick: () => handleBlockUser(post.authorId),
                     },
                     {
-                      label: "취소",
+                      label: t("common.cancel"),
                       variant: "default",
                       onClick: () => setShowMenu(false),
                     },
@@ -460,7 +463,7 @@ function CommunityPostDetail() {
         <>
           <button
             type="button"
-            aria-label="닫기"
+            aria-label={t("common.close")}
             onClick={() => setMenuComment(null)}
             className="absolute inset-0"
           />
@@ -470,7 +473,7 @@ function CommunityPostDetail() {
               user?.id === menuComment.authorId
                 ? [
                     {
-                      label: "삭제하기",
+                      label: t("community.delete"),
                       variant: "destructive",
                       onClick: () => {
                         setMenuComment(null);
@@ -478,24 +481,24 @@ function CommunityPostDetail() {
                       },
                     },
                     {
-                      label: "취소",
+                      label: t("common.cancel"),
                       variant: "default",
                       onClick: () => setMenuComment(null),
                     },
                   ]
                 : [
                     {
-                      label: "신고하기",
+                      label: t("community.report"),
                       variant: "destructive",
                       onClick: () => handleReportComment(menuComment.id),
                     },
                     {
-                      label: "차단하기",
+                      label: t("community.block"),
                       variant: "destructive",
                       onClick: () => handleBlockUser(menuComment.authorId),
                     },
                     {
-                      label: "취소",
+                      label: t("common.cancel"),
                       variant: "default",
                       onClick: () => setMenuComment(null),
                     },
@@ -509,21 +512,21 @@ function CommunityPostDetail() {
         <>
           <button
             type="button"
-            aria-label="닫기"
+            aria-label={t("common.close")}
             onClick={() => setShowDeletePostConfirm(false)}
             className="absolute inset-0"
           />
           <Alert
-            title="게시글을 삭제할까요?"
-            description="삭제하면 복구할 수 없어요"
+            title={t("community.deletePostTitle")}
+            description={t("community.deletePostDescription")}
             buttons={[
               {
-                label: "삭제하기",
+                label: t("community.delete"),
                 variant: "neutral",
                 onClick: handleDeletePost,
               },
               {
-                label: "취소",
+                label: t("common.cancel"),
                 variant: "primary",
                 onClick: () => setShowDeletePostConfirm(false),
               },
@@ -536,20 +539,20 @@ function CommunityPostDetail() {
         <>
           <button
             type="button"
-            aria-label="닫기"
+            aria-label={t("common.close")}
             onClick={() => setDeletingCommentId(null)}
             className="absolute inset-0"
           />
           <Alert
-            title="댓글을 삭제할까요?"
+            title={t("community.deleteCommentTitle")}
             buttons={[
               {
-                label: "삭제하기",
+                label: t("community.delete"),
                 variant: "neutral",
                 onClick: () => handleDeleteComment(deletingCommentId),
               },
               {
-                label: "취소",
+                label: t("common.cancel"),
                 variant: "primary",
                 onClick: () => setDeletingCommentId(null),
               },

@@ -1,3 +1,4 @@
+import i18n from "i18next";
 import { Capacitor } from "@capacitor/core";
 import { App } from "@capacitor/app";
 import { ROUTES } from "./routes";
@@ -53,7 +54,7 @@ function initAndroidBackButton(): void {
       return;
     }
     lastBackPressedAt = now;
-    showExitToast?.("한 번 더 누르면 앱이 종료됩니다.");
+    showExitToast?.(i18n.t("common.exitConfirm"));
   }).catch((error) => {
     console.error("[BackButton] 리스너 등록 실패", error);
   });

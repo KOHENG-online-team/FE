@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import HomeBackground from "../../shared/components/HomeBackground";
 import SocialTabs from "../../shared/components/SocialTabs";
 import PostCard from "../../features/community/components/PostCard";
@@ -14,6 +15,7 @@ type SortOrder = "latest" | "popular";
 function Community() {
   const [sort, setSort] = useState<SortOrder>("latest");
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const { data: posts = [] } = useCommunityPosts();
 
   // API에 인기순 정렬 파라미터가 없어서 받아온 목록을 프론트에서 정렬
@@ -41,7 +43,7 @@ function Community() {
               : "bg-gray-20 text-gray-50"
           }`}
         >
-          최신순
+          {t("community.latest")}
         </button>
         <button
           type="button"
@@ -52,7 +54,7 @@ function Community() {
               : "bg-gray-20 text-gray-50"
           }`}
         >
-          인기순
+          {t("community.popular")}
         </button>
       </div>
 
@@ -74,7 +76,7 @@ function Community() {
       </div>
 
       <CircleGlassButton
-        ariaLabel="글쓰기"
+        ariaLabel={t("community.write")}
         onClick={() => navigate(ROUTES.communityWrite)}
         className="absolute right-6.5 bottom-[max(2.5rem,calc(env(safe-area-inset-bottom)+1rem))] size-15"
       >

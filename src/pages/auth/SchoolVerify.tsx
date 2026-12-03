@@ -1,5 +1,6 @@
 import { useRef, type ChangeEvent } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import BackButton from "../../shared/components/BackButton";
 import GlassButton from "../../shared/components/GlassButton";
 import { useToast } from "../../shared/hooks/useToast";
@@ -13,6 +14,7 @@ const MAX_FILE_SIZE = 5 * 1024 * 1024;
 
 function SchoolVerify() {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const { showToast } = useToast();
   const { refreshUser } = useAuth();
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -25,11 +27,11 @@ function SchoolVerify() {
     if (!file) return;
 
     if (!file.type.startsWith("image/")) {
-      showToast("이미지 파일만 업로드할 수 있습니다.");
+      showToast(t("auth.imageOnly"));
       return;
     }
     if (file.size > MAX_FILE_SIZE) {
-      showToast("이미지 용량은 5MB 이하여야 합니다.");
+      showToast(t("auth.imageTooLarge"));
       return;
     }
 
@@ -49,19 +51,19 @@ function SchoolVerify() {
         await refreshUser().catch(() => {});
         showToast(
           error.code === "STUDENT_VERIFICATION_ALREADY_PENDING"
-            ? "이미 학교 인증 승인 대기 중이에요."
-            : "이미 학교 인증이 완료되었어요.",
+            ? t("auth.alreadyPending")
+            : t("auth.alreadyApproved"),
         );
         navigate(ROUTES.home, { replace: true });
         return;
       }
 
-      let message = "업로드에 실패했습니다.";
+      let message = t("common.uploadFailed");
       if (error instanceof ApiError) {
         if (error.status === 400) {
-          message = "이미지 파일만 업로드할 수 있습니다.";
+          message = t("auth.imageOnly");
         } else if (error.status === 413) {
-          message = "이미지 용량은 5MB 이하여야 합니다.";
+          message = t("auth.imageTooLarge");
         }
       }
       showToast(message);
@@ -74,12 +76,12 @@ function SchoolVerify() {
 
       <div className="absolute left-4 top-35.75 flex flex-col gap-3.5">
         <div className="flex flex-col text-title-2 font-bold text-gray-90 whitespace-nowrap">
-          <p>안전한 커뮤니티 이용을 위해</p>
-          <p>학교 인증을 먼저 해주세요</p>
+          <p>{t("auth.verifyTitle1")}</p>
+          <p>{t("auth.verifyTitle2")}</p>
         </div>
         <div className="flex flex-col text-headline-3 font-medium text-gray-70 whitespace-nowrap">
-          <p>아래 인증 방법중 한가지를 골라</p>
-          <p>사진을 업로드 해주세요</p>
+          <p>{t("auth.verifyDescription1")}</p>
+          <p>{t("auth.verifyDescription2")}</p>
         </div>
       </div>
 
@@ -92,7 +94,7 @@ function SchoolVerify() {
       />
 
       <GlassButton
-        label={submitting ? "업로드 중..." : "사진 업로드 하기"}
+        label={submitting ? t("auth.uploading") : t("auth.uploadPhoto")}
         onClick={() => !submitting && fileInputRef.current?.click()}
         className="absolute left-4 right-4 bottom-[max(3rem,calc(env(safe-area-inset-bottom)+1rem))] h-12"
       />

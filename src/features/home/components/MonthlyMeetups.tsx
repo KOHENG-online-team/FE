@@ -1,8 +1,10 @@
+import { Trans } from "react-i18next";
 import type { Meetup } from "../../meetup";
+import { formatMonth } from "../homeData";
 import MeetupCard from "./MeetupCard";
 
 interface MonthlyMeetupsProps {
-  month: string;
+  month: number;
   meetups: Meetup[];
   newFriendCount?: number;
   reunitedFriendCount?: number;
@@ -21,13 +23,18 @@ function MonthlyMeetups({
       {newFriendCount !== undefined && reunitedFriendCount !== undefined && (
         <div className="text-title-3 font-bold text-gray-100">
           <p>
-            <span className="text-gray-60">{month}에 새로 만난 친구는 </span>
-            <span>{newFriendCount}명,</span>
+            <Trans
+              i18nKey="home.newFriends"
+              values={{ month: formatMonth(month, "long"), count: newFriendCount }}
+              components={{ gray: <span className="text-gray-60" /> }}
+            />
           </p>
           <p>
-            <span className="text-gray-60">다시 만난 친구는 </span>
-            <span>{reunitedFriendCount}명</span>
-            <span className="text-gray-60">이에요</span>
+            <Trans
+              i18nKey="home.reunitedFriends"
+              values={{ count: reunitedFriendCount }}
+              components={{ gray: <span className="text-gray-60" /> }}
+            />
           </p>
         </div>
       )}

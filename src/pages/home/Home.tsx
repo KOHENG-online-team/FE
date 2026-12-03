@@ -13,8 +13,6 @@ import { useMonthlyFriends } from "../../features/home/hooks/useMonthlyFriends";
 import { useMeetups } from "../../features/meetup";
 import { ROUTES } from "../../shared/lib/routes";
 
-const CURRENT_MONTH_NUM = new Date().getMonth() + 1;
-
 function getMonthQuery(year: number, month: number) {
   return {
     from: new Date(year, month - 1, 1).toISOString(),
@@ -26,22 +24,21 @@ function getMonthQuery(year: number, month: number) {
 
 function Home() {
   const [selectedMonth, setSelectedMonth] = useState(CURRENT_MONTH);
-  const monthRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const monthRefs = useRef<Record<number, HTMLButtonElement | null>>({});
   const navigate = useNavigate();
 
-  const selectedMonthNum = parseInt(selectedMonth, 10);
-  const isFutureMonth = selectedMonthNum > CURRENT_MONTH_NUM;
+  const isFutureMonth = selectedMonth > CURRENT_MONTH;
   // 화면에 연도 선택 UI가 없어 항상 현재 연도 기준으로 조회
   const year = new Date().getFullYear();
   const { data: monthlyFriends = null } = useMonthlyFriends(
     year,
-    selectedMonthNum,
+    selectedMonth,
   );
   // 선택한 달(이번 달 이후)의 모임 목록. null이면 아직 조회 전
   const { data: monthMeetups = null } = useMeetups(
-    getMonthQuery(year, selectedMonthNum),
+    getMonthQuery(year, selectedMonth),
     // 지난 달은 모임 목록 대신 요약만 보여줘서 조회하지 않음
-    { enabled: selectedMonthNum >= CURRENT_MONTH_NUM },
+    { enabled: selectedMonth >= CURRENT_MONTH },
   );
 
   const monthSummary = !monthlyFriends ? null : monthlyFriends.newFriendCount >

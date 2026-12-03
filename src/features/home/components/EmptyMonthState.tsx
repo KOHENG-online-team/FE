@@ -1,13 +1,16 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { getRandomExperienceReview } from "../review";
+import { formatMonth } from "../homeData";
 import CountryFlag from "../../../shared/components/CountryFlag";
 
 interface EmptyMonthStateProps {
-  month: string;
+  month: number;
   onJoinCurrentMonth: () => void;
 }
 
 function EmptyMonthState({ month, onJoinCurrentMonth }: EmptyMonthStateProps) {
+  const { t } = useTranslation();
   const [review] = useState(getRandomExperienceReview);
 
   return (
@@ -15,7 +18,7 @@ function EmptyMonthState({ month, onJoinCurrentMonth }: EmptyMonthStateProps) {
       {/* 다른 사람들 경험 카드 */}
       <div className="flex flex-col gap-3.25 items-start w-full pt-5 pb-7 px-5 rounded-4xl bg-white/60 backdrop-blur-[20px] backdrop-saturate-180 border border-white/40 shadow-[0px_8px_40px_0px_rgba(0,0,0,0.08)]">
         <p className="text-body font-bold text-gray-80">
-          다른 사람들은 이런 경험을 했어요
+          {t("home.othersExperience")}
         </p>
         <div className="flex flex-col gap-2.5 items-start w-full">
           <div className="flex gap-2 items-center">
@@ -35,11 +38,9 @@ function EmptyMonthState({ month, onJoinCurrentMonth }: EmptyMonthStateProps) {
               {review.name}
             </p>
           </div>
-          <div className="text-label-1 font-medium text-black">
-            {review.lines.map((line, i) => (
-              <p key={i}>{line}</p>
-            ))}
-          </div>
+          <p className="text-label-1 font-medium text-black">
+            {t(`home.reviews.${review.id}`)}
+          </p>
         </div>
       </div>
 
@@ -47,9 +48,11 @@ function EmptyMonthState({ month, onJoinCurrentMonth }: EmptyMonthStateProps) {
       <div className="flex flex-col gap-4 items-center w-full">
         <div className="flex flex-col gap-1 items-center text-center w-full text-body">
           <p className="font-medium text-gray-80 w-full">
-            {month}에 참여한 모임이 없어요
+            {t("home.noMeetups", { month: formatMonth(month, "long") })}
           </p>
-          <p className="font-normal text-gray-60 w-full">모임에 참여해보렴</p>
+          <p className="font-normal text-gray-60 w-full">
+            {t("home.joinPrompt")}
+          </p>
         </div>
         <button
           type="button"
@@ -57,7 +60,7 @@ function EmptyMonthState({ month, onJoinCurrentMonth }: EmptyMonthStateProps) {
           className="flex items-center justify-center gap-1 w-50 h-12 px-5 py-1.5 rounded-[1.25rem] bg-[rgba(0,145,255,0.85)] backdrop-blur-[20px] backdrop-saturate-180 text-white text-body font-medium"
           style={{ boxShadow: "0px 8px 40px 0px rgba(0,0,0,0.12)" }}
         >
-          소셜링 참여하기
+          {t("home.joinSocialing")}
         </button>
       </div>
     </div>

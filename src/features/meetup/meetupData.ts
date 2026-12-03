@@ -3,6 +3,8 @@ import week1Img from "../../assets/imgs/home/week1.jpg";
 import konnectLogoImg from "../../assets/imgs/detail/konnect-logo.png";
 // 지도 이미지는 실제 지도 연동 전까지 보류 - 주소 글 + 외부 지도 링크로 대체
 // import mapImg from "../../assets/imgs/home/map.png";
+import i18n from "i18next";
+import { getIntlLocale } from "../../shared/lib/i18n";
 import type { Meetup as ApiMeetup } from "./api";
 
 export const cardVignette =
@@ -109,13 +111,13 @@ function isPastMeetup(startsAt: string): boolean {
  *     : { label: "오픈 알림 받기", variant: "secondary" }
  */
 function getBadge(canApply: boolean, isPast: boolean): Meetup["badge"] {
-  if (isPast || !canApply) return { variant: "closed", label: "모집완료" };
-  return { variant: "open", label: "모집중" };
+  if (isPast || !canApply) return { variant: "closed", label: i18n.t("meetup.closed") };
+  return { variant: "open", label: i18n.t("meetup.recruiting") };
 }
 
 function getButton(canApply: boolean, isPast: boolean): Meetup["button"] {
-  if (isPast || !canApply) return { label: "모집완료", variant: "secondary" };
-  return { label: "참가 신청하기", variant: "primary" };
+  if (isPast || !canApply) return { label: i18n.t("meetup.closed"), variant: "secondary" };
+  return { label: i18n.t("meetup.apply"), variant: "primary" };
 }
 
 // TODO: 디자이너가 사진 기준으로 팔레트를 매핑해준 부분이라 확정 로직 아님. 순환 임시 처리, 디자이너 확인 후 교체
@@ -129,20 +131,22 @@ function getTint(index: number): string {
 }
 
 function formatPrice(priceAmount: number, currency: string): string {
-  const amount = priceAmount.toLocaleString();
-  return currency === "KRW" ? `가격 : ${amount}원` : `가격 : ${amount} ${currency}`;
+  const amount = new Intl.NumberFormat(getIntlLocale()).format(priceAmount);
+  return currency === "KRW"
+    ? i18n.t("meetup.priceKrw", { amount })
+    : i18n.t("meetup.priceOther", { amount, currency });
 }
 
-const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
-
-/** 모임 일시 표기 - 예: "2026년 10월 5일 (일) 오후 7:00" */
+/** 모임 일시 표기 - 예: "2026년 10월 5일 (월) 오후 7:00", "Mon, Oct 5, 2026, 7:00 PM" */
 function formatMeetupDateTime(startsAt: string): string {
-  const date = new Date(startsAt);
-  const hours = date.getHours();
-  const period = hours < 12 ? "오전" : "오후";
-  const hour12 = hours % 12 === 0 ? 12 : hours % 12;
-  const minutes = String(date.getMinutes()).padStart(2, "0");
-  return `${date.getFullYear()}년 ${date.getMonth() + 1}월 ${date.getDate()}일 (${WEEKDAYS[date.getDay()]}) ${period} ${hour12}:${minutes}`;
+  return new Intl.DateTimeFormat(getIntlLocale(), {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    weekday: "short",
+    hour: "numeric",
+    minute: "2-digit",
+  }).format(new Date(startsAt));
 }
 
 /** 입금 계좌 표기 - 예: "국민은행 123-456-789 (홍길동)". 비어 있는 항목은 빼고 조합 */

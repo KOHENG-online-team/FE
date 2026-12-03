@@ -1,5 +1,6 @@
+import { useTranslation } from "react-i18next";
 import {
-  APPLICATION_STATUS_LABEL,
+  APPLICATION_STATUS_LABEL_KEY,
   MeetupInfoCards,
   useApplicationStatus,
   useApplyToMeetup,
@@ -18,6 +19,7 @@ interface DetailProps {
 }
 
 function Detail({ meetup, onBack }: DetailProps) {
+  const { t } = useTranslation();
   const detail = meetup.detail;
   // 참가 신청 시 로그인 오버레이를 띄우던 부분. 지금은 임시로 꺼둠 — 되돌리려면
   // 아래 주석 처리된 useState/Login 관련 줄들과 "react"의 useState import를 복구할 것
@@ -47,20 +49,20 @@ function Detail({ meetup, onBack }: DetailProps) {
     } catch (error) {
       if (error instanceof ApiError) {
         if (error.code === "PROFILE_INCOMPLETE") {
-          showToast("프로필을 먼저 완성해주세요.");
+          showToast(t("common.profileIncomplete"));
         } else if (error.code === "SCHOOL_VERIFICATION_REQUIRED") {
-          showToast("학교 인증을 먼저 완료해주세요.");
+          showToast(t("meetup.schoolVerificationFirst"));
         } else if (error.status === 409) {
           showToast(
             error.message === "This meetup is full."
-              ? "정원이 마감됐어요."
-              : "이미 신청한 모임이에요.",
+              ? t("meetup.full")
+              : t("meetup.alreadyApplied"),
           );
         } else {
-          showToast("신청에 실패했어요. 다시 시도해주세요.");
+          showToast(t("meetup.applyFailed"));
         }
       } else {
-        showToast("신청에 실패했어요. 다시 시도해주세요.");
+        showToast(t("meetup.applyFailed"));
       }
     }
   };
@@ -69,7 +71,7 @@ function Detail({ meetup, onBack }: DetailProps) {
   const handleShare = async () => {
     if (!detail) return;
     const copied = await copyText(detail.shareText);
-    showToast(copied ? "모임 정보를 복사했어요." : "복사에 실패했어요.");
+    showToast(copied ? t("meetup.shareCopied") : t("meetup.copyFailed"));
   };
 
   return (
@@ -101,7 +103,7 @@ function Detail({ meetup, onBack }: DetailProps) {
             <div className="absolute inset-0 bg-white/65" />
             <div className="absolute inset-0 bg-[#dddddd] mix-blend-color-burn" />
             <div className="absolute inset-0 bg-[#f7f7f7] mix-blend-darken" />
-            <img src={chevronLeft} alt="뒤로" className="relative size-8" />
+            <img src={chevronLeft} alt={t("common.back")} className="relative size-8" />
           </button>
 
           <div className="absolute left-4 top-74.5 w-59 flex flex-col gap-3 items-start">
@@ -158,7 +160,7 @@ function Detail({ meetup, onBack }: DetailProps) {
             <span
               className={`relative text-body leading-none font-medium not-italic text-center text-[#1a1a1a] mix-blend-plus-darker ${isClosed ? "opacity-40" : ""}`}
             >
-              모임 공유
+              {t("meetup.share")}
             </span>
           </button>
           <button
@@ -179,14 +181,14 @@ function Detail({ meetup, onBack }: DetailProps) {
               {/* 시작 시각이 지난 모임은 신청 이력과 상관없이 모집완료.
                   정원 마감(시작 전)은 내 신청 이력이 있으면 입금 확인 대기중/참가 확정 등 상태를 보여줌 */}
               {meetup.isPast
-                ? "모집완료"
+                ? t("meetup.closed")
                 : status
-                  ? APPLICATION_STATUS_LABEL[status]
+                  ? t(APPLICATION_STATUS_LABEL_KEY[status])
                   : isClosed
-                    ? "모집완료"
+                    ? t("meetup.closed")
                     : isApplying
-                      ? "신청 중..."
-                      : "참가 신청하기"}
+                      ? t("meetup.applying")
+                      : t("meetup.apply")}
             </span>
           </button>
         </div>

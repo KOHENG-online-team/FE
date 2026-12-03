@@ -1,11 +1,11 @@
 import { useEffect, useRef, type RefObject } from "react";
-import { months } from "../homeData";
+import { formatMonth, months } from "../homeData";
 import SocialTabs from "../../../shared/components/SocialTabs";
 
 interface HomeHeaderProps {
-  selectedMonth: string;
-  onSelectMonth: (month: string) => void;
-  monthRefs: RefObject<Record<string, HTMLButtonElement | null>>;
+  selectedMonth: number;
+  onSelectMonth: (month: number) => void;
+  monthRefs: RefObject<Record<number, HTMLButtonElement | null>>;
   onOpenMyPage?: () => void;
 }
 
@@ -48,7 +48,7 @@ function HomeHeader({
               month === selectedMonth ? "text-gray-100" : "text-gray-40"
             }`}
           >
-            {month}
+            {formatMonth(month, "short")}
           </button>
         ))}
       </div>
