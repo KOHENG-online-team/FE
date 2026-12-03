@@ -1,3 +1,4 @@
+import i18n from "i18next";
 import defaultProfileImg from "../../assets/imgs/common/default-profile.svg";
 import type {
   CommunityPost as ApiCommunityPost,
@@ -67,13 +68,13 @@ export interface CommunityPost {
 function mapAuthor(author: PublicUser | null): CommunityPost["author"] {
   if (!author) {
     return {
-      name: "탈퇴한 사용자",
+      name: i18n.t("community.deletedUser"),
       avatar: defaultProfileImg,
       nationalityCode: null,
     };
   }
   return {
-    name: author.name ?? "익명",
+    name: author.name ?? i18n.t("community.anonymous"),
     avatar: author.profileImageUrl ?? defaultProfileImg,
     nationalityCode: author.nationalityCode,
   };
