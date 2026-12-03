@@ -1,3 +1,4 @@
+import i18n from "i18next";
 import { API_BASE_URL } from "./config";
 import { clearAccessToken, getAccessToken } from "./token";
 
@@ -40,7 +41,7 @@ function parseErrorBody(body: unknown): {
       return { message: b.message };
     }
   }
-  return { message: "알 수 없는 오류가 발생했어요." };
+  return { message: i18n.t("common.unknownError") };
 }
 
 export interface RequestOptions {
