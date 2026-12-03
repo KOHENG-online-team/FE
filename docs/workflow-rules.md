@@ -1,0 +1,65 @@
+# 작업 규칙
+
+앱이 배포된 상태이고 지금은 다음 버전을 개발하는 중이다. 아래 규칙은 모든 작업에 적용한다.
+
+## 1. 애매하면 반드시 물어보기
+
+- 요구사항, 이름, 구조, 범위 등 판단이 애매한 부분은 추측해서 진행하지 말 것
+- 선택지를 정리해서 사용자에게 묻고, 사용자가 고른 뒤에 진행할 것
+- 사소하고 결과가 명확한 것(오타, 스타일 값 변경 등)만 묻지 않고 바로 진행
+
+## 2. 브랜치 규칙
+
+### 구조
+
+```
+main      ← 배포된 버전. release/* 에서만 병합
+release/* ← 배포 준비(QA·버그픽스) 브랜치 (develop에서 분기)
+develop   ← 다음 버전 통합 브랜치
+feat/*    ← 실제 작업 브랜치 (develop에서 분기)
+```
+
+- `main`, `develop`에는 직접 커밋/푸시 금지
+- 작업 시작 전 `develop`에서 작업 브랜치를 새로 만들 것
+- 현재 브랜치가 `main`이나 `develop`이면 코드 수정 전에 먼저 브랜치부터 만들 것
+
+### 브랜치 이름
+
+- 형식: `type/설명` (설명은 영어 kebab-case)
+- type: `feat`, `fix`, `refactor`, `chore`, `docs` 등
+- 예: `refactor/folder-structure`, `feat/design-system`, `chore/harness`
+- 브랜치명이 애매하면 만들기 전에 사용자에게 확인
+
+### 병합
+
+- 작업 중에는 로컬에서만 커밋하고, **push는 PR 만들기 직전에 한 번** 한다 (그 전에 후속 수정 커밋을 정리해서 force push가 필요 없게)
+- 이미 push한 커밋을 고쳐야 하면(amend, rebase, force push) 먼저 사용자에게 확인
+- 작업 브랜치 하나당 PR 하나로 `develop`에 올릴 것 (여러 작업을 한 PR로 묶지 않음)
+- PR 생성 시 Claude가 커밋 내역을 보고 `.github/pull_request_template.md`(작업 내용 / 변경 이유) 양식에 맞춰 PR 제목과 설명을 작성해 사용자에게 전달
+- Claude는 브랜치 작업·커밋·push·PR 생성까지만 진행. PR 병합은 사용자가 직접 함
+- 배포 시 `develop`에서 `release/x.y.z` 브랜치를 따서 QA·버그픽스 진행
+- QA 완료 후 `release/x.y.z` → `main` PR로 병합(사용자가 병합)하고 태그(`vx.y.z`) 생성
+- `release/x.y.z`를 `develop`에도 병합 (QA 중 수정사항 반영)
+
+### 코드 리뷰
+
+- PR 리뷰 봇은 사용하지 않음
+- 큰 작업(구조 변경, 새 기능)은 PR 생성 전에 Claude Code에서 `/code-review` 실행 후 문제를 수정하고 push
+- 문서 수정, 사소한 수정은 리뷰 생략
+
+### 미정
+
+- 배포된 버전의 긴급 수정(hotfix) 방식은 아직 정하지 않음. 필요해지면 사용자에게 확인
+
+### 강제 장치
+
+GitHub ruleset(브랜치 보호)은 무료 org의 private 레포라 적용할 수 없다. 대신 아래 두 가지로 막는다.
+
+| 장치 | 대상 | 막는 것 | 상태 |
+| --- | --- | --- | --- |
+| Claude 훅 (`.claude/hooks/protect-branches.mjs`) | Claude Code | `main`·`develop`에서의 `git commit`, `main`·`develop`으로의 `git push` | 적용됨 |
+| husky `pre-push` 훅 (`.husky/pre-push`) | 사람 포함 모든 로컬 push | `main`·`develop`으로의 직접 push | 적용됨 |
+
+- husky는 `npm install` 시 `prepare` 스크립트로 자동 설치된다. clone 후 `npm install`을 꼭 실행할 것
+
+- 둘 다 로컬 훅이라 `--no-verify` 등으로 우회할 수 있다. 우회하지 말 것

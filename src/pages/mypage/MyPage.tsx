@@ -1,14 +1,19 @@
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import { useNavigate } from "react-router-dom";
-import BackButton from "../../components/BackButton";
-import ActionSheet from "../../components/ActionSheet";
-import Alert from "../../components/Alert";
-import CountryFlag from "../../components/CountryFlag";
-import { useToast } from "../../components/ToastProvider";
+import { useTranslation } from "react-i18next";
+import BackButton from "../../shared/components/BackButton";
+import ActionSheet from "../../shared/components/ActionSheet";
+import Alert from "../../shared/components/Alert";
+import CountryFlag from "../../shared/components/CountryFlag";
+import { useToast } from "../../shared/hooks/useToast";
 import chevronLeft from "../../assets/imgs/home/chevron-left.svg";
 import defaultProfileImg from "../../assets/imgs/common/default-profile.svg";
-import { useAuth } from "../../context/AuthContext";
-import { usersApi, ApiError } from "../../api";
+import { useAuth } from "../../shared/hooks/useAuth";
+import { ApiError } from "../../shared/api";
+import { useDeleteAccount } from "../../features/mypage/hooks/useDeleteAccount";
+import { useUpdateProfile } from "../../features/mypage/hooks/useUpdateProfile";
+import { useUploadProfileImage } from "../../features/mypage/hooks/useUploadProfileImage";
+import { ROUTES } from "../../shared/lib/routes";
 
 function MyPage() {
   const [showMenu, setShowMenu] = useState(false);
@@ -21,6 +26,10 @@ function MyPage() {
   const { user, logout, refreshUser } = useAuth();
   const { showToast } = useToast();
   const navigate = useNavigate();
+  const { t } = useTranslation();
+  const deleteAccount = useDeleteAccount();
+  const updateProfile = useUpdateProfile();
+  const uploadProfileImage = useUploadProfileImage();
 
   // 앱을 켜둔 사이 관리자가 학교 인증을 승인/반려했을 수 있어 진입 시 최신 상태로 갱신
   useEffect(() => {
@@ -31,33 +40,33 @@ function MyPage() {
   const handleSchoolVerify = () => {
     const status = user?.studentVerificationStatus;
     if (status === "APPROVED") {
-      showToast("학교 인증이 완료된 상태입니다.");
+      showToast(t("mypage.alreadyVerified"));
       return;
     }
     if (status === "PENDING") {
-      showToast("학교 인증 승인 대기중입니다.");
+      showToast(t("mypage.verificationPending"));
       return;
     }
-    navigate("/verify");
+    navigate(ROUTES.verify);
   };
 
   const handleLogout = () => {
     logout();
-    navigate("/onboarding/1");
+    navigate(ROUTES.onboarding(1), { replace: true });
   };
 
   const handleWithdraw = async () => {
     setShowWithdrawConfirm(false);
     try {
-      await usersApi.deleteAccount();
+      await deleteAccount.mutateAsync();
       logout();
-      navigate("/onboarding/1");
+      navigate(ROUTES.onboarding(1), { replace: true });
     } catch (error) {
       showToast(
         error instanceof ApiError &&
           error.code === "ADMIN_ACCOUNT_DELETION_NOT_ALLOWED"
-          ? "운영자 계정은 탈퇴할 수 없습니다."
-          : "탈퇴에 실패했습니다.",
+          ? t("mypage.adminCannotWithdraw")
+          : t("mypage.withdrawFailed"),
       );
     }
   };
@@ -76,16 +85,15 @@ function MyPage() {
     setPreviewPhoto(previewUrl);
 
     try {
-      await usersApi.uploadProfileImage(file);
-      await refreshUser();
+      await uploadProfileImage.mutateAsync(file);
     } catch (error) {
       if (error instanceof ApiError) {
         showToast(
           error.status === 400
-            ? "JPEG, PNG, WebP 형식의 이미지만 업로드할 수 있습니다."
+            ? t("mypage.photoFormat")
             : error.status === 413
-              ? "이미지 용량이 너무 큽니다."
-              : "업로드에 실패했습니다.",
+              ? t("mypage.photoTooLarge")
+              : t("common.uploadFailed"),
         );
       }
     } finally {
@@ -104,10 +112,9 @@ function MyPage() {
     const trimmed = nicknameInput.trim();
     if (!trimmed || trimmed === user?.name) return;
     try {
-      await usersApi.updateProfile({ name: trimmed });
-      await refreshUser();
+      await updateProfile.mutateAsync({ name: trimmed });
     } catch {
-      showToast("닉네임 변경에 실패했습니다.");
+      showToast(t("mypage.nicknameFailed"));
     }
   };
 
@@ -137,29 +144,29 @@ function MyPage() {
               className="absolute left-9 top-9"
             />
           </div>
-          <p className="text-[1rem] font-medium text-gray-80">
-            {user?.name || "이름 미설정"}
+          <p className="text-body font-medium text-gray-80">
+            {user?.name || t("common.nameNotSet")}
           </p>
         </div>
         <button
           type="button"
           onClick={() => setShowMenu(true)}
-          className="text-[0.875rem] font-normal text-gray-70 underline"
+          className="text-label-1 font-normal text-gray-70 underline"
         >
-          편집
+          {t("mypage.edit")}
         </button>
       </div>
 
       <div className="absolute inset-x-4 top-59.5 flex flex-col items-center bg-white rounded-[1.625rem] overflow-hidden">
         <button
           type="button"
-          onClick={() => navigate("/mypage/country")}
+          onClick={() => navigate(ROUTES.countrySelect)}
           className="flex h-13 items-center justify-between w-full px-4"
         >
-          <span className="text-[1.0625rem] text-black">국가/ 언어 선택</span>
+          <span className="text-body text-black">{t("mypage.countryLanguage")}</span>
           <span className="flex items-center gap-4">
-            <span className="text-[1.0625rem] text-black/60">
-              {user?.nationalityName || "국가 미선택"}
+            <span className="text-body text-black/60">
+              {user?.nationalityName || t("mypage.countryNotSelected")}
             </span>
             <img
               src={chevronLeft}
@@ -175,7 +182,7 @@ function MyPage() {
           onClick={handleSchoolVerify}
           className="flex h-13 items-center justify-between w-full px-4"
         >
-          <span className="text-[1.0625rem] text-black">학교 인증</span>
+          <span className="text-body text-black">{t("mypage.schoolVerification")}</span>
           <img
             src={chevronLeft}
             alt=""
@@ -190,7 +197,7 @@ function MyPage() {
           onClick={() => setShowWithdrawConfirm(true)}
           className="flex h-10 w-35 items-center justify-center p-2.5"
         >
-          <span className="text-[0.875rem] text-gray-60">탈퇴하기</span>
+          <span className="text-label-1 text-gray-60">{t("mypage.withdraw")}</span>
         </button>
         <div className="h-3 w-0.5 bg-gray-40" />
         <button
@@ -198,7 +205,7 @@ function MyPage() {
           onClick={() => setShowLogoutConfirm(true)}
           className="flex h-10 w-35 items-center justify-center p-2.5"
         >
-          <span className="text-[0.875rem] text-gray-60">로그아웃</span>
+          <span className="text-label-1 text-gray-60">{t("mypage.logout")}</span>
         </button>
       </div>
 
@@ -206,20 +213,20 @@ function MyPage() {
         <>
           <button
             type="button"
-            aria-label="닫기"
+            aria-label={t("common.close")}
             onClick={() => setShowLogoutConfirm(false)}
             className="absolute inset-0"
           />
           <Alert
-            title="로그아웃을 하시겠어요?"
+            title={t("mypage.logoutTitle")}
             buttons={[
               {
-                label: "취소",
+                label: t("common.cancel"),
                 variant: "neutral",
                 onClick: () => setShowLogoutConfirm(false),
               },
               {
-                label: "로그아웃하기",
+                label: t("mypage.logoutConfirm"),
                 variant: "primary",
                 onClick: handleLogout,
               },
@@ -232,21 +239,21 @@ function MyPage() {
         <>
           <button
             type="button"
-            aria-label="닫기"
+            aria-label={t("common.close")}
             onClick={() => setShowWithdrawConfirm(false)}
             className="absolute inset-0"
           />
           <Alert
-            title="탈퇴를 하시겠어요?"
-            description="탈퇴 시 계정 정보 및 데이터가 삭제되어 복구가 불가해요"
+            title={t("mypage.withdrawTitle")}
+            description={t("mypage.withdrawDescription")}
             buttons={[
               {
-                label: "탈퇴하기",
+                label: t("mypage.withdraw"),
                 variant: "neutral",
                 onClick: handleWithdraw,
               },
               {
-                label: "더 쓸게요",
+                label: t("mypage.stay"),
                 variant: "primary",
                 onClick: () => setShowWithdrawConfirm(false),
               },
@@ -259,7 +266,7 @@ function MyPage() {
         <>
           <button
             type="button"
-            aria-label="닫기"
+            aria-label={t("common.close")}
             onClick={closeMenu}
             className="absolute inset-0"
           />
@@ -267,13 +274,13 @@ function MyPage() {
             instant
             buttons={[
               {
-                label: "사진 업로드",
+                label: t("mypage.uploadPhoto"),
                 variant: "default",
                 onClick: handlePhotoUpload,
               },
               editingNickname
                 ? {
-                    label: "닉네임 변경",
+                    label: t("mypage.changeNickname"),
                     renderCustom: () => (
                       <input
                         autoFocus
@@ -283,13 +290,13 @@ function MyPage() {
                           if (e.key === "Enter") e.currentTarget.blur();
                         }}
                         onBlur={handleSaveNickname}
-                        placeholder="닉네임을 입력해주세요"
-                        className="h-[3rem] w-full rounded-full bg-[rgba(120,120,128,0.16)] text-[1.0625rem] font-medium text-black text-center px-4 outline-none"
+                        placeholder={t("mypage.nicknamePlaceholder")}
+                        className="h-[3rem] w-full rounded-full bg-[rgba(120,120,128,0.16)] text-body font-medium text-black text-center px-4 outline-none"
                       />
                     ),
                   }
                 : {
-                    label: "닉네임 변경",
+                    label: t("mypage.changeNickname"),
                     variant: "default",
                     onClick: () => {
                       setNicknameInput(user?.name ?? "");
@@ -297,7 +304,7 @@ function MyPage() {
                     },
                   },
               {
-                label: "취소",
+                label: t("common.cancel"),
                 variant: "destructive",
                 onClick: closeMenu,
               },

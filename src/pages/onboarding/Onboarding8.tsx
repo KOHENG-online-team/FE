@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import ActionSheet from "../../components/ActionSheet";
-import Login from "../login/Login";
-import type { StudentVerificationStatus } from "../../api/types";
-import type { SocialLoginResult } from "../../api/auth";
+import { useTranslation } from "react-i18next";
+import ActionSheet from "../../shared/components/ActionSheet";
+import { Login } from "../../features/auth";
+import type { StudentVerificationStatus } from "../../shared/api/types";
+import type { SocialLoginResult } from "../../shared/api/auth";
+import { ROUTES } from "../../shared/lib/routes";
 
 /**
  * 로그인 직후 학교 인증 상태로 이동할 화면을 정함.
@@ -15,13 +17,14 @@ function routeForVerificationStatus(status: StudentVerificationStatus): string {
   switch (status) {
     case "PENDING":
     case "APPROVED":
-      return "/home";
+      return ROUTES.home;
     default:
-      return "/verify";
+      return ROUTES.verify;
   }
 }
 
 function Onboarding8() {
+  const { t } = useTranslation();
   const location = useLocation();
   // 온보딩 건너뛰기로 들어오면 버튼 시트 없이 로그인 화면부터 보여줌
   const skipped = location.state?.showLogin === true;
@@ -38,7 +41,7 @@ function Onboarding8() {
   // "돌아가기": 버튼 시트가 내려간 뒤 온보딩 처음(1단계)부터 다시 보여줌
   const handleRestart = () => {
     setExiting(true);
-    setTimeout(() => navigate("/onboarding/1"), 400);
+    setTimeout(() => navigate(ROUTES.onboarding(1)), 400);
   };
 
   const handleBackFromLogin = () => {
@@ -47,8 +50,11 @@ function Onboarding8() {
     setReturning(true);
   };
 
+  // replace로 이동해 로그인 후 뒤로가기로 로그인 화면에 돌아오지 않게 함
   const handleLoginSuccess = (result: SocialLoginResult) => {
-    navigate(routeForVerificationStatus(result.user.studentVerificationStatus));
+    navigate(routeForVerificationStatus(result.user.studentVerificationStatus), {
+      replace: true,
+    });
   };
 
   return (
@@ -66,7 +72,7 @@ function Onboarding8() {
       />
 
       <p className="text8-appear absolute top-[34%] left-1/2 -translate-x-1/2 whitespace-nowrap text-center">
-        함께하실래요?
+        {t("onboarding.joinUs")}
       </p>
 
       <ActionSheet
@@ -74,11 +80,11 @@ function Onboarding8() {
         exiting={exiting}
         buttons={[
           {
-            label: "로그인하고 모임 신청하기",
+            label: t("onboarding.loginAndApply"),
             onClick: handleShowLogin,
             variant: "primary",
           },
-          { label: "돌아가기", onClick: handleRestart },
+          { label: t("common.goBack"), onClick: handleRestart },
         ]}
       />
 
@@ -87,8 +93,8 @@ function Onboarding8() {
           onBack={handleBackFromLogin}
           onGoogleLogin={handleLoginSuccess}
           onAppleLogin={handleLoginSuccess}
-          googleLabel="구글 로그인"
-          titleLines={["지금 로그인하고", "유학생 커뮤니티를 이용해보세요"]}
+          googleLabel={t("auth.googleLogin")}
+          titleLines={[t("auth.loginTitle1"), t("auth.loginTitleCommunity2")]}
           showAppleLogin
         />
       )}

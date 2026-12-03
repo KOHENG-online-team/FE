@@ -7,17 +7,22 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "prepare": "husky"
   },
   "dependencies": {
     "@capacitor-firebase/analytics": "^8.5.2",
     "@capacitor/app": "^8.1.2",
     "@capacitor/core": "^8.5.0",
+    "@capacitor/device": "^8.0.3",
     "@capgo/capacitor-social-login": "^8.4.0",
+    "@tanstack/react-query": "^5.108.4",
     "firebase": "^12.19.0",
     "flag-icons": "^7.5.0",
+    "i18next": "^27.2.10",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
+    "react-i18next": "^18.0.3",
     "react-router-dom": "^7.18.1"
   },
   "devDependencies": {
@@ -31,6 +36,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.3",
     "globals": "^17.6.0",
+    "husky": "^9.1.7",
     "tailwindcss": "^4.3.1",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.61.0",

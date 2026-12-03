@@ -1,39 +1,22 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import HomeBackground from "../../components/home/HomeBackground";
-import SocialTabs from "../../components/home/SocialTabs";
-import PostCard from "../../components/community/PostCard";
-import CircleGlassButton from "../../components/CircleGlassButton";
+import { useTranslation } from "react-i18next";
+import HomeBackground from "../../shared/components/HomeBackground";
+import SocialTabs from "../../shared/components/SocialTabs";
+import PostCard from "../../features/community/components/PostCard";
+import CircleGlassButton from "../../shared/components/CircleGlassButton";
 import writeIcon from "../../assets/imgs/community/write.svg";
-// import { communityPosts } from "./communityData"; // 더미 데이터 - 이제 API에서 불러옴
-import { mapApiPostToUi, type CommunityPost } from "./communityData";
-import { communityApi } from "../../api";
+// import { communityPosts } from "../../features/community/communityData"; // 더미 데이터 - 이제 API에서 불러옴
+import { useCommunityPosts } from "../../features/community/hooks/useCommunityPosts";
+import { ROUTES } from "../../shared/lib/routes";
 
 type SortOrder = "latest" | "popular";
 
 function Community() {
   const [sort, setSort] = useState<SortOrder>("latest");
-  const [posts, setPosts] = useState<CommunityPost[]>([]);
   const navigate = useNavigate();
-
-  useEffect(() => {
-    let cancelled = false;
-
-    communityApi
-      .getCommunityPosts()
-      .then((res) => {
-        if (!cancelled) setPosts(res.items.map(mapApiPostToUi));
-      })
-      // 사용자에게는 노출하지 않고 개발자 확인용으로만 콘솔에 기록
-      .catch((error) => {
-        if (!cancelled)
-          console.error("[Community] getCommunityPosts 실패", error);
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  const { t } = useTranslation();
+  const { data: posts = [] } = useCommunityPosts();
 
   // API에 인기순 정렬 파라미터가 없어서 받아온 목록을 프론트에서 정렬
   const communityPosts =
@@ -46,7 +29,7 @@ function Community() {
       <div className="absolute inset-x-4 top-20.5">
         <SocialTabs
           active="community"
-          onOpenMyPage={() => navigate("/mypage")}
+          onOpenMyPage={() => navigate(ROUTES.mypage)}
         />
       </div>
 
@@ -54,24 +37,24 @@ function Community() {
         <button
           type="button"
           onClick={() => setSort("latest")}
-          className={`px-2.5 py-1.5 rounded-xl text-[0.875rem] font-bold ${
+          className={`px-2.5 py-1.5 rounded-xl text-label-1 font-bold ${
             sort === "latest"
               ? "bg-gray-90 text-white"
               : "bg-gray-20 text-gray-50"
           }`}
         >
-          최신순
+          {t("community.latest")}
         </button>
         <button
           type="button"
           onClick={() => setSort("popular")}
-          className={`px-2.5 py-1.5 rounded-xl text-[0.875rem] font-bold ${
+          className={`px-2.5 py-1.5 rounded-xl text-label-1 font-bold ${
             sort === "popular"
               ? "bg-gray-90 text-white"
               : "bg-gray-20 text-gray-50"
           }`}
         >
-          인기순
+          {t("community.popular")}
         </button>
       </div>
 
@@ -87,14 +70,14 @@ function Community() {
           <PostCard
             key={post.id}
             {...post}
-            onClick={() => navigate(`/home/community/${post.id}`)}
+            onClick={() => navigate(ROUTES.communityPost(post.id))}
           />
         ))}
       </div>
 
       <CircleGlassButton
-        ariaLabel="글쓰기"
-        onClick={() => navigate("/home/community/write")}
+        ariaLabel={t("community.write")}
+        onClick={() => navigate(ROUTES.communityWrite)}
         className="absolute right-6.5 bottom-[max(2.5rem,calc(env(safe-area-inset-bottom)+1rem))] size-15"
       >
         <img src={writeIcon} alt="" className="size-7" />

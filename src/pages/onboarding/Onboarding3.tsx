@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import ActionSheet from "../../components/ActionSheet";
+import { useTranslation } from "react-i18next";
+import ActionSheet from "../../shared/components/ActionSheet";
 
 function Onboarding3({
   onNext,
@@ -8,6 +9,7 @@ function Onboarding3({
   onNext: () => void;
   onSkip: () => void;
 }) {
+  const { t } = useTranslation();
   const [exiting, setExiting] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -24,13 +26,13 @@ function Onboarding3({
   return (
     <>
       <div className="text5-prev absolute top-[34%] left-1/2 -translate-x-1/2 whitespace-nowrap text-center">
-        <p>한국에 온 걸</p>
-        <p>환영해요!</p>
+        <p>{t("onboarding.welcome1")}</p>
+        <p>{t("onboarding.welcome2")}</p>
       </div>
 
       <div className="text123-static absolute top-[34%] left-1/2 -translate-x-1/2 whitespace-nowrap text-center">
-        <p>한국 생활,</p>
-        <p>즐겨볼까요?</p>
+        <p>{t("onboarding.enjoy1")}</p>
+        <p>{t("onboarding.enjoy2")}</p>
       </div>
 
       <ActionSheet
@@ -38,11 +40,11 @@ function Onboarding3({
         exiting={exiting}
         buttons={[
           {
-            label: "네, 좋아요",
+            label: t("onboarding.yesPlease"),
             onClick: () => exitThen(onNext),
             variant: "primary",
           },
-          { label: "바로 로그인하기", onClick: () => exitThen(onSkip) },
+          { label: t("onboarding.loginNow"), onClick: () => exitThen(onSkip) },
         ]}
       />
     </>
