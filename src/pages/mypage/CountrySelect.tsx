@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import BackButton from "../../shared/components/BackButton";
 import CircleGlassButton from "../../shared/components/CircleGlassButton";
 import { useToast } from "../../shared/hooks/useToast";
@@ -10,6 +11,7 @@ import { useUpdateProfile } from "../../features/mypage/hooks/useUpdateProfile";
 
 function CountrySelect() {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const { user } = useAuth();
   const { showToast } = useToast();
   const [selectedCode, setSelectedCode] = useState<string | null>(
@@ -20,8 +22,8 @@ function CountrySelect() {
   const saving = updateProfile.isPending;
 
   useEffect(() => {
-    if (isError) showToast("국가 목록을 불러오지 못했습니다.");
-  }, [isError, showToast]);
+    if (isError) showToast(t("mypage.countryLoadFailed"));
+  }, [isError, showToast, t]);
 
   const handleConfirm = async () => {
     if (!selectedCode || saving) return;
@@ -29,12 +31,12 @@ function CountrySelect() {
       await updateProfile.mutateAsync({ nationalityCode: selectedCode });
       navigate(-1);
     } catch (error) {
-      let message = "저장에 실패했습니다.";
+      let message = t("mypage.saveFailed");
       if (error instanceof ApiError) {
         if (error.status === 400) {
-          message = "국가 정보가 올바르지 않습니다.";
+          message = t("mypage.invalidCountry");
         } else if (error.status === 404) {
-          message = "사용자 정보를 찾을 수 없습니다.";
+          message = t("mypage.userNotFound");
         }
       }
       showToast(message);
@@ -45,10 +47,10 @@ function CountrySelect() {
     <div className="relative w-full h-full bg-gray-10 overflow-hidden">
       <BackButton className="absolute left-4 top-13.75" />
       <p className="absolute left-1/2 -translate-x-1/2 top-15.25 text-headline-3 font-bold text-gray-80 whitespace-nowrap">
-        국가/ 언어 선택
+        {t("mypage.countryLanguage")}
       </p>
       <CircleGlassButton
-        ariaLabel="저장"
+        ariaLabel={t("common.save")}
         onClick={handleConfirm}
         className={`absolute right-4 top-13.75 size-12 ${
           !selectedCode || saving ? "opacity-50" : ""
