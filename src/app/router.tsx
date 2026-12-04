@@ -21,14 +21,12 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <RootRedirect /> },
       {
-        // 로그인하지 않은 사용자만 보는 화면
         element: <RequireGuest />,
         children: [
           { path: ROUTE_PATHS.onboarding, element: <OnboardingRoute /> },
         ],
       },
       {
-        // 로그인이 필요한 화면
         element: <RequireAuth />,
         children: [
           {

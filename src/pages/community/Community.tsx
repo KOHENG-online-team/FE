@@ -6,7 +6,6 @@ import SocialTabs from "../../shared/components/SocialTabs";
 import PostCard from "../../features/community/components/PostCard";
 import CircleGlassButton from "../../shared/components/CircleGlassButton";
 import writeIcon from "../../assets/imgs/community/write.svg";
-// import { communityPosts } from "../../features/community/communityData"; // 더미 데이터 - 이제 API에서 불러옴
 import { useCommunityPosts } from "../../features/community/hooks/useCommunityPosts";
 import { ROUTES } from "../../shared/lib/routes";
 

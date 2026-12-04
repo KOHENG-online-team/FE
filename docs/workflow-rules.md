@@ -39,8 +39,11 @@ feat/*    ← 실제 작업 브랜치 (develop에서 분기)
 - Claude는 브랜치 작업·커밋·push·PR 생성까지만 진행. PR 병합은 사용자가 직접 함
 - 배포 시 `develop`에서 `release/x.y.z` 브랜치를 따서 QA·버그픽스 진행 (네이티브 빌드·TestFlight 확인 순서는 konnect-capacitor 레포 CLAUDE.md 참고)
 - QA 완료 후 `release/x.y.z` → `main` PR로 병합(사용자가 병합)하고 `main`에 태그(`vx.y.z`) 생성
-- 이어서 `main` → `develop` PR로 병합 (QA 중 수정사항 반영)
-  - GitHub의 병합 후 브랜치 자동 삭제로 `release/x.y.z`가 지워지므로 `release` → `develop`이 아니라 `main` → `develop`으로 맞춘다
+- 이어서 `main`의 내용을 `develop`에 병합 (QA 중 수정사항 반영). **`main`에서 임시 브랜치 `chore/sync-main-vx.y.z`를 만들어 그 브랜치로 `develop`에 PR**한다
+  - `release` → `develop`으로 하지 않는 이유: `main` 병합 때 `release/x.y.z`가 자동 삭제됨
+  - `main` → `develop`으로 바로 PR하지 않는 이유: 기본 브랜치가 `develop`이라 `main`은 자동 삭제 대상이 되어 병합 순간 `main`이 지워짐 (v1.1.0 배포 때 실제로 발생)
+- 병합 방식은 항상 **Create a merge commit**. Squash하면 `main`과 `develop`의 기록이 어긋나 다음 동기화 때 충돌이 생김
+- `main`은 항상 스토어에 출시된 버전과 같은 코드다. GitHub의 "N commits behind develop" 안내는 정상이며, `develop`을 `main`으로 합치는 Sync 버튼은 누르지 않는다
 - 버전: 기능 추가는 부 버전(1.**1**.0), 버그 수정만은 수정 버전(1.0.**1**), 리브랜딩·전면 개편은 주 버전(**2**.0.0)
 
 ### 브랜치 삭제
@@ -49,9 +52,12 @@ feat/*    ← 실제 작업 브랜치 (develop에서 분기)
 | --- | --- |
 | 작업 브랜치(`feat/*` 등) | `develop` 병합 후 (자동 삭제) |
 | `release/x.y.z` | `main` 병합 후 자동 삭제됨. 태그 `vx.y.z`로 그 시점 코드를 볼 수 있음 |
+| `chore/sync-main-vx.y.z` | `develop` 병합 후 (자동 삭제) |
+| `main`, `develop` | **삭제 금지.** PR의 출발(compare) 브랜치로 쓰지 않는다 |
 
 - 심사 반려 등으로 배포 버전을 다시 고쳐야 하면, 병합된 PR의 **Restore branch**로 `release/x.y.z`를 되살리거나 태그에서 새로 따서 고친다
-- `main` → `develop` 병합 전에는 QA 수정사항이 `develop`에 없으므로 이 병합을 빼먹지 않는다
+- `main` 동기화 전에는 QA 수정사항이 `develop`에 없으므로 이 병합을 빼먹지 않는다
+- 무료 플랜 비공개 레포라 브랜치 보호로 삭제를 막을 수 없다. `main`·`develop`이 지워지면 병합된 PR 화면의 **Restore branch**로 되살린다 (지워지기 직전 커밋으로 복구되고, 병합 결과는 그대로 유지됨)
 
 ### 코드 리뷰
 

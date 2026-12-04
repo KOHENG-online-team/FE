@@ -2,7 +2,6 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { usersApi, type PublicUser } from "../../../shared/api";
 import { userKeys } from "../../../shared/api/queryKeys";
 
-/** 프로필 사진 업로드 */
 export function useUploadProfileImage() {
   const queryClient = useQueryClient();
   return useMutation({

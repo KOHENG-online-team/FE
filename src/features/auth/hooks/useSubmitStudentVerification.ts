@@ -5,7 +5,6 @@ import {
 } from "../../../shared/api";
 import { userKeys } from "../../../shared/api/queryKeys";
 
-/** 학교 인증 자료 제출 */
 export function useSubmitStudentVerification() {
   const queryClient = useQueryClient();
   return useMutation({

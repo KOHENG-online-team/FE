@@ -2,7 +2,6 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createApplication, type Application } from "../api";
 import { applicationKeys, meetupKeys } from "../queryKeys";
 
-/** 모임 참가 신청 */
 export function useApplyToMeetup() {
   const queryClient = useQueryClient();
   return useMutation({
@@ -15,7 +14,6 @@ export function useApplyToMeetup() {
         application,
       ]);
       void queryClient.invalidateQueries({ queryKey: applicationKeys.mine });
-      // 참가 인원·신청 가능 여부 갱신
       void queryClient.invalidateQueries({ queryKey: meetupKeys.all });
     },
   });

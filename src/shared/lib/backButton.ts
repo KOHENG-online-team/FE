@@ -3,24 +3,17 @@ import { Capacitor } from "@capacitor/core";
 import { App } from "@capacitor/app";
 import { ROUTES } from "./routes";
 
-/**
- * 네이티브 앱 뒤로가기 처리.
- * - 안드로이드: 하드웨어 뒤로가기 버튼. 리스너를 등록하지 않으면 안드로이드 기본 동작으로 앱이 바로 종료됨
- * - iOS: 뒤로가기 버튼이 없고 Capacitor가 WebView 스와이프 제스처를 꺼 두므로,
- *   화면 왼쪽 끝에서 오른쪽으로 쓸어 넘기는 동작을 직접 감지
- *   (네이티브 제스처를 켜면 최상위 화면에서 로그인/온보딩으로 돌아가는 걸 막을 수 없어서 웹에서 처리)
- * - 웹은 브라우저가 처리하므로 아무것도 하지 않음
- */
+// 안드로이드는 리스너가 없으면 뒤로가기에 앱이 바로 종료됨.
+// iOS는 네이티브 스와이프 제스처를 켜면 최상위 화면에서 로그인/온보딩으로 돌아가는 걸 못 막아서 스와이프를 직접 감지
 
-/** 더 돌아갈 화면이 없는 최상위 화면 - 여기서는 이전 기록이 있어도 뒤로 가지 않음 */
+/** 이전 기록이 있어도 뒤로 가지 않는 최상위 화면 */
 const ROOT_PATHS = [ROUTES.home, ROUTES.onboarding(1)];
 
 /** 이 시간 안에 한 번 더 누르면 종료 (안내 토스트 노출 시간과 같게 맞춤) */
 export const EXIT_CONFIRM_INTERVAL = 2000;
 
-/** iOS 스와이프: 왼쪽 끝 이 폭 안에서 시작한 터치만 뒤로가기로 인식 (가로 스크롤 영역과 겹치지 않게 좁게) */
+/** 가로 스크롤 영역과 겹치지 않게 좁게 잡음 */
 const SWIPE_EDGE_WIDTH = 24;
-/** iOS 스와이프: 이만큼 이상 오른쪽으로 끌어야 뒤로가기 */
 const SWIPE_MIN_DISTANCE = 80;
 
 let lastBackPressedAt = 0;
@@ -102,7 +95,6 @@ function initIosSwipeBack(): void {
   );
 }
 
-/** 앱 시작 시 한 번 호출 */
 export function initBackButton(): void {
   const platform = Capacitor.getPlatform();
   if (platform === "android") initAndroidBackButton();

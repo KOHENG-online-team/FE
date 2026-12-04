@@ -7,7 +7,6 @@ import { countryKeys } from "../queryKeys";
 const sortByName = (countries: Country[]) =>
   [...countries].sort((a, b) => a.name.localeCompare(b.name, "en"));
 
-/** 국가 목록 */
 export function useCountries() {
   return useQuery({
     queryKey: countryKeys.all,

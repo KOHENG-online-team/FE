@@ -48,7 +48,7 @@ export interface RequestOptions {
   method?: "GET" | "POST" | "PATCH" | "PUT" | "DELETE";
   body?: unknown;
   query?: Record<string, string | number | boolean | undefined>;
-  /** 요청에 accessToken을 붙일지 여부. 기본값 true. */
+  /** 기본값 true */
   auth?: boolean;
   headers?: Record<string, string>;
   signal?: AbortSignal;

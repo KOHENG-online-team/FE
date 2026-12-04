@@ -6,7 +6,6 @@ interface ConnectionErrorProps {
 }
 
 // TODO: 정식 디자인이 나오면 교체 (현재는 임시 화면)
-/** 네트워크 오류로 필요한 정보를 불러오지 못했을 때 보여주는 화면 */
 function ConnectionError({ onRetry }: ConnectionErrorProps) {
   const { t } = useTranslation();
 

@@ -1,10 +1,6 @@
 import { useEffect } from "react";
 
-/**
- * 토스트 위치
- * - bottom: 화면 하단 (기본)
- * - above-action-bar: 하단 고정 버튼(높이 3rem) 바로 위 - 버튼을 가리지 않아야 하는 화면에서 사용
- */
+// above-action-bar: 하단 고정 버튼(높이 3rem) 바로 위
 export type ToastPlacement = "bottom" | "above-action-bar";
 
 const PLACEMENT_CLASS: Record<ToastPlacement, string> = {
@@ -17,7 +13,6 @@ interface ToastProps {
   message: string;
   onDone?: () => void;
   duration?: number;
-  /** 긴 에러 메시지 등을 여러 줄로 자동 줄바꿈해서 보여줄 때 사용 */
   multiline?: boolean;
   placement?: ToastPlacement;
 }

@@ -5,7 +5,7 @@ import { getMyApplications } from "../api";
 import { applicationKeys } from "../queryKeys";
 import { toStatusByMeetupId } from "../applicationStatus";
 
-/** 내 신청 상태. 신청 이력이 없거나 취소했으면 null */
+// 신청 이력이 없거나 취소했으면 null
 export function useApplicationStatus(
   meetupId: string,
 ): ApplicationStatus | null {

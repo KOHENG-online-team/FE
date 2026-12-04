@@ -19,7 +19,6 @@ const isMeQuery = (query: Query) =>
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient();
-  // 토큰이 있을 때만 내 정보를 조회
   const [hasToken, setHasToken] = useState(() => Boolean(getAccessToken()));
 
   const meQuery = useQuery({

@@ -34,7 +34,6 @@ function Home() {
     year,
     selectedMonth,
   );
-  // 선택한 달(이번 달 이후)의 모임 목록. null이면 아직 조회 전
   const { data: monthMeetups = null } = useMeetups(
     getMonthQuery(year, selectedMonth),
     // 지난 달은 모임 목록 대신 요약만 보여줘서 조회하지 않음
@@ -69,7 +68,6 @@ function Home() {
         onOpenMyPage={() => navigate(ROUTES.mypage)}
       />
 
-      {/* 컨텐츠: 이번 달 요약/카드 또는 빈 상태 */}
       <div
         className="absolute inset-x-4 top-47.5 bottom-0 pt-5 pb-8 flex flex-col gap-9 items-start overflow-y-auto overflow-x-clip scrollbar-hide"
         style={{
