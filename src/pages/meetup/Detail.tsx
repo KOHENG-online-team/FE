@@ -139,7 +139,7 @@ function Detail({ meetup, onBack }: DetailProps) {
       </div>
 
       <div className="absolute inset-x-0 bottom-0 min-h-26.5 bg-white/60 backdrop-blur-sm flex flex-col justify-end items-center pt-5 pb-[max(3rem,calc(env(safe-area-inset-bottom)+1rem))] px-4">
-        <div className="flex gap-2 items-center w-full">
+        <div className="flex gap-2 items-center justify-center w-full">
           <button
             type="button"
             onClick={isClosed ? undefined : handleShare}
