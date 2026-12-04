@@ -14,7 +14,7 @@ function getPhotoUploadErrorKey(error: ApiError) {
   return "common.uploadFailed" as const;
 }
 
-// 편집 메뉴의 배경이 화면 전체를 덮도록 Fragment로 페이지 바로 아래에 그림
+// 편집 메뉴의 배경이 화면 전체를 덮도록 Fragment로 페이지 바로 아래에 그림 (메뉴는 z-10으로 하단 버튼보다 위)
 function ProfileSection() {
   const { t } = useTranslation();
   const { showToast } = useToast();

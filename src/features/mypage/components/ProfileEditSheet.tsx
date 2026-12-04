@@ -29,7 +29,7 @@ function ProfileEditSheet({ currentName, onUploadPhoto, onClose }: ProfileEditSh
   };
 
   return (
-    <>
+    <div className="absolute inset-0 z-10">
       <button
         type="button"
         aria-label={t("common.close")}
@@ -76,7 +76,7 @@ function ProfileEditSheet({ currentName, onUploadPhoto, onClose }: ProfileEditSh
           },
         ]}
       />
-    </>
+    </div>
   );
 }
 

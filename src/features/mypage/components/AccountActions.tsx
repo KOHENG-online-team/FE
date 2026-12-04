@@ -60,7 +60,7 @@ function AccountActions() {
       </div>
 
       {showLogoutConfirm && (
-        <>
+        <div className="absolute inset-0 z-10">
           <button
             type="button"
             aria-label={t("common.close")}
@@ -82,11 +82,11 @@ function AccountActions() {
               },
             ]}
           />
-        </>
+        </div>
       )}
 
       {showWithdrawConfirm && (
-        <>
+        <div className="absolute inset-0 z-10">
           <button
             type="button"
             aria-label={t("common.close")}
@@ -109,7 +109,7 @@ function AccountActions() {
               },
             ]}
           />
-        </>
+        </div>
       )}
     </>
   );
