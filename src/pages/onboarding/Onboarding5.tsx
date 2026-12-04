@@ -1,14 +1,11 @@
-import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
+import { useAutoNext, type OnboardingStepProps } from "../../features/onboarding";
 import karaokeImg from "../../assets/imgs/onboarding/onboarding-karaoke.png";
 
-function Onboarding5({ onNext }: { onNext: () => void }) {
+function Onboarding5({ onNext }: Pick<OnboardingStepProps, "onNext">) {
   const { t } = useTranslation();
-  useEffect(() => {
-    // 사진 등장(1.6초) 뒤 오래 멈춰 있지 않게 짧게 잡음
-    const timer = setTimeout(onNext, 2800);
-    return () => clearTimeout(timer);
-  }, [onNext]);
+  // 사진 등장(1.6초) 뒤 오래 멈춰 있지 않게 짧게 잡음
+  useAutoNext(onNext, 2800);
   return (
     <>
       <div className="text5-prev absolute top-[34%] left-1/2 -translate-x-1/2 whitespace-nowrap text-center">
