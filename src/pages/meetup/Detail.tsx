@@ -11,6 +11,7 @@ import { useAuth } from "../../shared/hooks/useAuth";
 import { useToast } from "../../shared/hooks/useToast";
 import { ApiError } from "../../shared/api";
 import { copyText } from "../../shared/lib/clipboard";
+import GlassSurface from "../../shared/components/GlassSurface";
 
 interface DetailProps {
   meetup: Meetup;
@@ -95,9 +96,7 @@ function Detail({ meetup, onBack }: DetailProps) {
                 "4px 8px 20px rgba(0,0,0,0.1), 0px 0px 40px rgba(0,0,0,0.1), 0px 0px 60px rgba(0,0,0,0.05)",
             }}
           >
-            <div className="absolute inset-0 bg-white/65" />
-            <div className="absolute inset-0 bg-[#dddddd] mix-blend-color-burn" />
-            <div className="absolute inset-0 bg-[#f7f7f7] mix-blend-darken" />
+            <GlassSurface variant="secondary" />
             <img src={chevronLeft} alt={t("common.back")} className="relative size-8" />
           </button>
 
@@ -147,9 +146,7 @@ function Detail({ meetup, onBack }: DetailProps) {
             className="relative flex-[8.5_1_0%] min-w-0 max-w-[8.5rem] h-[3rem] flex items-center justify-center gap-1 px-5 py-1.5 rounded-full overflow-hidden backdrop-blur-[20px] backdrop-saturate-180 text-body font-medium"
             style={{ boxShadow: "0px 8px 40px 0px rgba(0,0,0,0.12)" }}
           >
-            <div className="absolute inset-0 bg-white/65" />
-            <div className="absolute inset-0 bg-[#dddddd] mix-blend-color-burn" />
-            <div className="absolute inset-0 bg-[#f7f7f7] mix-blend-darken" />
+            <GlassSurface variant="secondary" />
             <span
               className={`relative text-body leading-none font-medium not-italic text-center text-[#1a1a1a] mix-blend-plus-darker ${isClosed ? "opacity-40" : ""}`}
             >
@@ -163,11 +160,7 @@ function Detail({ meetup, onBack }: DetailProps) {
             className="relative isolate flex-[13.5_1_0%] min-w-0 max-w-[13.5rem] h-[3rem] flex items-center justify-center gap-1 px-4 py-1.5 rounded-[62.5rem] overflow-hidden backdrop-blur-[20px] backdrop-saturate-180 text-body font-medium"
             style={{ boxShadow: "0px 8px 40px 0px rgba(0,0,0,0.12)" }}
           >
-            <div className="absolute inset-0 bg-white/75" />
-            <div className="absolute inset-0 bg-white mix-blend-saturation" />
-            <div className="absolute inset-0 bg-white mix-blend-plus-lighter" />
-            <div className="absolute inset-0 bg-[#999999] mix-blend-overlay" />
-            <div className="absolute inset-0 bg-[#0091ff] mix-blend-plus-darker" />
+            <GlassSurface variant="primary" />
             <span
               className={`relative leading-none text-white ${applyDisabled ? "opacity-60" : ""}`}
             >

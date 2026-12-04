@@ -29,6 +29,7 @@ Figma가 정본이다. 코드 토큰은 `src/index.css`의 `@theme`에 정의하
 | `BackButton`        | 뒤로가기 버튼              |
 | `CircleGlassButton` | 원형 글래스 버튼           |
 | `GlassButton`       | 글래스 버튼                |
+| `GlassSurface`      | 글래스 효과 배경 레이어 (`primary` 파란 유리, `secondary` 밝은 유리). 색이 확정되면 여기만 수정 |
 | `CountryFlag`       | 국기 표시                  |
 | `Toast`, `ToastProvider` | 토스트 메시지         |
 | `HomeBackground`    | 홈·커뮤니티 공통 배경      |
