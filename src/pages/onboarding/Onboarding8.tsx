@@ -7,12 +7,8 @@ import type { StudentVerificationStatus } from "../../shared/api/types";
 import type { SocialLoginResult } from "../../shared/api/auth";
 import { ROUTES } from "../../shared/lib/routes";
 
-/**
- * 로그인 직후 학교 인증 상태로 이동할 화면을 정함.
- * nextStep은 프로필 미완성이면 인증을 이미 제출했어도 "PROFILE"을 주는데, 앱에는
- * 프로필 입력 화면이 없어 /verify로 보내면 재제출이 409로 막혀 갇히게 됨.
- * 승인대기여도 홈 진입은 가능하므로(모임 신청/커뮤니티만 제한) 제출 이력이 있으면 홈으로 보냄.
- */
+// nextStep만 보면 프로필 미완성일 때 인증을 이미 제출했어도 /verify로 가서 재제출(409)에 막힘.
+// 승인 대기여도 홈은 쓸 수 있으므로 제출 이력이 있으면 홈으로 보냄
 function routeForVerificationStatus(status: StudentVerificationStatus): string {
   switch (status) {
     case "PENDING":
@@ -38,7 +34,7 @@ function Onboarding8() {
     setTimeout(() => setShowLogin(true), 400);
   };
 
-  // "돌아가기": 버튼 시트가 내려간 뒤 온보딩 처음(1단계)부터 다시 보여줌
+  // "돌아가기"는 온보딩 1단계부터 다시 보여줌
   const handleRestart = () => {
     setExiting(true);
     setTimeout(() => navigate(ROUTES.onboarding(1)), 400);

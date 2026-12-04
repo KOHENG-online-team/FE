@@ -3,7 +3,7 @@ import ConnectionError from "../shared/components/ConnectionError";
 import { useAuth } from "../shared/hooks/useAuth";
 import { ROUTES } from "../shared/lib/routes";
 
-/** 보호 화면 가드. 로그인만 검사하고 학교 인증 상태는 보지 않음 (미인증도 열람 가능) */
+// 학교 인증 상태는 보지 않음 (미인증도 열람 가능)
 function RequireAuth() {
   const { isAuthenticated, isLoading, isConnectionError, refreshUser } =
     useAuth();

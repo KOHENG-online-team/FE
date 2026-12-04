@@ -76,7 +76,6 @@ function MeetupInfoCards({ detail }: MeetupInfoCardsProps) {
         <p className="text-label-1 font-medium text-white text-center">
           {detail.location.name}
         </p>
-        {/* 상세 주소와 찾아오는 길 안내는 한 묶음으로 붙여서 표시 */}
         {(detail.location.address || detail.location.guide.length > 0) && (
           <div className="text-center">
             {detail.location.address && (
@@ -91,20 +90,11 @@ function MeetupInfoCards({ detail }: MeetupInfoCardsProps) {
             ))}
           </div>
         )}
-        {/* 외부 지도 앱/웹으로 열기 - Capacitor가 외부 링크는 웹뷰 밖(지도 앱 또는 브라우저)으로 넘김 */}
+        {/* Capacitor가 외부 링크를 웹뷰 밖(지도 앱 또는 브라우저)으로 넘김 */}
         <div className="flex gap-2 w-full">
           <MapLinkButton href={detail.location.googleMapUrl} label={t("meetup.viewGoogleMap")} />
           <MapLinkButton href={detail.location.naverMapUrl} label={t("meetup.viewNaverMap")} />
         </div>
-        {/* TODO: 지도 이미지 - 실제 지도 연동 전까지 보류
-        <div className="aspect-336/200 relative rounded-xl w-full overflow-hidden">
-          <img
-            src={detail.mapImage}
-            alt=""
-            className="absolute inset-0 size-full object-cover"
-          />
-        </div>
-        */}
       </InfoCard>
     </div>
   );

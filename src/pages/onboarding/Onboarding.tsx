@@ -13,10 +13,9 @@ function Onboarding({
   const [exiting, setExiting] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
 
-  // 화면을 벗어난 뒤 남은 타이머가 실행되지 않도록 정리
   useEffect(() => () => clearTimeout(timerRef.current), []);
 
-  // 버튼 시트가 내려가는 0.4초 뒤에 이동 (다음 단계 또는 로그인 화면)
+  // 버튼 시트가 내려가는 0.4초 뒤에 이동
   const exitThen = (action: () => void) => {
     setExiting(true);
     clearTimeout(timerRef.current);

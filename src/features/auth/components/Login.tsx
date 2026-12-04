@@ -15,7 +15,6 @@ import {
   saveTermsAgreement,
 } from "../terms";
 
-/** 사용자가 소셜 로그인 창을 직접 닫거나 취소한 경우 에러 토스트를 띄우지 않기 위한 판별. */
 function isUserCancelled(error: unknown): boolean {
   return (
     error instanceof Error &&
@@ -24,7 +23,6 @@ function isUserCancelled(error: unknown): boolean {
   );
 }
 
-/** 로그인 실패 토스트 문구. 상세 원인은 콘솔 로그로만 남김 */
 function getLoginErrorMessage(
   error: unknown,
   provider: "google" | "apple",
@@ -61,8 +59,7 @@ function Login({
   ];
   const { loginWithGoogle, loginWithApple } = useAuth();
   const { showToast } = useToast();
-  // 로그인 진행 중 버튼 연타로 handleGoogleLogin/handleAppleLogin이
-  // 중복 실행되는 것을 막기 위한 가드
+  // 버튼 연타로 로그인이 중복 실행되지 않게 막음
   const [pendingProvider, setPendingProvider] = useState<
     "google" | "apple" | null
   >(null);
@@ -86,7 +83,6 @@ function Login({
       saveTermsAgreement();
       onGoogleLogin?.(authResult);
     } catch (error) {
-      // 사용자가 직접 취소한 경우는 조용히 종료
       if (isUserCancelled(error)) return;
       console.error("[Login] 구글 로그인 실패", error);
       showToast(getLoginErrorMessage(error, "google"));
@@ -143,7 +139,6 @@ function Login({
       </div>
 
       <div className="relative flex w-full flex-col items-start gap-2.5">
-        {/* 약관 동의 (필수) - 체크 전에는 로그인 버튼 비활성화 */}
         <div className="flex w-full items-center gap-2 pb-1">
           <button
             type="button"

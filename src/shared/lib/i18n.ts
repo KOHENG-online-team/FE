@@ -7,11 +7,8 @@ import ko from "../../locales/ko.json";
 import en from "../../locales/en.json";
 import zh from "../../locales/zh.json";
 
-/**
- * 앱 언어는 시작 시 폰 언어로 한 번 정하고 실행 중에는 바꾸지 않는다.
- * 그래서 컴포넌트 밖(데이터 변환 함수 등)에서도 i18n.t를 바로 써도 된다.
- * TODO: 백엔드 연동 시 서버 selectedLanguage와 동기화
- */
+// 언어는 시작 시 한 번 정하고 바꾸지 않으므로 컴포넌트 밖에서도 i18n.t를 바로 써도 됨
+// TODO: 서버 selectedLanguage와 동기화
 
 const SUPPORTED_LANGUAGES: readonly AppLanguage[] = ["ko", "en", "zh"];
 const FALLBACK_LANGUAGE: AppLanguage = "en";
@@ -54,7 +51,6 @@ async function detectDeviceLanguage(): Promise<string> {
   return navigator.language;
 }
 
-/** 앱 시작 시 렌더 전에 한 번 호출 */
 export async function initI18n(): Promise<void> {
   const language = toAppLanguage(await detectDeviceLanguage());
   document.documentElement.lang = INTL_LOCALE[language];
@@ -68,7 +64,6 @@ export async function initI18n(): Promise<void> {
   });
 }
 
-/** Intl API에 넘길 현재 로케일 */
 export function getIntlLocale(): string {
   return INTL_LOCALE[toAppLanguage(i18n.language)];
 }

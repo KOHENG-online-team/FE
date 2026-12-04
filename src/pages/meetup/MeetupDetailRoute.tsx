@@ -1,5 +1,4 @@
 import { Navigate, useNavigate, useParams } from "react-router-dom";
-// import { meetups } from "../../features/meetup/meetupData"; // 더미 데이터 - 이제 id로 API 단건 조회
 import { useMeetup } from "../../features/meetup";
 import Detail from "./Detail";
 import { ROUTES } from "../../shared/lib/routes";

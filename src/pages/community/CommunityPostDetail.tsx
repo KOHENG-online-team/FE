@@ -10,10 +10,8 @@ import CountryFlag from "../../shared/components/CountryFlag";
 import { useToast } from "../../shared/hooks/useToast";
 import { useAuth } from "../../shared/hooks/useAuth";
 import moreIcon from "../../assets/imgs/community/more.svg";
-// import heartIcon from "../../assets/imgs/community/heart.svg"; // 댓글 좋아요 숨김 처리로 미사용
 import commentIcon from "../../assets/imgs/community/comment.svg";
 import sendIcon from "../../assets/imgs/community/send.svg";
-// import { communityPosts } from "../../features/community/communityData"; // 더미 데이터 - 이제 id로 API 단건 조회
 import type { CommunityPost } from "../../features/community/communityData";
 import { useCommunityPost } from "../../features/community/hooks/useCommunityPost";
 import { useCreateComment } from "../../features/community/hooks/useCreateComment";
@@ -73,7 +71,6 @@ function CommunityPostDetail() {
   const isOwnPost = !!user && user.id === post?.authorId;
   const commentInputRef = useRef<HTMLTextAreaElement>(null);
 
-  // 입력 내용에 맞춰 댓글 입력칸 높이 조절 (최대 높이는 max-h로 제한)
   useLayoutEffect(() => {
     const el = commentInputRef.current;
     if (!el) return;
@@ -352,14 +349,7 @@ function CommunityPostDetail() {
                       {comment.body}
                     </p>
                   </div>
-                  {/* TODO: 댓글 좋아요 API 연동 - 백엔드에 댓글 좋아요 엔드포인트/likeCount 필드가 없어 숨김 처리. API 생기면 주석 해제
-                  <div className="flex gap-1 items-center">
-                    <img src={heartIcon} alt="" className="size-5" />
-                    <p className="text-label-1 font-medium text-gray-60">
-                      {comment.likes}
-                    </p>
-                  </div>
-                  */}
+                  {/* TODO: 백엔드에 댓글 좋아요 API가 생기면 좋아요 버튼 추가 */}
                 </div>
               ))}
             </div>
@@ -368,7 +358,7 @@ function CommunityPostDetail() {
       </div>
 
       <div className="absolute inset-x-0 bottom-0 min-h-26.5 bg-white/60 backdrop-blur flex flex-col justify-end items-center pt-5 pb-[max(3rem,calc(env(safe-area-inset-bottom)+1rem))] px-4">
-        {/* Figma 댓글 입력창 (node 40000267:2125). 왼쪽 + 버튼은 다음 버전 기능이라 제외 */}
+        {/* 디자인의 왼쪽 + 버튼은 다음 버전 기능이라 제외 */}
         <div
           className="relative flex items-end gap-1 w-full min-h-12 px-5 py-1.5 rounded-[1.5rem] overflow-hidden text-left"
           style={{ boxShadow: "0px 8px 40px 0px rgba(0,0,0,0.12)" }}
@@ -376,7 +366,6 @@ function CommunityPostDetail() {
           <div className="absolute inset-0 bg-white/65" />
           <div className="absolute inset-0 bg-[#dddddd] mix-blend-color-burn" />
           <div className="absolute inset-0 bg-[#f7f7f7] mix-blend-darken" />
-          {/* 엔터는 줄바꿈, 최대 5줄까지 높이가 늘어나고 이후엔 내부 스크롤(스크롤바 숨김) */}
           <textarea
             id="comment-input"
             ref={commentInputRef}

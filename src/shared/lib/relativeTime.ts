@@ -5,10 +5,7 @@ const MINUTE = 60 * 1000;
 const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
 
-/**
- * 유튜브 방식 상대시간 ("방금 전", "5분 전", "3주 전", "2년 전" 등)
- * 각 단위는 내림으로 계산한다.
- */
+// 각 단위는 내림으로 계산 (유튜브 방식)
 export function formatRelativeTime(
   iso: string,
   now: Date = new Date(),

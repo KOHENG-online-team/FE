@@ -6,7 +6,6 @@ import {
   useApplyToMeetup,
   type Meetup,
 } from "../../features/meetup";
-// import { Login } from "../../features/auth"; // 참가 신청 시 로그인 유도가 다시 필요해지면 복구
 import chevronLeft from "../../assets/imgs/home/chevron-left.svg";
 import { useAuth } from "../../shared/hooks/useAuth";
 import { useToast } from "../../shared/hooks/useToast";
@@ -21,9 +20,6 @@ interface DetailProps {
 function Detail({ meetup, onBack }: DetailProps) {
   const { t } = useTranslation();
   const detail = meetup.detail;
-  // 참가 신청 시 로그인 오버레이를 띄우던 부분. 지금은 임시로 꺼둠 — 되돌리려면
-  // 아래 주석 처리된 useState/Login 관련 줄들과 "react"의 useState import를 복구할 것
-  // const [showLogin, setShowLogin] = useState(false);
   const { user } = useAuth();
   const { showToast: showGlobalToast } = useToast();
   // 이 화면의 토스트는 하단 버튼을 가리지 않도록 버튼 위에 띄움
@@ -38,7 +34,6 @@ function Detail({ meetup, onBack }: DetailProps) {
   const applyDisabled = isClosed || applied || isApplying;
 
   const handleApply = async () => {
-    // setShowLogin(true); // 참가 신청과 함께 로그인을 다시 유도하고 싶으면 주석 해제
     if (isApplying) return;
     try {
       // 입금자명 입력 모달 없이 계정 이름으로 자동 채움 (디자인 확정 전 임시)
@@ -140,11 +135,9 @@ function Detail({ meetup, onBack }: DetailProps) {
           </div>
         </div>
 
-        {/* 정보 카드 */}
         {detail && <MeetupInfoCards detail={detail} />}
       </div>
 
-      {/* 하단 액션 바 */}
       <div className="absolute inset-x-0 bottom-0 min-h-26.5 bg-white/60 backdrop-blur-sm flex flex-col justify-end items-center pt-5 pb-[max(3rem,calc(env(safe-area-inset-bottom)+1rem))] px-4">
         <div className="flex gap-2 items-center w-full">
           <button
@@ -178,8 +171,7 @@ function Detail({ meetup, onBack }: DetailProps) {
             <span
               className={`relative leading-none text-white ${applyDisabled ? "opacity-60" : ""}`}
             >
-              {/* 시작 시각이 지난 모임은 신청 이력과 상관없이 모집완료.
-                  정원 마감(시작 전)은 내 신청 이력이 있으면 입금 확인 대기중/참가 확정 등 상태를 보여줌 */}
+              {/* 시작 시각이 지나면 무조건 모집완료. 정원 마감은 내 신청 이력이 있으면 그 상태를 보여줌 */}
               {meetup.isPast
                 ? t("meetup.closed")
                 : status
@@ -194,7 +186,6 @@ function Detail({ meetup, onBack }: DetailProps) {
         </div>
       </div>
 
-      {/* {showLogin && <Login onBack={() => setShowLogin(false)} />} */}
     </div>
   );
 }

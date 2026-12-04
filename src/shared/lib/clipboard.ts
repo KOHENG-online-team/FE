@@ -1,8 +1,4 @@
-/**
- * 텍스트를 클립보드에 복사하고 성공 여부를 반환.
- * Clipboard API는 보안 컨텍스트에서만 동작해 iOS 웹뷰(capacitor:// 스킴) 등에서 막힐 수 있으므로,
- * 실패하면 숨긴 textarea + execCommand("copy") 방식으로 한 번 더 시도한다.
- */
+// Clipboard API가 iOS 웹뷰(capacitor:// 스킴)에서 막힐 수 있어 실패하면 execCommand("copy")로 재시도
 export async function copyText(text: string): Promise<boolean> {
   try {
     if (navigator.clipboard?.writeText) {

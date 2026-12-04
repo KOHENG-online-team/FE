@@ -7,7 +7,6 @@ import { mapApiPostToUi } from "../communityData";
 const toUiPosts = (res: PaginatedResult<CommunityPost>) =>
   res.items.map(mapApiPostToUi);
 
-/** 게시글 목록 */
 export function useCommunityPosts() {
   return useQuery({
     queryKey: communityKeys.posts,

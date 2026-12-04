@@ -12,7 +12,7 @@ interface ActionSheetProps {
   buttons: ActionSheetButton[];
   exiting?: boolean;
   animationDelay?: string;
-  /** 온보딩처럼 지연 등장/퇴장 애니메이션 없이, 클릭 즉시 뜨고 즉시 닫히게 할 때 사용 */
+  /** 등장/퇴장 애니메이션 없이 즉시 열고 닫음 (온보딩용) */
   instant?: boolean;
 }
 

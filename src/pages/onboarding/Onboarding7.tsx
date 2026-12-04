@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 function Onboarding7({ onNext }: { onNext: () => void }) {
   const { t } = useTranslation();
   useEffect(() => {
-    // 온보딩이 길다는 피드백으로 5.5초 → 3초로 단축
+    // 온보딩이 길다는 피드백으로 짧게 잡음
     const timer = setTimeout(onNext, 3000);
     return () => clearTimeout(timer);
   }, [onNext]);

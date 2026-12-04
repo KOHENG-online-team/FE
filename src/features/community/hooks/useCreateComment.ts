@@ -7,7 +7,6 @@ import {
 } from "../api";
 import { communityKeys } from "../queryKeys";
 
-/** 댓글 작성 */
 export function useCreateComment(postId: string) {
   const queryClient = useQueryClient();
   const { user } = useAuth();

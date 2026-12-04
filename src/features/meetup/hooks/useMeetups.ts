@@ -7,7 +7,6 @@ import type { PaginatedResult } from "../../../shared/api";
 const toCards = (res: PaginatedResult<Meetup>) =>
   res.items.map(mapApiMeetupToCard);
 
-/** 모임 목록 (화면용 카드 데이터) */
 export function useMeetups(
   query: MeetupListQuery,
   options: { enabled?: boolean } = {},

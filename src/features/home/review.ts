@@ -7,11 +7,10 @@ export interface ExperienceReview {
   id: "linh" | "emily" | "maria" | "yui" | "priya" | "wei";
   name: string;
   avatar: string;
-  /** 국기 표시용 ISO 국가 코드 - 이름에 맞춰 흔한 이름의 국가로 지정 */
   nationalityCode: string;
 }
 
-// 랜덤 리뷰는 API 연동 없이 mockData를 계속 랜덤으로 보이게함.
+// 리뷰 API가 없어 고정 데이터에서 랜덤으로 보여줌
 export const experienceReviews: ExperienceReview[] = [
   { id: "linh", name: "Linh Nguyen", avatar: defaultProfileImg, nationalityCode: "VN" },
   { id: "emily", name: "Emily Carter", avatar: profileImg, nationalityCode: "US" },

@@ -5,7 +5,7 @@ import boardgameImg from "../../assets/imgs/onboarding/onboarding-boardgame.png"
 function Onboarding4({ onNext }: { onNext: () => void }) {
   const { t } = useTranslation();
   useEffect(() => {
-    // 컨페티 삭제 후 사진 등장(6.3초) 뒤 멈춰 있는 시간이 길어 9.3초 → 7.5초로 단축
+    // 사진 등장(6.3초) 뒤 오래 멈춰 있지 않게 짧게 잡음
     const timer = setTimeout(onNext, 7500);
     return () => clearTimeout(timer);
   }, [onNext]);

@@ -2,7 +2,6 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { deleteCommunityPost } from "../api";
 import { communityKeys } from "../queryKeys";
 
-/** 게시글 삭제 */
 export function useDeletePost() {
   const queryClient = useQueryClient();
   return useMutation({

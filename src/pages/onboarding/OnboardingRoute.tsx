@@ -21,7 +21,6 @@ const loadOnboarding7 = () => import("./Onboarding7");
 const loadOnboarding8 = () => import("./Onboarding8");
 const loadHome = () => import("../home/Home");
 
-/** 각 온보딩 단계가 받는 콜백. 필요한 단계만 골라서 사용 */
 interface OnboardingStepProps {
   onNext: () => void;
   onSkip: () => void;
@@ -58,8 +57,7 @@ function OnboardingRoute() {
   const isValidStep =
     Number.isInteger(step) && step >= 1 && step <= TOTAL_ONBOARDING_STEPS;
   const videoRef = useRef<HTMLVideoElement>(null);
-  // 배경에는 poster 이미지를 항상 깔고, 비디오는 실제로 재생이 시작('playing')된 뒤에만 보여줌
-  // (저전력 모드 등으로 자동재생이 막히면 비디오는 계속 숨겨진 채 poster만 보임)
+  // 비디오는 재생이 시작('playing')된 뒤에만 보여줌. 저전력 모드 등으로 자동재생이 막히면 poster만 보임
   const [videoPlaying, setVideoPlaying] = useState(false);
 
   useEffect(() => {
@@ -69,11 +67,8 @@ function OnboardingRoute() {
     preload?.();
   }, [step, isValidStep]);
 
-  // iOS 프로덕션 빌드에서는 이 영상이 capacitor:// 로컬 스킴으로 서빙되는데,
-  // WKWebView가 이 스킴의 <video src> 스트리밍(Range 요청)을 제대로 처리 못 해
-  // 자동재생/인라인재생이 깨지는 알려진 버그가 있음
-  // (https://github.com/ionic-team/capacitor/issues/6790, #7258).
-  // fetch()로 영상을 통째로 받아 Blob URL로 바꿔서 우회.
+  // iOS WKWebView가 capacitor:// 스킴의 영상 Range 요청을 처리 못 해 자동재생이 깨지는 버그 우회
+  // (https://github.com/ionic-team/capacitor/issues/6790, #7258). 영상을 통째로 받아 Blob URL로 재생
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
@@ -88,7 +83,6 @@ function OnboardingRoute() {
         objectUrl = URL.createObjectURL(blob);
         video.src = objectUrl;
         video.muted = true;
-        // 재생이 막혀도 비디오는 opacity 0 상태로 남아 있으므로 별도 처리 없이 poster만 보임
         video.play()?.catch((error) => {
           console.error("[OnboardingRoute] 배경 비디오 자동재생 실패", error);
         });
@@ -116,8 +110,7 @@ function OnboardingRoute() {
     });
   };
 
-  // 온보딩이 길다는 피드백으로 추가 ("바로 로그인하기" 버튼).
-  // 마지막 단계의 로그인 화면을 바로 열도록 state를 넘김
+  // "바로 로그인하기": 마지막 단계의 로그인 화면을 바로 열도록 state를 넘김
   const skipToLogin = () => {
     startTransition(() => {
       navigate(ROUTES.onboarding(TOTAL_ONBOARDING_STEPS), {

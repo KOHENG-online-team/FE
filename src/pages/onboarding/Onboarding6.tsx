@@ -5,7 +5,7 @@ import partyImg from "../../assets/imgs/onboarding/onboarding-party.png";
 function Onboarding6({ onNext }: { onNext: () => void }) {
   const { t } = useTranslation();
   useEffect(() => {
-    // 컨페티 삭제 후 사진 등장(1.6초) 뒤 멈춰 있는 시간이 길어 4초 → 2.8초로 단축
+    // 사진 등장(1.6초) 뒤 오래 멈춰 있지 않게 짧게 잡음
     const timer = setTimeout(onNext, 2800);
     return () => clearTimeout(timer);
   }, [onNext]);

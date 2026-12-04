@@ -15,7 +15,6 @@ function EmptyMonthState({ month, onJoinCurrentMonth }: EmptyMonthStateProps) {
 
   return (
     <div className="flex flex-col gap-10 items-center w-full">
-      {/* 다른 사람들 경험 카드 */}
       <div className="flex flex-col gap-3.25 items-start w-full pt-5 pb-7 px-5 rounded-4xl bg-white/60 backdrop-blur-[20px] backdrop-saturate-180 border border-white/40 shadow-[0px_8px_40px_0px_rgba(0,0,0,0.08)]">
         <p className="text-body font-bold text-gray-80">
           {t("home.othersExperience")}
@@ -44,7 +43,6 @@ function EmptyMonthState({ month, onJoinCurrentMonth }: EmptyMonthStateProps) {
         </div>
       </div>
 
-      {/* 참여한 모임 없음 안내 */}
       <div className="flex flex-col gap-4 items-center w-full">
         <div className="flex flex-col gap-1 items-center text-center w-full text-body">
           <p className="font-medium text-gray-80 w-full">
