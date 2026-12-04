@@ -166,6 +166,8 @@
     "withdrawFailed": "Couldn't delete your account.",
     "uploadPhoto": "Upload photo",
     "changeNickname": "Change nickname",
+    "resetPhoto": "Use default image",
+    "resetPhotoFailed": "Couldn't change to the default image.",
     "nicknamePlaceholder": "Enter a nickname",
     "nicknameFailed": "Couldn't change your nickname.",
     "photoFormat": "Only JPEG, PNG, or WebP images can be uploaded.",

@@ -166,6 +166,8 @@
     "withdrawFailed": "注销失败。",
     "uploadPhoto": "上传照片",
     "changeNickname": "修改昵称",
+    "resetPhoto": "使用默认头像",
+    "resetPhotoFailed": "无法更改为默认头像。",
     "nicknamePlaceholder": "请输入昵称",
     "nicknameFailed": "修改昵称失败。",
     "photoFormat": "仅支持上传 JPEG、PNG、WebP 格式的图片。",

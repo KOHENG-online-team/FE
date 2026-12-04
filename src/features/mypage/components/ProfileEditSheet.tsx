@@ -6,11 +6,19 @@ import { useUpdateProfile } from "../hooks/useUpdateProfile";
 
 interface ProfileEditSheetProps {
   currentName: string | null | undefined;
+  hasPhoto: boolean;
   onUploadPhoto: () => void;
+  onResetPhoto: () => void;
   onClose: () => void;
 }
 
-function ProfileEditSheet({ currentName, onUploadPhoto, onClose }: ProfileEditSheetProps) {
+function ProfileEditSheet({
+  currentName,
+  hasPhoto,
+  onUploadPhoto,
+  onResetPhoto,
+  onClose,
+}: ProfileEditSheetProps) {
   const { t } = useTranslation();
   const { showToast } = useToast();
   const updateProfile = useUpdateProfile();
@@ -44,6 +52,15 @@ function ProfileEditSheet({ currentName, onUploadPhoto, onClose }: ProfileEditSh
             variant: "default",
             onClick: onUploadPhoto,
           },
+          ...(hasPhoto
+            ? [
+                {
+                  label: t("mypage.resetPhoto"),
+                  variant: "default" as const,
+                  onClick: onResetPhoto,
+                },
+              ]
+            : []),
           editingNickname
             ? {
                 label: t("mypage.changeNickname"),

@@ -6,6 +6,7 @@ import { useToast } from "../../../shared/hooks/useToast";
 import { ApiError } from "../../../shared/api";
 import defaultProfileImg from "../../../assets/imgs/common/default-profile.svg";
 import { useUploadProfileImage } from "../hooks/useUploadProfileImage";
+import { useDeleteProfileImage } from "../hooks/useDeleteProfileImage";
 import ProfileEditSheet from "./ProfileEditSheet";
 
 function getPhotoUploadErrorKey(error: ApiError) {
@@ -20,6 +21,7 @@ function ProfileSection() {
   const { showToast } = useToast();
   const { user } = useAuth();
   const uploadProfileImage = useUploadProfileImage();
+  const deleteProfileImage = useDeleteProfileImage();
   const [showEditSheet, setShowEditSheet] = useState(false);
   const [previewPhoto, setPreviewPhoto] = useState<string | null>(null);
   const photoInputRef = useRef<HTMLInputElement>(null);
@@ -27,6 +29,15 @@ function ProfileSection() {
   const handleUploadPhoto = () => {
     setShowEditSheet(false);
     photoInputRef.current?.click();
+  };
+
+  const handleResetPhoto = async () => {
+    setShowEditSheet(false);
+    try {
+      await deleteProfileImage.mutateAsync();
+    } catch {
+      showToast(t("mypage.resetPhotoFailed"));
+    }
   };
 
   const handlePhotoChange = async (e: ChangeEvent<HTMLInputElement>) => {
@@ -89,7 +100,9 @@ function ProfileSection() {
       {showEditSheet && (
         <ProfileEditSheet
           currentName={user?.name}
+          hasPhoto={!!user?.profileImageUrl}
           onUploadPhoto={handleUploadPhoto}
+          onResetPhoto={handleResetPhoto}
           onClose={() => setShowEditSheet(false)}
         />
       )}
