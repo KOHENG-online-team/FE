@@ -10,43 +10,23 @@ import { Navigate, useNavigate, useParams } from "react-router-dom";
 import bgVideo from "../../assets/videos/bg.mp4";
 import bgPoster from "../../assets/imgs/onboarding/bg-poster.jpg";
 import { ROUTES } from "../../shared/lib/routes";
+import type { OnboardingStepProps } from "../../features/onboarding";
 
-const loadOnboarding = () => import("./Onboarding");
-const loadOnboarding2 = () => import("./Onboarding2");
-const loadOnboarding3 = () => import("./Onboarding3");
-const loadOnboarding4 = () => import("./Onboarding4");
-const loadOnboarding5 = () => import("./Onboarding5");
-const loadOnboarding6 = () => import("./Onboarding6");
-const loadOnboarding7 = () => import("./Onboarding7");
-const loadOnboarding8 = () => import("./Onboarding8");
+const stepLoaders = [
+  () => import("./Onboarding"),
+  () => import("./Onboarding2"),
+  () => import("./Onboarding3"),
+  () => import("./Onboarding4"),
+  () => import("./Onboarding5"),
+  () => import("./Onboarding6"),
+  () => import("./Onboarding7"),
+  () => import("./Onboarding8"),
+];
 const loadHome = () => import("../home/Home");
 
-interface OnboardingStepProps {
-  onNext: () => void;
-  onSkip: () => void;
-}
-
-const onboardingSteps: ComponentType<OnboardingStepProps>[] = [
-  lazy(loadOnboarding),
-  lazy(loadOnboarding2),
-  lazy(loadOnboarding3),
-  lazy(loadOnboarding4),
-  lazy(loadOnboarding5),
-  lazy(loadOnboarding6),
-  lazy(loadOnboarding7),
-  lazy(loadOnboarding8),
-];
-
-const onboardingLoaders = [
-  loadOnboarding,
-  loadOnboarding2,
-  loadOnboarding3,
-  loadOnboarding4,
-  loadOnboarding5,
-  loadOnboarding6,
-  loadOnboarding7,
-  loadOnboarding8,
-];
+const onboardingSteps: ComponentType<OnboardingStepProps>[] = stepLoaders.map(
+  (load) => lazy(load),
+);
 
 const TOTAL_ONBOARDING_STEPS = onboardingSteps.length;
 
@@ -63,7 +43,7 @@ function OnboardingRoute() {
   useEffect(() => {
     if (!isValidStep) return;
     const preload =
-      step === TOTAL_ONBOARDING_STEPS ? loadHome : onboardingLoaders[step];
+      step === TOTAL_ONBOARDING_STEPS ? loadHome : stepLoaders[step];
     preload?.();
   }, [step, isValidStep]);
 

@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import ActionSheet from "../../shared/components/ActionSheet";
 import { Login } from "../../features/auth";
+import { useExitThen } from "../../features/onboarding";
 import type { StudentVerificationStatus } from "../../shared/api/types";
 import type { SocialLoginResult } from "../../shared/api/auth";
 import { ROUTES } from "../../shared/lib/routes";
@@ -24,25 +25,19 @@ function Onboarding8() {
   const location = useLocation();
   // 온보딩 건너뛰기로 들어오면 버튼 시트 없이 로그인 화면부터 보여줌
   const skipped = location.state?.showLogin === true;
-  const [exiting, setExiting] = useState(skipped);
+  const { exiting, exitThen, cancelExit } = useExitThen(skipped);
   const [showLogin, setShowLogin] = useState(skipped);
   const [returning, setReturning] = useState(false);
   const navigate = useNavigate();
 
-  const handleShowLogin = () => {
-    setExiting(true);
-    setTimeout(() => setShowLogin(true), 400);
-  };
+  const handleShowLogin = () => exitThen(() => setShowLogin(true));
 
   // "돌아가기"는 온보딩 1단계부터 다시 보여줌
-  const handleRestart = () => {
-    setExiting(true);
-    setTimeout(() => navigate(ROUTES.onboarding(1)), 400);
-  };
+  const handleRestart = () => exitThen(() => navigate(ROUTES.onboarding(1)));
 
   const handleBackFromLogin = () => {
     setShowLogin(false);
-    setExiting(false);
+    cancelExit();
     setReturning(true);
   };
 

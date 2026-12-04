@@ -1,26 +1,10 @@
-import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import ActionSheet from "../../shared/components/ActionSheet";
+import { useExitThen, type OnboardingStepProps } from "../../features/onboarding";
 
-function Onboarding3({
-  onNext,
-  onSkip,
-}: {
-  onNext: () => void;
-  onSkip: () => void;
-}) {
+function Onboarding3({ onNext, onSkip }: OnboardingStepProps) {
   const { t } = useTranslation();
-  const [exiting, setExiting] = useState(false);
-  const timerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
-
-  useEffect(() => () => clearTimeout(timerRef.current), []);
-
-  // 버튼 시트가 내려가는 0.4초 뒤에 이동
-  const exitThen = (action: () => void) => {
-    setExiting(true);
-    clearTimeout(timerRef.current);
-    timerRef.current = setTimeout(action, 400);
-  };
+  const { exiting, exitThen } = useExitThen();
 
   return (
     <>
