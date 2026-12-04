@@ -1,6 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { Navigate, useNavigate, useParams } from "react-router-dom";
-import i18n from "i18next";
 import { useTranslation } from "react-i18next";
 import BackButton from "../../shared/components/BackButton";
 import GlassButton from "../../shared/components/GlassButton";
@@ -21,27 +20,13 @@ import { useToggleLike } from "../../features/community/hooks/useToggleLike";
 import { useReportPost } from "../../features/community/hooks/useReportPost";
 import { useReportComment } from "../../features/community/hooks/useReportComment";
 import { useBlockUser } from "../../features/community/hooks/useBlockUser";
+import { getFeatureLockedMessage } from "../../features/community/featureLockedMessage";
 import { ApiError } from "../../shared/api";
 import { ROUTES } from "../../shared/lib/routes";
 
 // 신고 사유 입력 화면 디자인이 없어 서버 필수값인 reason을 기본 문구로 전송 (운영자가 보는 값이라 번역하지 않음)
 const DEFAULT_REPORT_REASON = "사용자가 앱에서 게시글을 신고했습니다.";
 const DEFAULT_COMMENT_REPORT_REASON = "사용자가 앱에서 댓글을 신고했습니다.";
-
-function getFeatureLockedMessage(
-  error: unknown,
-  fallback: string,
-  notFoundMessage: string,
-): string {
-  if (error instanceof ApiError) {
-    if (error.code === "SCHOOL_VERIFICATION_REQUIRED")
-      return i18n.t("common.schoolVerificationRequired");
-    if (error.code === "PROFILE_INCOMPLETE")
-      return i18n.t("common.profileIncomplete");
-    if (error.status === 404) return notFoundMessage;
-  }
-  return fallback;
-}
 
 function CommunityPostDetail() {
   const { id = "" } = useParams();

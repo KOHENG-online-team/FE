@@ -5,8 +5,8 @@ import BackButton from "../../shared/components/BackButton";
 import CircleGlassButton from "../../shared/components/CircleGlassButton";
 import { useToast } from "../../shared/hooks/useToast";
 import checkIcon from "../../assets/imgs/community/check.svg";
-import { ApiError } from "../../shared/api";
 import { useCreatePost } from "../../features/community/hooks/useCreatePost";
+import { getFeatureLockedMessage } from "../../features/community/featureLockedMessage";
 import { ROUTES } from "../../shared/lib/routes";
 
 const MAX_LENGTH = 2000;
@@ -27,15 +27,7 @@ function CommunityWrite() {
       navigate(ROUTES.community);
       showToast(t("community.posted"));
     } catch (error) {
-      let message = t("community.postFailed");
-      if (error instanceof ApiError) {
-        if (error.code === "SCHOOL_VERIFICATION_REQUIRED") {
-          message = t("common.schoolVerificationRequired");
-        } else if (error.code === "PROFILE_INCOMPLETE") {
-          message = t("common.profileIncomplete");
-        }
-      }
-      showToast(message);
+      showToast(getFeatureLockedMessage(error, t("community.postFailed")));
     }
   };
 
