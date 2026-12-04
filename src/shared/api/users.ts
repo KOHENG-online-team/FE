@@ -68,6 +68,11 @@ export function uploadProfileImage(image: File): Promise<PublicUser> {
   });
 }
 
+// 응답 형식이 명세에 없어 내 정보는 호출하는 쪽에서 다시 조회
+export function deleteProfileImage(): Promise<unknown> {
+  return request("/users/me/profile-image", { method: "DELETE" });
+}
+
 export function deleteAccount(): Promise<{ deleted: boolean }> {
   return request("/users/me", { method: "DELETE" });
 }

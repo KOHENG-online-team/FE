@@ -166,6 +166,8 @@
     "withdrawFailed": "탈퇴에 실패했습니다.",
     "uploadPhoto": "사진 업로드",
     "changeNickname": "닉네임 변경",
+    "resetPhoto": "기본 이미지로 변경",
+    "resetPhotoFailed": "기본 이미지로 변경하지 못했어요.",
     "nicknamePlaceholder": "닉네임을 입력해주세요",
     "nicknameFailed": "닉네임 변경에 실패했습니다.",
     "photoFormat": "JPEG, PNG, WebP 형식의 이미지만 업로드할 수 있습니다.",
