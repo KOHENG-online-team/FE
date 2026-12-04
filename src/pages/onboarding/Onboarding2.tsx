@@ -1,12 +1,9 @@
-import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
+import { useAutoNext, type OnboardingStepProps } from "../../features/onboarding";
 
-function Onboarding2({ onNext }: { onNext: () => void }) {
+function Onboarding2({ onNext }: Pick<OnboardingStepProps, "onNext">) {
   const { t } = useTranslation();
-  useEffect(() => {
-    const timer = setTimeout(onNext, 4200);
-    return () => clearTimeout(timer);
-  }, [onNext]);
+  useAutoNext(onNext, 4200);
 
   return (
     <>
