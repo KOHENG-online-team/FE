@@ -23,6 +23,7 @@ import { useBlockUser } from "../../features/community/hooks/useBlockUser";
 import { getFeatureLockedMessage } from "../../features/community/featureLockedMessage";
 import { ApiError } from "../../shared/api";
 import { ROUTES } from "../../shared/lib/routes";
+import GlassSurface from "../../shared/components/GlassSurface";
 
 // 신고 사유 입력 화면 디자인이 없어 서버 필수값인 reason을 기본 문구로 전송 (운영자가 보는 값이라 번역하지 않음)
 const DEFAULT_REPORT_REASON = "사용자가 앱에서 게시글을 신고했습니다.";
@@ -348,9 +349,7 @@ function CommunityPostDetail() {
           className="relative flex items-end gap-1 w-full min-h-12 px-5 py-1.5 rounded-[1.5rem] overflow-hidden text-left"
           style={{ boxShadow: "0px 8px 40px 0px rgba(0,0,0,0.12)" }}
         >
-          <div className="absolute inset-0 bg-white/65" />
-          <div className="absolute inset-0 bg-[#dddddd] mix-blend-color-burn" />
-          <div className="absolute inset-0 bg-[#f7f7f7] mix-blend-darken" />
+          <GlassSurface variant="secondary" />
           <textarea
             id="comment-input"
             ref={commentInputRef}
