@@ -26,6 +26,7 @@ src/
 │  └─ context/
 ├─ locales/           # 번역 파일 ko/en/zh.json (docs/i18n.md)
 ├─ assets/
+│  ├─ icons/{size}/    # Icon 컴포넌트용 SVG (docs/design-system.md)
 │  ├─ imgs/{도메인 또는 common}/
 │  └─ videos/
 ├─ main.tsx            # Vite 진입점 (index.html이 참조). 플러그인 초기화 후 app/App 렌더
