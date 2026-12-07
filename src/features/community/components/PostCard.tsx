@@ -1,5 +1,4 @@
-import heartIcon from "../../../assets/imgs/community/heart.svg";
-import commentIcon from "../../../assets/imgs/community/comment.svg";
+import Icon from "../../../shared/components/Icon";
 import CountryFlag from "../../../shared/components/CountryFlag";
 import type { CommunityPost } from "../communityData";
 
@@ -54,11 +53,11 @@ function PostCard({
       </div>
       <div className="flex gap-3 items-center">
         <div className="flex gap-1 items-center">
-          <img src={heartIcon} alt="" className="size-4" />
+          <Icon name="heart" size="XS" className="text-gray-70" />
           <p className="text-caption-1 font-medium text-gray-60">{likes}</p>
         </div>
         <div className="flex gap-1 items-center">
-          <img src={commentIcon} alt="" className="size-4" />
+          <Icon name="comment" size="XS" className="text-gray-70" />
           <p className="text-caption-1 font-medium text-gray-60">
             {comments.length}
           </p>

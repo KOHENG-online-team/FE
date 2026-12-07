@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import CountryFlag from "../../../shared/components/CountryFlag";
 import { useToast } from "../../../shared/hooks/useToast";
-import commentIcon from "../../../assets/imgs/community/comment.svg";
+import Icon from "../../../shared/components/Icon";
 import type { CommunityPost } from "../communityData";
 import { useToggleLike } from "../hooks/useToggleLike";
 import { getFeatureLockedMessage } from "../featureLockedMessage";
@@ -98,7 +98,7 @@ function PostContent({ post }: PostContentProps) {
           </p>
         </button>
         <div className="flex gap-1 items-center">
-          <img src={commentIcon} alt="" className="size-5" />
+          <Icon name="comment" size="XS" className="text-gray-70" />
           <p className="text-label-1 font-medium text-gray-60">
             {post.comments.length}
           </p>

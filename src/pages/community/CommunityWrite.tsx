@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import BackButton from "../../shared/components/BackButton";
 import CircleGlassButton from "../../shared/components/CircleGlassButton";
 import { useToast } from "../../shared/hooks/useToast";
-import checkIcon from "../../assets/imgs/community/check.svg";
+import Icon from "../../shared/components/Icon";
 import { useCreatePost } from "../../features/community/hooks/useCreatePost";
 import { getFeatureLockedMessage } from "../../features/community/featureLockedMessage";
 import { ROUTES } from "../../shared/lib/routes";
@@ -44,7 +44,7 @@ function CommunityWrite() {
         onClick={handleSubmit}
         className="absolute right-4 top-13.75 size-12"
       >
-        <img src={checkIcon} alt="" className="size-6" />
+        <Icon name="check" size="M" className="text-white" />
       </CircleGlassButton>
 
       <div className="absolute inset-x-4 top-34.75 bottom-8 flex flex-col gap-2">

@@ -6,7 +6,7 @@ import GlassButton from "../../shared/components/GlassButton";
 import Alert from "../../shared/components/Alert";
 import { useToast } from "../../shared/hooks/useToast";
 import { useAuth } from "../../shared/hooks/useAuth";
-import moreIcon from "../../assets/imgs/community/more.svg";
+import Icon from "../../shared/components/Icon";
 import type { Comment } from "../../features/community/communityData";
 import { useCommunityPost } from "../../features/community/hooks/useCommunityPost";
 import { useDeleteComment } from "../../features/community/hooks/useDeleteComment";
@@ -149,7 +149,7 @@ function CommunityPostDetail() {
         onClick={() => setShowPostMenu(true)}
         className="absolute z-10 right-4 top-13.75 flex items-center justify-center size-10"
       >
-        <img src={moreIcon} alt={t("common.more")} className="size-6" />
+        <Icon name="more" size="M" label={t("common.more")} className="text-gray-100" />
       </button>
 
       <div
