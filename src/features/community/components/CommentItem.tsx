@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import CountryFlag from "../../../shared/components/CountryFlag";
-import moreIcon from "../../../assets/imgs/community/more.svg";
+import Icon from "../../../shared/components/Icon";
 import type { Comment } from "../communityData";
 
 interface CommentItemProps {
@@ -42,7 +42,7 @@ function CommentItem({ comment, onOpenMenu }: CommentItemProps) {
               onClick={() => onOpenMenu(comment)}
               className="shrink-0"
             >
-              <img src={moreIcon} alt="" className="size-5" />
+              <Icon name="more" size="M" className="text-gray-100" />
             </button>
           </div>
         </div>

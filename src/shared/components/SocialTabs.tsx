@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import myProfileIcon from "../../assets/imgs/home/myprofile.svg";
+import Icon from "./Icon";
 import { ROUTES } from "../lib/routes";
 
 interface SocialTabsProps {
@@ -35,7 +35,7 @@ function SocialTabs({ active, onOpenMyPage }: SocialTabsProps) {
         onClick={onOpenMyPage}
         className="flex items-center justify-center size-10 shrink-0"
       >
-        <img src={myProfileIcon} alt={t("nav.myPage")} className="size-6" />
+        <Icon name="mypage" size="L" label={t("nav.myPage")} />
       </button>
     </div>
   );

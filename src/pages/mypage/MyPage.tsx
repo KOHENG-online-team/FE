@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import BackButton from "../../shared/components/BackButton";
 import { useToast } from "../../shared/hooks/useToast";
 import { useAuth } from "../../shared/hooks/useAuth";
-import chevronLeft from "../../assets/imgs/home/chevron-left.svg";
+import Icon from "../../shared/components/Icon";
 import ProfileSection from "../../features/mypage/components/ProfileSection";
 import AccountActions from "../../features/mypage/components/AccountActions";
 import { ROUTES } from "../../shared/lib/routes";
@@ -51,11 +51,7 @@ function MyPage() {
             <span className="text-body text-black/60">
               {user?.nationalityName || t("mypage.countryNotSelected")}
             </span>
-            <img
-              src={chevronLeft}
-              alt=""
-              className="size-3.5 -scale-x-100 opacity-30"
-            />
+            <Icon name="chevronRight" size="XS" className="text-gray-60" />
           </span>
         </button>
         <div className="h-px self-stretch mx-4 bg-gray-30" />
@@ -66,11 +62,7 @@ function MyPage() {
           className="flex h-13 items-center justify-between w-full px-4"
         >
           <span className="text-body text-black">{t("mypage.schoolVerification")}</span>
-          <img
-            src={chevronLeft}
-            alt=""
-            className="size-3.5 -scale-x-100 opacity-30"
-          />
+          <Icon name="chevronRight" size="XS" className="text-gray-60" />
         </button>
       </div>
 

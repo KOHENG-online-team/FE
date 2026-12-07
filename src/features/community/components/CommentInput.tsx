@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import GlassSurface from "../../../shared/components/GlassSurface";
 import { useToast } from "../../../shared/hooks/useToast";
-import sendIcon from "../../../assets/imgs/community/send.svg";
+import Icon from "../../../shared/components/Icon";
 import { useCreateComment } from "../hooks/useCreateComment";
 import { getFeatureLockedMessage } from "../featureLockedMessage";
 
@@ -59,25 +59,16 @@ function CommentInput({ postId }: CommentInputProps) {
           placeholder={t("community.commentPlaceholder")}
           className="relative flex-1 block py-1.75 max-h-[7.75rem] resize-none bg-transparent text-body text-gray-90 placeholder:text-gray-60 outline-none scrollbar-hide"
         />
-        {/* send.svg 색이 회색으로 고정돼 있어 마스크로 써서 입력 여부에 따라 색을 바꿈 */}
         <button
           type="button"
           aria-label={t("community.submitComment")}
           onClick={handleSubmit}
           className="relative shrink-0 flex items-center justify-center h-9"
         >
-          <span
-            aria-hidden
-            className={`block size-6 ${body ? "bg-[#0091ff]" : "bg-gray-60"}`}
-            style={{
-              // Vite가 작은 svg를 data URI로 인라인해서 공백/따옴표가 섞이므로 따옴표로 감싸야 함
-              maskImage: `url("${sendIcon}")`,
-              WebkitMaskImage: `url("${sendIcon}")`,
-              maskSize: "100% 100%",
-              WebkitMaskSize: "100% 100%",
-              maskRepeat: "no-repeat",
-              WebkitMaskRepeat: "no-repeat",
-            }}
+          <Icon
+            name="send"
+            size="M"
+            className={body ? "text-[#0091ff]" : "text-gray-60"}
           />
         </button>
       </div>

@@ -33,6 +33,7 @@ Figma가 정본이다. 코드 토큰은 `src/index.css`의 `@theme`에 정의하
 | `CountryFlag`       | 국기 표시                  |
 | `Toast`, `ToastProvider` | 토스트 메시지         |
 | `HomeBackground`    | 홈·커뮤니티 공통 배경      |
+| `Icon`              | Figma Icon 컴포넌트 (아래 "아이콘" 참고) |
 | `SocialTabs`        | 홈·커뮤니티 상단 탭        |
 
 컴포넌트를 추가/삭제하면 이 표도 함께 갱신할 것.
@@ -42,8 +43,27 @@ Figma가 정본이다. 코드 토큰은 `src/index.css`의 `@theme`에 정의하
 | Figma 컴포넌트 | variant                                                        | 코드 |
 | -------------- | -------------------------------------------------------------- | ---- |
 | GNB            | 스타일=OS / main(socialing, commu, help) / sub(normal, check)   | 미구현 |
-| Icon           | size=XS·M·L·XL, name=back, check, more, bell, mypage, user, send, plus, comment, heart, thumb, chevronRight, Circle Close | 미구현 |
+| Icon           | size=XS·M·L·XL, name=back, check, more, bell, mypage, user, send, plus, comment, heart, thumb, chevronRight, Circle Close | `Icon` (XL과 L back 제외) |
 | 버튼 (등록 버튼) | type=check, state=normal·disable                              | 미구현 |
+
+### 아이콘
+
+- `<Icon name="more" size="M" className="text-gray-100" />`처럼 쓴다. SVG를 화면에서 직접 import 하지 않는다
+- Figma에 있는 size·name 조합만 쓸 수 있다 (없는 조합은 타입 오류). 필요하면 임의로 만들지 말고 디자이너에게 요청
+- 크기는 Figma 안전박스 그대로다. SVG를 그림만 잘라내지 않고 여백까지 포함해 내보낸다
+
+| size | 안전박스 | 코드 | name |
+| --- | --- | --- | --- |
+| XS | 20 × 20 | `size-5` (1.25rem) | circleClose, chevronRight, comment, heart |
+| M | 24 × 24 | `size-6` (1.5rem) | check, user, send, plus, more, thumb |
+| L | 40 × 40 | `size-10` (2.5rem) | mypage, more, bell |
+
+- 한 가지 색인 아이콘은 `currentColor`라 `text-*` 클래스로 색을 정한다. 여러 색이 섞인 mypage·user·bell은 Figma 색 그대로
+- XL back·XL check·L back은 원형 배경이 포함된 버튼이라 Icon에서 뺐다. 뒤로가기는 `BackButton`, 등록은 등록 버튼 컴포넌트로 다룬다
+- 파일 위치: `src/assets/icons/{size}/{name}.svg` (파일 이름은 kebab-case). 추가하면 `Icon.tsx`의 `ICONS`에도 등록
+- Figma에서 내보낸 SVG에는 디자인 시스템 페이지 배경(회색 사각형, 보라 점선 틀)이 같이 들어오므로 지우고, 색을 `currentColor`로 바꾼다
+- clipPath·mask는 쓰지 않는다. 같은 아이콘이 한 화면에 여러 번 나오면 id가 겹쳐, 첫 번째가 숨겨졌을 때 나머지가 깨질 수 있다. 잘라낸 모양은 path로 그린다
+  - 예외: heart는 Figma에서 선이 안쪽 정렬이라 mask가 남아 있다. TODO: 디자이너가 선을 가운데 정렬로 바꾸면 다시 내보내기
 
 ## 2. 타이포그래피
 
@@ -102,4 +122,5 @@ Figma가 정본이다. 코드 토큰은 `src/index.css`의 `@theme`에 정의하
 
 - 현재 확정된 값은 Gray 10단계뿐이며 `src/index.css`에 `--color-gray-10` ~ `--color-gray-100`으로 정의돼 있다
 - 새 색상이 필요하면 hex 값을 임의로 넣지 말고 사용자에게 확인할 것
+- Figma의 Semantic Colors는 리뉴얼 전 값이라 쓰지 않는다. 캐릭터별로 메인 컬러가 바뀔 수 있어 확정 후 구조를 정한다
 - 색상이 확정되면 이 섹션과 `@theme`을 함께 갱신
