@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import Alert from "../../../shared/components/Alert";
+import { formatNumber } from "../../../shared/lib/i18n";
 import InfoIcon from "../../../assets/imgs/mypage/info.svg?react";
 
 interface LevelSectionProps {
@@ -13,8 +14,9 @@ interface LevelSectionProps {
 function LevelSection({ level, points, minPoints, maxPoints }: LevelSectionProps) {
   const { t } = useTranslation();
   const [showInfo, setShowInfo] = useState(false);
-  const remaining = maxPoints - points;
-  const progress = Math.min(1, Math.max(0, (points - minPoints) / (maxPoints - minPoints)));
+  const remaining = formatNumber(Math.max(0, maxPoints - points));
+  const span = maxPoints - minPoints;
+  const progress = span > 0 ? Math.min(1, Math.max(0, (points - minPoints) / span)) : 1;
 
   return (
     <div className="flex flex-col gap-3 w-full">
@@ -49,8 +51,8 @@ function LevelSection({ level, points, minPoints, maxPoints }: LevelSectionProps
           />
         </div>
         <div className="flex justify-between text-caption-1 font-medium text-gray-60">
-          <span>{minPoints}</span>
-          <span>{maxPoints}</span>
+          <span>{formatNumber(minPoints)}</span>
+          <span>{formatNumber(maxPoints)}</span>
         </div>
       </div>
 

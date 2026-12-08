@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { formatNumber } from "../../../shared/lib/i18n";
 
 interface ActivitySummaryProps {
   acceptedAnswerCount: number;
@@ -20,7 +21,7 @@ function ActivitySummary({ acceptedAnswerCount, receivedThanksCount }: ActivityS
           <div className="flex flex-1 min-w-0 flex-col gap-1">
             <p className="text-label-1 font-medium text-gray-80">{label}</p>
             <p className="text-body font-bold text-gray-90 truncate">
-              {t("mypage.countUnit", { count })}
+              {t("mypage.countUnit", { count: formatNumber(count) })}
             </p>
           </div>
         </div>

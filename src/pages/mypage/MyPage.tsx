@@ -19,6 +19,8 @@ function SchoolVerificationValue({ status }: { status?: StudentVerificationStatu
   // 지금은 전북대만 지원해서 승인되면 학교명을 고정 문구로 표시
   if (status === "APPROVED") return t("mypage.schoolJbnu");
   if (status === "PENDING") return t("mypage.verificationReviewing");
+  // 내 정보를 불러오기 전에 빨간 미완료가 잠깐 보이지 않도록
+  if (!status) return null;
   // 빨간색은 아직 색상 토큰이 없어 Figma 값을 예외로 사용 (docs/design-system.md)
   return <span className="text-[#ff0004]">{t("mypage.verificationIncomplete")}</span>;
 }

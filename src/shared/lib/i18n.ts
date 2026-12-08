@@ -67,3 +67,7 @@ export async function initI18n(): Promise<void> {
 export function getIntlLocale(): string {
   return INTL_LOCALE[toAppLanguage(i18n.language)];
 }
+
+export function formatNumber(value: number): string {
+  return new Intl.NumberFormat(getIntlLocale()).format(value);
+}
