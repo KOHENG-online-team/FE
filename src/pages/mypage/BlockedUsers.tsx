@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import SubGnb from "../../shared/components/SubGnb";
+import EmptyMessage from "../../shared/components/EmptyMessage";
 import { useToast } from "../../shared/hooks/useToast";
 import { useLoadMoreOnScroll } from "../../shared/hooks/useLoadMoreOnScroll";
 import {
@@ -49,9 +50,7 @@ function BlockedUsers() {
       <SubGnb title={t("mypage.blockedUsers")} />
 
       {emptyMessage ? (
-        <p className="absolute inset-x-4 top-1/2 -translate-y-1/2 text-center text-body text-gray-60">
-          {emptyMessage}
-        </p>
+        <EmptyMessage message={emptyMessage} />
       ) : (
         <div className="absolute inset-x-0 top-33 bottom-0 px-4 pb-8 overflow-y-auto scrollbar-hide">
           {users.map(({ user }, i) => (

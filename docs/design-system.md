@@ -32,6 +32,7 @@ Figma가 정본이다. 코드 토큰은 `src/index.css`의 `@theme`에 정의하
 | `GlassButton`       | 글래스 버튼                |
 | `GlassSurface`      | 글래스 효과 배경 레이어 (`primary` 파란 유리, `secondary` 밝은 유리). 색이 확정되면 여기만 수정 |
 | `CountryFlag`       | 국기 표시                  |
+| `EmptyMessage`      | 목록이 비었을 때 SubGnb 아래 가운데 문구 (Figma 알림 빈 화면 기준) |
 | `Toast`, `ToastProvider` | 토스트 메시지         |
 | `Toggle`            | 켜고 끄는 스위치 (48×28). 켜짐 색은 예외 hex `#0091ff` |
 | `HomeBackground`    | 홈·도움·커뮤니티 공통 배경. 파란 그라데이션 진하기는 `tint` (기본 0.2, 도움 0.4) |
