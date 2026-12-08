@@ -176,6 +176,35 @@
     "countryLoadFailed": "Couldn't load the country list.",
     "saveFailed": "Couldn't save.",
     "invalidCountry": "Invalid country.",
-    "userNotFound": "User not found."
+    "userNotFound": "User not found.",
+    "level": "Lv.{{level}}",
+    "pointsToNextLevel": "<blue>{{points}} pts</blue> to next level",
+    "acceptedAnswers": "Accepted answers",
+    "receivedThanks": "Thanks received",
+    "countUnit": "{{count}}",
+    "myField": "My fields",
+    "fieldNotSet": "Set fields",
+    "blockedUsers": "Blocked users",
+    "schoolJbnu": "JBNU",
+    "verificationReviewing": "In review",
+    "verificationIncomplete": "Not verified",
+    "fieldSummary": "{{first}} +{{count}}",
+    "helpNotification": "Notifications",
+    "helpNotificationDescription": "We'll notify you when a help request is posted in your fields",
+    "unblock": "Unblock",
+    "unblocked": "User unblocked",
+    "unblockFailed": "Couldn't unblock the user.",
+    "noBlockedUsers": "No blocked users",
+    "blockedLoadFailed": "Couldn't load the list.",
+    "levelInfo": "About levels",
+    "levelInfoTitle": "You need <blue>{{points}}</blue> more points to level up",
+    "levelInfoDescription": "Higher levels get priority in KOHENG program selections"
+  },
+  "helpCategory": {
+    "VISA": "Visa ∙ Stay",
+    "LIFE": "Life ∙ Admin",
+    "SCHOOL": "School",
+    "WORK": "Work ∙ Money",
+    "ETC": "Other"
   }
 }

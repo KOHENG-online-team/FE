@@ -1,10 +1,10 @@
-# KONNECT
+# Koheng
 
 유학생과 한국 대학생을 공통 관심사로 연결하는 글로벌 네트워킹 플랫폼
 
 ## 프로젝트 소개
 
-KONNECT는 외국인 유학생과 한국 대학생을 공통 관심사 기반으로
+Koheng은 외국인 유학생과 한국 대학생을 공통 관심사 기반으로
 검증된 오프라인 공간에서 연결하는 플랫폼입니다.
 외국인의 한국 정착까지 함께 돕습니다.
 
@@ -12,7 +12,7 @@ KONNECT는 외국인 유학생과 한국 대학생을 공통 관심사 기반으
 
 - **Frontend** : React + TypeScript + Vite
 - **Styling** : Tailwind CSS
-- **Mobile** : Capacitor (앱 전용, 네이티브 설정은 konnect-capacitor 레포)
+- **Mobile** : Capacitor (앱 전용, 네이티브 설정은 FE-app 레포)
 
 ## 시작하기
 

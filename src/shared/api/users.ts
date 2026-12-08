@@ -2,8 +2,10 @@ import { request } from "./client";
 import type { ContactMethodInput } from "./auth";
 import type {
   AppLanguage,
+  BlockedUser,
   EnrollmentStatus,
   LanguageLevel,
+  PaginatedResult,
   PublicUser,
   ResidenceType,
   StudentType,
@@ -107,4 +109,15 @@ export function submitStudentVerification(
 
 export function blockUser(userId: string): Promise<{ blocked: true }> {
   return request(`/users/me/blocks/${userId}`, { method: "POST" });
+}
+
+export function unblockUser(userId: string): Promise<{ blocked: false }> {
+  return request(`/users/me/blocks/${userId}`, { method: "DELETE" });
+}
+
+export function getBlockedUsers(
+  page: number,
+  limit: number,
+): Promise<PaginatedResult<BlockedUser>> {
+  return request("/users/me/blocks", { query: { page, limit } });
 }

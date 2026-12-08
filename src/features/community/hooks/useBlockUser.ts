@@ -1,5 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { usersApi } from "../../../shared/api";
+import { userKeys } from "../../../shared/api/queryKeys";
 import { communityKeys } from "../queryKeys";
 
 export function useBlockUser() {
@@ -8,6 +9,7 @@ export function useBlockUser() {
     mutationFn: usersApi.blockUser,
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: communityKeys.posts });
+      void queryClient.invalidateQueries({ queryKey: userKeys.blocks });
     },
   });
 }

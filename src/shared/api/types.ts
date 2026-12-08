@@ -87,6 +87,15 @@ export interface PaginatedResult<T> {
   total: number;
 }
 
+export interface BlockedUser {
+  user: {
+    id: string;
+    name: string;
+    profileImageUrl: string | null;
+  };
+  createdAt: string;
+}
+
 export interface Country {
   code: string;
   name: string;

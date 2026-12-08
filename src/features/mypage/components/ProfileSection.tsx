@@ -4,7 +4,7 @@ import CountryFlag from "../../../shared/components/CountryFlag";
 import { useAuth } from "../../../shared/hooks/useAuth";
 import { useToast } from "../../../shared/hooks/useToast";
 import { ApiError } from "../../../shared/api";
-import defaultProfileImg from "../../../assets/imgs/common/default-profile.svg";
+import { DEFAULT_PROFILE_IMAGE } from "../../../shared/lib/defaultProfileImage";
 import { useUploadProfileImage } from "../hooks/useUploadProfileImage";
 import { useDeleteProfileImage } from "../hooks/useDeleteProfileImage";
 import ProfileEditSheet from "./ProfileEditSheet";
@@ -70,11 +70,11 @@ function ProfileSection() {
         onChange={handlePhotoChange}
       />
 
-      <div className="absolute inset-x-4 top-36.25 flex items-center justify-between">
+      <div className="flex items-center justify-between w-full">
         <div className="flex gap-4 items-center">
           <div className="relative shrink-0 size-15">
             <img
-              src={previewPhoto ?? user?.profileImageUrl ?? defaultProfileImg}
+              src={previewPhoto ?? user?.profileImageUrl ?? DEFAULT_PROFILE_IMAGE}
               alt=""
               className="absolute inset-0 size-full rounded-full object-cover"
             />
@@ -84,7 +84,7 @@ function ProfileSection() {
               className="absolute left-9 top-9"
             />
           </div>
-          <p className="text-body font-medium text-gray-80">
+          <p className="text-headline-3 font-medium text-gray-90">
             {user?.name || t("common.nameNotSet")}
           </p>
         </div>

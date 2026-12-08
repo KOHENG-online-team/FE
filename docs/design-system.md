@@ -33,6 +33,7 @@ Figma가 정본이다. 코드 토큰은 `src/index.css`의 `@theme`에 정의하
 | `GlassSurface`      | 글래스 효과 배경 레이어 (`primary` 파란 유리, `secondary` 밝은 유리). 색이 확정되면 여기만 수정 |
 | `CountryFlag`       | 국기 표시                  |
 | `Toast`, `ToastProvider` | 토스트 메시지         |
+| `Toggle`            | 켜고 끄는 스위치 (48×28). 켜짐 색은 예외 hex `#0091ff` |
 | `HomeBackground`    | 홈·커뮤니티 공통 배경      |
 | `Icon`              | Figma Icon 컴포넌트 (아래 "아이콘" 참고) |
 | `MainGnb`           | Figma GNB main. 소셜링·도움·커뮤니티 탭 + 마이페이지. 소셜링의 월 선택은 `children`으로 넘김 |
@@ -126,3 +127,18 @@ Figma가 정본이다. 코드 토큰은 `src/index.css`의 `@theme`에 정의하
 - 새 색상이 필요하면 hex 값을 임의로 넣지 말고 사용자에게 확인할 것
 - Figma의 Semantic Colors는 리뉴얼 전 값이라 쓰지 않는다. 캐릭터별로 메인 컬러가 바뀔 수 있어 확정 후 구조를 정한다
 - 색상이 확정되면 이 섹션과 `@theme`을 함께 갱신
+
+### 예외로 쓰는 hex 값
+
+토큰이 생기면 교체한다.
+
+| 위치 | 값 | 용도 |
+| --- | --- | --- |
+| 마이페이지 학교 인증 "미완료" | `#ff0004` | 경고 빨강 |
+| 마이페이지 레벨 "N점", 댓글 전송 아이콘, 선택 체크, `Toggle` 켜짐 | `#0091ff` | 강조 파랑 |
+| 마이페이지 레벨 진행 바 | `#71c3f3` → `#53a0ff`(27%) → `#5627ff` | 그라데이션 |
+
+## 4. 기본 프로필 이미지
+
+- 프로필 사진이 없으면 `src/shared/lib/defaultProfileImage.ts`의 `DEFAULT_PROFILE_IMAGE`를 쓴다
+- 디자인 시스템 Icon `user`(M)를 이미지로 쓴다. 여백 없이 원이 꽉 차서 프로필 크기(40px, 60px 등)에 맞춰 늘려도 된다

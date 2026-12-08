@@ -1,5 +1,5 @@
 import i18n from "i18next";
-import defaultProfileImg from "../../assets/imgs/common/default-profile.svg";
+import { DEFAULT_PROFILE_IMAGE } from "../../shared/lib/defaultProfileImage";
 import type {
   CommunityPost as ApiCommunityPost,
   CommunityComment as ApiCommunityComment,
@@ -33,13 +33,13 @@ function mapAuthor(author: PublicUser | null): CommunityPost["author"] {
   if (!author) {
     return {
       name: i18n.t("community.deletedUser"),
-      avatar: defaultProfileImg,
+      avatar: DEFAULT_PROFILE_IMAGE,
       nationalityCode: null,
     };
   }
   return {
     name: author.name ?? i18n.t("community.anonymous"),
-    avatar: author.profileImageUrl ?? defaultProfileImg,
+    avatar: author.profileImageUrl ?? DEFAULT_PROFILE_IMAGE,
     nationalityCode: author.nationalityCode,
   };
 }

@@ -176,6 +176,35 @@
     "countryLoadFailed": "국가 목록을 불러오지 못했습니다.",
     "saveFailed": "저장에 실패했습니다.",
     "invalidCountry": "국가 정보가 올바르지 않습니다.",
-    "userNotFound": "사용자 정보를 찾을 수 없습니다."
+    "userNotFound": "사용자 정보를 찾을 수 없습니다.",
+    "level": "Lv.{{level}}",
+    "pointsToNextLevel": "다음 레벨까지 <blue>{{points}}점</blue>",
+    "acceptedAnswers": "채택된 답변",
+    "receivedThanks": "받은 감사",
+    "countUnit": "{{count}}건",
+    "myField": "내 분야 선택",
+    "fieldNotSet": "분야 설정",
+    "blockedUsers": "차단한 사용자",
+    "schoolJbnu": "전북대",
+    "verificationReviewing": "심사 중",
+    "verificationIncomplete": "미완료",
+    "fieldSummary": "{{first}} 외 {{count}}",
+    "helpNotification": "알림 받기",
+    "helpNotificationDescription": "선택한 분야의 도움 요청 글이 올라오면 알림을 보내드려요",
+    "unblock": "해제",
+    "unblocked": "차단이 해제되었어요",
+    "unblockFailed": "차단 해제에 실패했어요.",
+    "noBlockedUsers": "차단한 사용자가 없어요",
+    "blockedLoadFailed": "목록을 불러오지 못했어요.",
+    "levelInfo": "레벨 안내",
+    "levelInfoTitle": "다음 레벨까지 <blue>{{points}}</blue>점이 필요해요",
+    "levelInfoDescription": "레벨이 높을수록 KOHENG이 운영하는 프로그램 선발에서 우선 고려돼요"
+  },
+  "helpCategory": {
+    "VISA": "비자 ∙ 체류",
+    "LIFE": "생활 ∙ 행정",
+    "SCHOOL": "학교",
+    "WORK": "일 ∙ 돈",
+    "ETC": "기타"
   }
 }
