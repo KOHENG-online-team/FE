@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import SubGnb from "../../shared/components/SubGnb";
 import { useToast } from "../../shared/hooks/useToast";
+import { useLoadMoreOnScroll } from "../../shared/hooks/useLoadMoreOnScroll";
 import {
   BlockedUserRow,
   useBlockedUsers,
@@ -16,21 +17,15 @@ function BlockedUsers() {
   // 해제 후 목록을 다시 불러오는 동안 같은 줄을 또 누르지 않도록 바로 숨김
   const [unblockedIds, setUnblockedIds] = useState<string[]>([]);
   const unblock = useUnblockUser();
-  const sentinelRef = useRef<HTMLDivElement>(null);
+  const sentinelRef = useLoadMoreOnScroll<HTMLDivElement>({
+    hasNextPage,
+    isFetchingNextPage,
+    isError,
+    fetchNextPage,
+  });
   const users = (data?.pages.flatMap((page) => page.items) ?? []).filter(
     ({ user }) => !unblockedIds.includes(user.id),
   );
-
-  // 목록 끝이 화면에 보이면 다음 페이지를 불러옴
-  useEffect(() => {
-    const sentinel = sentinelRef.current;
-    if (!sentinel || !hasNextPage) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && !isFetchingNextPage && !isError) void fetchNextPage();
-    });
-    observer.observe(sentinel);
-    return () => observer.disconnect();
-  }, [hasNextPage, isFetchingNextPage, isError, fetchNextPage]);
 
   const handleUnblock = async (userId: string) => {
     try {

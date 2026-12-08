@@ -19,7 +19,7 @@ function HelpLevelCard({ className = "" }: HelpLevelCardProps) {
   return (
     // Figma의 color-dodge 유리 배경은 Alert glass와 같은 방식(backdrop 밝기)으로 재현
     <div
-      className={`flex flex-col gap-1.5 p-5 rounded-[1.375rem] border border-white/40 bg-[rgba(245,245,245,0.3)] backdrop-brightness-[1.18] shadow-[0px_8px_20px_0px_rgba(0,0,0,0.08)] ${className}`}
+      className={`flex flex-col gap-1.5 p-5 rounded-[1.375rem] border border-white/40 bg-[rgba(245,245,245,0.3)] backdrop-brightness-[1.18] shadow-[0_0.5rem_1.25rem_0_rgba(0,0,0,0.08)] ${className}`}
     >
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-1">
@@ -32,7 +32,7 @@ function HelpLevelCard({ className = "" }: HelpLevelCardProps) {
         </p>
       </div>
       <div className="flex items-center gap-3">
-        <p className="shrink-0 text-body font-bold text-gray-90">{t("mypage.level", { level })}</p>
+        <p className="shrink-0 text-body leading-5 font-bold text-gray-90">{t("mypage.level", { level })}</p>
         <LevelProgressBar progress={progress} className="flex-1" />
       </div>
     </div>

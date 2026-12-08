@@ -48,6 +48,7 @@ Figma가 정본이다. 코드 토큰은 `src/index.css`의 `@theme`에 정의하
 | GNB            | 스타일=OS / main(socialing, commu, help) / sub(normal, check)   | main: `MainGnb` / sub: `SubGnb` / OS: 기기 상태 표시줄이라 구현 안 함 |
 | Icon           | size=XS·M·L·XL, name=back, check, more, bell, mypage, user, send, plus, comment, heart, thumb, chevronRight, Circle Close | `Icon` (XL 제외, L back은 `BackButton`) |
 | 버튼 (등록 버튼) | type=check, state=normal·disable                              | `CheckButton` |
+| Tag_Status     | tagStatus=panding·progress·done                                | `HelpStateTag` (`features/help`, 도움 전용) |
 
 ### 아이콘
 
@@ -137,6 +138,7 @@ Figma가 정본이다. 코드 토큰은 `src/index.css`의 `@theme`에 정의하
 | --- | --- | --- |
 | 마이페이지 학교 인증 "미완료" | `#ff0004` | 경고 빨강 |
 | 마이페이지 레벨 "N점", 댓글 전송 아이콘, 선택 체크, `Toggle` 켜짐 | `#0091ff` | 강조 파랑 |
+| 도움 상태 태그 대기중·답변중 | 배경 `#c4ebfe`, 글자 `#0090fe` | 진행 중 상태 |
 | 마이페이지 레벨 진행 바 | `#71c3f3` → `#53a0ff`(27%) → `#5627ff` | 그라데이션 |
 
 ## 4. 기본 프로필 이미지

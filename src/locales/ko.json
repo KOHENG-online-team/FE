@@ -219,6 +219,13 @@
     "requestFirst": "도움 요청해보기",
     "request": "도움 요청",
     "myFieldEmpty": "내 분야를 설정하고 관련 도움 요청을 모아보세요",
-    "setMyField": "내 분야 설정하기"
+    "setMyField": "내 분야 설정하기",
+    "anonymous": "익명",
+    "loadFailed": "목록을 불러오지 못했어요.",
+    "state": {
+      "WAITING": "대기중",
+      "ANSWERING": "답변중",
+      "CLOSED": "마감됨"
+    }
   }
 }

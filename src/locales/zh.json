@@ -219,6 +219,13 @@
     "requestFirst": "发起求助",
     "request": "求助",
     "myFieldEmpty": "设置你的领域，查看相关求助",
-    "setMyField": "设置我的领域"
+    "setMyField": "设置我的领域",
+    "anonymous": "匿名",
+    "loadFailed": "无法加载列表。",
+    "state": {
+      "WAITING": "等待中",
+      "ANSWERING": "回答中",
+      "CLOSED": "已结束"
+    }
   }
 }

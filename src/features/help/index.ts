@@ -4,3 +4,7 @@ export { default as HelpLevelCard } from "./components/HelpLevelCard";
 export { default as HelpFilterChips } from "./components/HelpFilterChips";
 export type { HelpFilter } from "./components/HelpFilterChips";
 export { default as HelpEmptyState } from "./components/HelpEmptyState";
+export { default as HelpRequestCard } from "./components/HelpRequestCard";
+export { useHelpRequests } from "./hooks/useHelpRequests";
+export type { HelpRequest, HelpRequestState } from "./api";
+export { default as HelpStateTag } from "./components/HelpStateTag";

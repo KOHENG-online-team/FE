@@ -219,6 +219,13 @@
     "requestFirst": "Ask for help",
     "request": "Ask for help",
     "myFieldEmpty": "Set your fields to see related help requests",
-    "setMyField": "Set my fields"
+    "setMyField": "Set my fields",
+    "anonymous": "Anonymous",
+    "loadFailed": "Couldn't load the list.",
+    "state": {
+      "WAITING": "Waiting",
+      "ANSWERING": "Answering",
+      "CLOSED": "Closed"
+    }
   }
 }
