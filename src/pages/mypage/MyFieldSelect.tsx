@@ -5,7 +5,7 @@ import SubGnb from "../../shared/components/SubGnb";
 import CheckButton from "../../shared/components/CheckButton";
 import Icon from "../../shared/components/Icon";
 import Toggle from "../../shared/components/Toggle";
-import { HELP_CATEGORIES, type HelpCategory } from "../../features/mypage/helpCategories";
+import { HELP_CATEGORIES, type HelpCategory } from "../../features/help";
 
 // TODO: 내 분야·알림 설정 API가 생기면 서버 값으로 초기화
 const INITIAL_CATEGORIES: HelpCategory[] = [];

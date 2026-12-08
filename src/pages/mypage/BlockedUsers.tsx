@@ -2,9 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import SubGnb from "../../shared/components/SubGnb";
 import { useToast } from "../../shared/hooks/useToast";
-import BlockedUserRow from "../../features/mypage/components/BlockedUserRow";
-import { useBlockedUsers } from "../../features/mypage/hooks/useBlockedUsers";
-import { useUnblockUser } from "../../features/mypage/hooks/useUnblockUser";
+import {
+  BlockedUserRow,
+  useBlockedUsers,
+  useUnblockUser,
+} from "../../features/mypage";
 
 function BlockedUsers() {
   const { t } = useTranslation();
