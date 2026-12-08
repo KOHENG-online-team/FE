@@ -26,8 +26,9 @@ function MainGnb({ active, children, className = "" }: MainGnbProps) {
   return (
     <div className={`flex flex-col gap-7 ${className}`}>
       <div className="flex items-center justify-between gap-4 w-full">
-        {/* 영어처럼 탭 글자가 길거나 큰 글꼴 설정이면 마이페이지 버튼이 밀려나지 않게 탭만 가로 스크롤 */}
-        <div className="flex items-center gap-4 min-w-0 overflow-x-auto scrollbar-hide text-title-2 font-bold text-gray-100 whitespace-nowrap">
+        {/* 영어처럼 탭 글자가 길거나 큰 글꼴 설정이면 오른쪽 버튼이 밀려나지 않게 탭만 가로 스크롤 */}
+        {/* 26px은 타이포 토큰에 없어 title-2와 같은 방식(390px 기준 vw)으로 예외 지정 */}
+        <div className="flex items-center gap-4 min-w-0 overflow-x-auto scrollbar-hide text-[clamp(1.25rem,6.667vw,1.625rem)] leading-[1.358] font-bold text-gray-100 whitespace-nowrap">
           {TABS.map(({ key, path }) => (
             <button
               key={key}
@@ -39,13 +40,19 @@ function MainGnb({ active, children, className = "" }: MainGnbProps) {
             </button>
           ))}
         </div>
-        <button
-          type="button"
-          onClick={() => navigate(ROUTES.mypage)}
-          className="flex items-center justify-center size-10 shrink-0"
-        >
-          <Icon name="mypage" size="L" label={t("nav.myPage")} />
-        </button>
+        <div className="flex items-center gap-2 shrink-0">
+          {/* TODO: 알림 API·알림 화면이 생기면 이동과 안 읽은 알림 점 표시 연결 */}
+          <button type="button" className="flex items-center justify-center size-10">
+            <Icon name="bell" size="L" label={t("nav.notifications")} />
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate(ROUTES.mypage)}
+            className="flex items-center justify-center size-10"
+          >
+            <Icon name="mypage" size="L" label={t("nav.myPage")} />
+          </button>
+        </div>
       </div>
       {children}
     </div>
