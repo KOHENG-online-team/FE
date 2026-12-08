@@ -1,12 +1,11 @@
 import { useState } from "react";
 import { Navigate, useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import BackButton from "../../shared/components/BackButton";
+import SubGnb from "../../shared/components/SubGnb";
 import GlassButton from "../../shared/components/GlassButton";
 import Alert from "../../shared/components/Alert";
 import { useToast } from "../../shared/hooks/useToast";
 import { useAuth } from "../../shared/hooks/useAuth";
-import Icon from "../../shared/components/Icon";
 import type { Comment } from "../../features/community/communityData";
 import { useCommunityPost } from "../../features/community/hooks/useCommunityPost";
 import { useDeleteComment } from "../../features/community/hooks/useDeleteComment";
@@ -143,14 +142,7 @@ function CommunityPostDetail() {
 
   return (
     <div className="relative w-full h-full bg-gray-10 overflow-hidden">
-      <BackButton className="absolute z-10 left-4 top-13.75" />
-      <button
-        type="button"
-        onClick={() => setShowPostMenu(true)}
-        className="absolute z-10 right-4 top-13.75 flex items-center justify-center size-10"
-      >
-        <Icon name="more" size="M" label={t("common.more")} className="text-gray-100" />
-      </button>
+      <SubGnb onMore={() => setShowPostMenu(true)} />
 
       <div
         className="absolute inset-x-0 top-0 bottom-26.5 pt-31.75 pb-8 flex flex-col items-center overflow-y-auto overflow-x-clip"

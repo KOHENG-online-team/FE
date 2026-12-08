@@ -6,7 +6,7 @@ import {
   useApplyToMeetup,
   type Meetup,
 } from "../../features/meetup";
-import chevronLeft from "../../assets/imgs/home/chevron-left.svg";
+import SubGnb from "../../shared/components/SubGnb";
 import { useAuth } from "../../shared/hooks/useAuth";
 import { useToast } from "../../shared/hooks/useToast";
 import { ApiError } from "../../shared/api";
@@ -87,18 +87,7 @@ function Detail({ meetup, onBack }: DetailProps) {
             }}
           />
 
-          <button
-            type="button"
-            onClick={onBack}
-            className="absolute left-4 top-13.75 flex items-center justify-center size-12 rounded-full overflow-hidden backdrop-blur-sm"
-            style={{
-              boxShadow:
-                "4px 8px 20px rgba(0,0,0,0.1), 0px 0px 40px rgba(0,0,0,0.1), 0px 0px 60px rgba(0,0,0,0.05)",
-            }}
-          >
-            <GlassSurface variant="secondary" />
-            <img src={chevronLeft} alt={t("common.back")} className="relative size-8" />
-          </button>
+          <SubGnb onBack={onBack} />
 
           <div className="absolute left-4 top-74.5 w-59 flex flex-col gap-3 items-start">
             <div

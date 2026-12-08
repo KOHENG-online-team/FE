@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import BackButton from "../../shared/components/BackButton";
+import SubGnb from "../../shared/components/SubGnb";
 import { useToast } from "../../shared/hooks/useToast";
 import { useAuth } from "../../shared/hooks/useAuth";
 import Icon from "../../shared/components/Icon";
@@ -36,7 +36,7 @@ function MyPage() {
 
   return (
     <div className="relative w-full h-full bg-gray-10 overflow-hidden">
-      <BackButton className="absolute left-4 top-13.75" />
+      <SubGnb />
 
       <ProfileSection />
 

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import BackButton from "../../shared/components/BackButton";
+import SubGnb from "../../shared/components/SubGnb";
 import CheckButton from "../../shared/components/CheckButton";
 import { useToast } from "../../shared/hooks/useToast";
 import { useCreatePost } from "../../features/community/hooks/useCreatePost";
@@ -32,17 +32,20 @@ function CommunityWrite() {
 
   return (
     <div className="relative w-full h-full bg-gray-10 overflow-hidden">
-      <BackButton className="absolute left-4 top-13.75" />
-
-      <p className="absolute left-1/2 -translate-x-1/2 top-16.75 text-headline-3 font-normal text-gray-60 whitespace-nowrap">
-        {body.length}/{MAX_LENGTH}
-      </p>
-
-      <CheckButton
-        label={t("community.publish")}
-        onClick={handleSubmit}
-        disabled={!canSubmit}
-        className="absolute right-4 top-14.75"
+      <SubGnb
+        title={
+          <span className="font-normal text-gray-60">
+            {body.length}/{MAX_LENGTH}
+          </span>
+        }
+        right={
+          <CheckButton
+            label={t("community.publish")}
+            onClick={handleSubmit}
+            disabled={!canSubmit}
+            className="relative"
+          />
+        }
       />
 
       <div className="absolute inset-x-4 top-34.75 bottom-8 flex flex-col gap-2">
