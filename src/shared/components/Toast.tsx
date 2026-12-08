@@ -30,6 +30,7 @@ function Toast({
     return () => clearTimeout(timer);
   }, [onDone, duration]);
 
+  // TODO: 한 줄 토스트는 폭이 고정이라 영어처럼 긴 문구가 밖으로 넘침 (예: 마이페이지 학교 인증 승인 대기)
   return (
     <div
       className={`absolute left-1/2 -translate-x-1/2 ${PLACEMENT_CLASS[placement]} z-30 flex items-center justify-center shadow-[0px_8px_40px_0px_rgba(0,0,0,0.12)] pointer-events-none ${
