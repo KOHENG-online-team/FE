@@ -56,11 +56,11 @@ function Help() {
         </p>
       );
     }
-    // TODO: 도움 요청 작성 화면 연결
     return (
       <HelpEmptyState
         message={t("help.empty")}
         actionLabel={t("help.requestFirst")}
+        onAction={() => navigate(ROUTES.helpWrite)}
       />
     );
   };
@@ -92,9 +92,9 @@ function Help() {
       </div>
 
       {!isEmpty && (
-        // TODO: 도움 요청 작성 화면 연결
         <CircleGlassButton
           ariaLabel={t("help.request")}
+          onClick={() => navigate(ROUTES.helpWrite)}
           className="absolute right-4 bottom-[max(2.5rem,calc(env(safe-area-inset-bottom)+1rem))] h-13 px-5 gap-2"
         >
           <img src={writeIcon} alt="" className="relative size-6" />

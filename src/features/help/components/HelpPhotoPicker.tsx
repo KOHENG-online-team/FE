@@ -1,0 +1,62 @@
+import { useEffect, useMemo, useRef, type ChangeEvent } from "react";
+import { useTranslation } from "react-i18next";
+import Icon from "../../../shared/components/Icon";
+
+interface HelpPhotoPickerProps {
+  photos: File[];
+  max: number;
+  onAdd: (file: File) => void;
+  onRemove: (index: number) => void;
+}
+
+function HelpPhotoPicker({ photos, max, onAdd, onRemove }: HelpPhotoPickerProps) {
+  const { t } = useTranslation();
+  const inputRef = useRef<HTMLInputElement>(null);
+  const urls = useMemo(() => photos.map((photo) => URL.createObjectURL(photo)), [photos]);
+
+  useEffect(() => () => urls.forEach((url) => URL.revokeObjectURL(url)), [urls]);
+
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    // 같은 사진을 지웠다가 다시 고를 수 있도록 값 초기화
+    e.target.value = "";
+    if (file) onAdd(file);
+  };
+
+  return (
+    <div className="flex flex-col gap-3 py-4">
+      <p className="text-body font-medium leading-[1.385] text-gray-100">
+        {t("help.photoGuide", { max })}
+        <span className="text-[#0091ff]"> {t("help.optional")}</span>
+      </p>
+      <div className="flex gap-2">
+        {photos.length < max && (
+          <button
+            type="button"
+            aria-label={t("help.addPhoto")}
+            onClick={() => inputRef.current?.click()}
+            className="flex items-center justify-center size-20 shrink-0 rounded-xl bg-gray-30"
+          >
+            <Icon name="plus" size="M" className="text-white" />
+          </button>
+        )}
+        {urls.map((url, i) => (
+          <div key={url} className="relative size-20 shrink-0">
+            <img src={url} alt="" className="size-full rounded-xl object-cover" />
+            <button
+              type="button"
+              aria-label={t("help.removePhoto")}
+              onClick={() => onRemove(i)}
+              className="absolute -top-1 -right-1"
+            >
+              <Icon name="circleClose" size="XS" className="text-gray-100" />
+            </button>
+          </div>
+        ))}
+      </div>
+      <input ref={inputRef} type="file" accept="image/*" className="hidden" onChange={handleChange} />
+    </div>
+  );
+}
+
+export default HelpPhotoPicker;

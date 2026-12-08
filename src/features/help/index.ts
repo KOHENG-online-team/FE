@@ -8,3 +8,7 @@ export { default as HelpRequestCard } from "./components/HelpRequestCard";
 export { useHelpRequests } from "./hooks/useHelpRequests";
 export type { HelpRequest, HelpRequestState } from "./api";
 export { default as HelpStateTag } from "./components/HelpStateTag";
+export { default as HelpCategoryList } from "./components/HelpCategoryList";
+export { default as HelpCategorySelect } from "./components/HelpCategorySelect";
+export { default as HelpPhotoPicker } from "./components/HelpPhotoPicker";
+export { useCreateHelpRequest } from "./hooks/useCreateHelpRequest";

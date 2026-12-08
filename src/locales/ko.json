@@ -15,7 +15,8 @@
     "connectionDescription": "연결되면 자동으로 다시 불러와요",
     "schoolVerificationRequired": "학교 인증이 필요합니다.",
     "profileIncomplete": "프로필을 먼저 완성해주세요.",
-    "uploadFailed": "업로드에 실패했습니다."
+    "uploadFailed": "업로드에 실패했습니다.",
+    "clear": "지우기"
   },
   "nav": {
     "socialing": "소셜",
@@ -226,7 +227,20 @@
       "WAITING": "대기중",
       "ANSWERING": "답변중",
       "CLOSED": "마감됨"
-    }
+    },
+    "write": "글쓰기",
+    "post": "올리기",
+    "titlePlaceholder": "어떤 도움이 필요한가요? ({{max}}자)",
+    "selectCategory": "분야 선택",
+    "bodyPlaceholder": "도움이 필요한 내용을 자세히 작성해주세요.\n(최대 {{max}}자)",
+    "photoGuide": "사진 최대 {{max}}장까지 첨부 가능",
+    "optional": "(선택)",
+    "addPhoto": "사진 추가",
+    "removePhoto": "사진 삭제",
+    "postAnonymously": "익명으로 올리기",
+    "fillRequired": "내용을 입력해주세요",
+    "posted": "도움 요청을 올렸어요",
+    "postFailed": "도움 요청을 올리지 못했어요."
   },
   "notification": {
     "title": "알림",

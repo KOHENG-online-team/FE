@@ -15,7 +15,8 @@
     "connectionDescription": "连接恢复后将自动重新加载",
     "schoolVerificationRequired": "需要完成学校认证。",
     "profileIncomplete": "请先完善个人资料。",
-    "uploadFailed": "上传失败。"
+    "uploadFailed": "上传失败。",
+    "clear": "清除"
   },
   "nav": {
     "socialing": "社交",
@@ -226,7 +227,20 @@
       "WAITING": "等待中",
       "ANSWERING": "回答中",
       "CLOSED": "已结束"
-    }
+    },
+    "write": "发帖",
+    "post": "发布",
+    "titlePlaceholder": "你需要什么帮助？（{{max}}字）",
+    "selectCategory": "选择领域",
+    "bodyPlaceholder": "请详细描述你需要帮助的内容。\n（最多{{max}}字）",
+    "photoGuide": "最多可附加{{max}}张照片",
+    "optional": "（可选）",
+    "addPhoto": "添加照片",
+    "removePhoto": "删除照片",
+    "postAnonymously": "匿名发布",
+    "fillRequired": "请填写内容",
+    "posted": "求助已发布",
+    "postFailed": "求助发布失败。"
   },
   "notification": {
     "title": "通知",

@@ -3,9 +3,8 @@ import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import SubGnb from "../../shared/components/SubGnb";
 import CheckButton from "../../shared/components/CheckButton";
-import Icon from "../../shared/components/Icon";
 import Toggle from "../../shared/components/Toggle";
-import { HELP_CATEGORIES, type HelpCategory } from "../../features/help";
+import { HelpCategoryList, type HelpCategory } from "../../features/help";
 
 // TODO: 내 분야·알림 설정 API가 생기면 서버 값으로 초기화
 const INITIAL_CATEGORIES: HelpCategory[] = [];
@@ -48,27 +47,7 @@ function MyFieldSelect() {
       />
 
       <div className="absolute inset-x-4 top-33 bottom-0 flex flex-col gap-4.5 overflow-y-auto scrollbar-hide">
-        <div className="flex flex-col py-0.5 bg-white rounded-[1.375rem] overflow-hidden">
-          {HELP_CATEGORIES.map((category, i) => {
-            const isSelected = selected.includes(category);
-            return (
-              <div key={category}>
-                {i > 0 && <div className="h-px mx-4 bg-gray-30" />}
-                <button
-                  type="button"
-                  aria-pressed={isSelected}
-                  onClick={() => toggleCategory(category)}
-                  className="flex h-13 items-center gap-2 w-full px-4 text-left"
-                >
-                  <span className="flex-1 min-w-0 truncate text-body text-gray-100">
-                    {t(`helpCategory.${category}`)}
-                  </span>
-                  {isSelected && <Icon name="check" size="M" className="text-[#0091ff]" />}
-                </button>
-              </div>
-            );
-          })}
-        </div>
+        <HelpCategoryList selected={selected} onSelect={toggleCategory} />
 
         <div className="flex flex-col gap-3">
           <div className="flex h-13 items-center justify-between gap-2 px-4 bg-white rounded-[1.625rem]">

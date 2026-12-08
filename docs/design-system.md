@@ -27,11 +27,14 @@ Figma가 정본이다. 코드 토큰은 `src/index.css`의 `@theme`에 정의하
 | `ActionSheet`       | 하단 액션 시트             |
 | `Alert`             | 확인/취소 알림창           |
 | `BackButton`        | 뒤로가기 버튼 (Figma Icon L back, 40px). 화면에서는 직접 쓰지 않고 `SubGnb`로 씀 |
-| `CheckButton`       | Figma 등록 버튼 (`type=check`). `state=disable`은 `disabled` prop |
+| `CheckButton`       | Figma 등록 버튼 (`type=check`). `state=disable`은 `disabled` prop. 비활성이어도 눌렀을 때 안내가 필요하면 `onDisabledClick` |
 | `CircleGlassButton` | 원형 글래스 버튼           |
 | `GlassButton`       | 글래스 버튼                |
 | `GlassSurface`      | 글래스 효과 배경 레이어 (`primary` 파란 유리, `secondary` 밝은 유리). 색이 확정되면 여기만 수정 |
 | `CountryFlag`       | 국기 표시                  |
+| `TitleInput`        | Figma Input `type=title` (글쓰기 제목). 입력 중 지우기·글자 수, 비운 채 벗어나면 빨간 밑줄 |
+| `BodyTextarea`      | Figma Input `type=body` (글쓰기 내용). 높이 고정, 아래 글자 수 |
+| `RoundCheckbox`     | Figma Round Checkbox. 모양만 그리고 누르는 영역은 라벨을 포함한 바깥 요소 |
 | `EmptyMessage`      | 목록이 비었을 때 SubGnb 아래 가운데 문구 (Figma 알림 빈 화면 기준) |
 | `Toast`, `ToastProvider` | 토스트 메시지         |
 | `Toggle`            | 켜고 끄는 스위치 (48×28). 켜짐 색은 예외 hex `#0091ff` |
@@ -49,6 +52,8 @@ Figma가 정본이다. 코드 토큰은 `src/index.css`의 `@theme`에 정의하
 | GNB            | 스타일=OS / main(socialing, commu, help) / sub(normal, check)   | main: `MainGnb` / sub: `SubGnb` / OS: 기기 상태 표시줄이라 구현 안 함 |
 | Icon           | size=XS·M·L·XL, name=back, check, more, bell, mypage, user, send, plus, comment, heart, thumb, chevronRight, Circle Close | `Icon` (XL 제외, L back은 `BackButton`) |
 | 버튼 (등록 버튼) | type=check, state=normal·disable                              | `CheckButton` |
+| Input          | type=title·body (state=default·focus·done·error)               | `TitleInput`, `BodyTextarea` (둥근 유리 입력창 `type1=text`는 댓글 입력용, 미구현) |
+| Round Checkbox | state=Checked·Unchecked                                        | `RoundCheckbox` |
 | Tag_Status     | tagStatus=panding·progress·done                                | `HelpStateTag` (`features/help`, 도움 전용) |
 
 ### 아이콘
@@ -141,6 +146,7 @@ Figma가 정본이다. 코드 토큰은 `src/index.css`의 `@theme`에 정의하
 | --- | --- | --- |
 | 마이페이지 학교 인증 "미완료" | `#ff0004` | 경고 빨강 |
 | 마이페이지 레벨 "N점", 댓글 전송 아이콘, 선택 체크, `Toggle` 켜짐 | `#0091ff` | 강조 파랑 |
+| 입력 오류 (글자 수·밑줄) | `#ff5f57` | 오류 빨강 |
 | 도움 상태 태그 대기중·답변중 | 배경 `#c4ebfe`, 글자 `#0090fe` | 진행 중 상태 |
 | 마이페이지 레벨 진행 바 | `#71c3f3` → `#53a0ff`(27%) → `#5627ff` | 그라데이션 |
 

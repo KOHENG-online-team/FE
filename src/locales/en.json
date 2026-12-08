@@ -15,7 +15,8 @@
     "connectionDescription": "We'll reload automatically once you're back online",
     "schoolVerificationRequired": "School verification is required.",
     "profileIncomplete": "Please complete your profile first.",
-    "uploadFailed": "Upload failed."
+    "uploadFailed": "Upload failed.",
+    "clear": "Clear"
   },
   "nav": {
     "socialing": "Social",
@@ -226,7 +227,20 @@
       "WAITING": "Waiting",
       "ANSWERING": "Answering",
       "CLOSED": "Closed"
-    }
+    },
+    "write": "Write",
+    "post": "Post",
+    "titlePlaceholder": "What do you need help with? ({{max}} chars)",
+    "selectCategory": "Select a field",
+    "bodyPlaceholder": "Describe what you need help with in detail.\n(Up to {{max}} chars)",
+    "photoGuide": "Attach up to {{max}} photos",
+    "optional": "(optional)",
+    "addPhoto": "Add photo",
+    "removePhoto": "Remove photo",
+    "postAnonymously": "Post anonymously",
+    "fillRequired": "Please fill in all fields",
+    "posted": "Your help request was posted",
+    "postFailed": "Couldn't post your help request."
   },
   "notification": {
     "title": "Notifications",
