@@ -57,6 +57,7 @@
 | `auth`       | `/auth/verify`          | `verify`           | 로그인 |
 | `auth`       | `/auth/verify/complete` | `verifyComplete`   | 로그인 |
 | `home`       | `/home`                 | `home`             | 로그인 |
+| `help`       | `/help`                 | `help`             | 로그인 |
 | `meetup`     | `/meetup/:id`           | `meetupDetail`     | 로그인 |
 | `community`  | `/community`            | `community`        | 로그인 |
 | `community`  | `/community/write`      | `communityWrite`   | 로그인 |
@@ -65,7 +66,6 @@
 | `mypage`     | `/mypage/country`       | `countrySelect`    | 로그인 |
 
 - 표에 없는 새 화면 경로나 도메인이 애매한 경로는 사용자에게 확인
-- Figma GNB의 help 탭 경로는 화면이 정해지면 추가
 
 ## HashRouter에서 전환하며 바뀐 것
 

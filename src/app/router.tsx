@@ -34,6 +34,10 @@ export const router = createBrowserRouter([
             lazy: page(() => import("../pages/home/Home")),
           },
           {
+            path: ROUTE_PATHS.help,
+            lazy: page(() => import("../pages/help/Help")),
+          },
+          {
             path: ROUTE_PATHS.meetupDetail,
             lazy: page(() => import("../pages/meetup/MeetupDetailRoute")),
           },

@@ -65,7 +65,6 @@ function Home() {
         selectedMonth={selectedMonth}
         onSelectMonth={setSelectedMonth}
         monthRefs={monthRefs}
-        onOpenMyPage={() => navigate(ROUTES.mypage)}
       />
 
       <div

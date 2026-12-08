@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import HomeBackground from "../../shared/components/HomeBackground";
-import SocialTabs from "../../shared/components/SocialTabs";
+import MainGnb from "../../shared/components/MainGnb";
 import PostCard from "../../features/community/components/PostCard";
 import CircleGlassButton from "../../shared/components/CircleGlassButton";
 import writeIcon from "../../assets/imgs/community/write.svg";
@@ -25,12 +25,7 @@ function Community() {
     <div className="relative isolate w-full h-full bg-white overflow-hidden">
       <HomeBackground />
 
-      <div className="absolute inset-x-4 top-20.5">
-        <SocialTabs
-          active="community"
-          onOpenMyPage={() => navigate(ROUTES.mypage)}
-        />
-      </div>
+      <MainGnb active="community" className="absolute inset-x-4 top-20.5" />
 
       <div className="absolute left-4 top-36.5 flex gap-1 items-center">
         <button

@@ -18,7 +18,8 @@
     "uploadFailed": "Upload failed."
   },
   "nav": {
-    "socialing": "Meetups",
+    "socialing": "Home",
+    "help": "Help",
     "community": "Community",
     "myPage": "My page"
   },

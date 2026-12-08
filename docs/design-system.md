@@ -35,7 +35,7 @@ Figma가 정본이다. 코드 토큰은 `src/index.css`의 `@theme`에 정의하
 | `Toast`, `ToastProvider` | 토스트 메시지         |
 | `HomeBackground`    | 홈·커뮤니티 공통 배경      |
 | `Icon`              | Figma Icon 컴포넌트 (아래 "아이콘" 참고) |
-| `SocialTabs`        | 홈·커뮤니티 상단 탭        |
+| `MainGnb`           | Figma GNB main. 소셜링·도움·커뮤니티 탭 + 마이페이지. 소셜링의 월 선택은 `children`으로 넘김 |
 
 컴포넌트를 추가/삭제하면 이 표도 함께 갱신할 것.
 
@@ -43,7 +43,7 @@ Figma가 정본이다. 코드 토큰은 `src/index.css`의 `@theme`에 정의하
 
 | Figma 컴포넌트 | variant                                                        | 코드 |
 | -------------- | -------------------------------------------------------------- | ---- |
-| GNB            | 스타일=OS / main(socialing, commu, help) / sub(normal, check)   | 미구현 |
+| GNB            | 스타일=OS / main(socialing, commu, help) / sub(normal, check)   | main: `MainGnb` / sub: 미구현 / OS: 기기 상태 표시줄이라 구현 안 함 |
 | Icon           | size=XS·M·L·XL, name=back, check, more, bell, mypage, user, send, plus, comment, heart, thumb, chevronRight, Circle Close | `Icon` (XL과 L back 제외) |
 | 버튼 (등록 버튼) | type=check, state=normal·disable                              | `CheckButton` |
 

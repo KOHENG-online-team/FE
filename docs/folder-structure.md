@@ -43,6 +43,7 @@ src/
 | `meetup`     | 모임 상세, 모임 신청         |
 | `community`  | 게시판, 게시글, 댓글, 신고   |
 | `mypage`     | 마이페이지, 프로필, 국가 선택 |
+| `help`       | 도움                         |
 
 새 도메인을 추가하거나 기존 파일이 어느 도메인인지 애매하면 사용자에게 확인할 것.
 
@@ -72,7 +73,7 @@ src/
 ### shared/
 
 - `shared/components/`: 도메인 지식이 없는 UI만 (Alert, Toast, GlassButton 등). API 호출 금지
-  - 임시 예외: `SocialTabs`는 탭 이름과 이동 경로(경로 상수)를 직접 갖고 있다. 별도 PR에서 Figma GNB 컴포넌트로 정리
+  - 예외: `MainGnb`는 앱 전체 내비게이션이라 탭 이동 경로(경로 상수)를 직접 갖는다
 - `shared/hooks/`: 여러 feature에서 쓰는 훅
 - `shared/api/`: `request()` 클라이언트, 토큰, 환경 설정, 여러 도메인이 쓰는 API(`auth`, `users`)·응답 타입·쿼리 키(`userKeys`)
 - `shared/lib/`: 공용 유틸. 플러그인 초기화는 여기 모듈로 두고 `main.tsx`에서 한 번만 호출
