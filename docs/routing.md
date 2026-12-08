@@ -65,6 +65,7 @@
 | `mypage`     | `/mypage`               | `mypage`           | 로그인 |
 | `mypage`     | `/mypage/country`       | `countrySelect`    | 로그인 |
 | `mypage`     | `/mypage/field`         | `myFieldSelect`    | 로그인 |
+| `mypage`     | `/mypage/blocked`       | `blockedUsers`     | 로그인 |
 
 - 표에 없는 새 화면 경로나 도메인이 애매한 경로는 사용자에게 확인
 
