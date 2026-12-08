@@ -227,5 +227,10 @@
       "ANSWERING": "回答中",
       "CLOSED": "已结束"
     }
+  },
+  "notification": {
+    "title": "通知",
+    "empty": "暂无通知",
+    "retention": "可查看最近15天的通知"
   }
 }

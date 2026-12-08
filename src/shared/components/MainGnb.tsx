@@ -41,8 +41,12 @@ function MainGnb({ active, children, className = "" }: MainGnbProps) {
           ))}
         </div>
         <div className="flex items-center gap-2 shrink-0">
-          {/* TODO: 알림 API·알림 화면이 생기면 이동과 안 읽은 알림 점 표시 연결 */}
-          <button type="button" className="flex items-center justify-center size-10">
+          {/* TODO: 알림 API가 생기면 안 읽은 알림 빨간 점 표시 */}
+          <button
+            type="button"
+            onClick={() => navigate(ROUTES.notifications)}
+            className="flex items-center justify-center size-10"
+          >
             <Icon name="bell" size="L" label={t("nav.notifications")} />
           </button>
           <button

@@ -62,6 +62,7 @@
 | `community`  | `/community`            | `community`        | 로그인 |
 | `community`  | `/community/write`      | `communityWrite`   | 로그인 |
 | `community`  | `/community/:id`        | `communityPost`    | 로그인 |
+| `notification` | `/notifications`      | `notifications`    | 로그인 |
 | `mypage`     | `/mypage`               | `mypage`           | 로그인 |
 | `mypage`     | `/mypage/country`       | `countrySelect`    | 로그인 |
 | `mypage`     | `/mypage/field`         | `myFieldSelect`    | 로그인 |

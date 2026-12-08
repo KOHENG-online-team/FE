@@ -54,6 +54,10 @@ export const router = createBrowserRouter([
             lazy: page(() => import("../pages/community/CommunityPostDetail")),
           },
           {
+            path: ROUTE_PATHS.notifications,
+            lazy: page(() => import("../pages/notification/Notifications")),
+          },
+          {
             path: ROUTE_PATHS.mypage,
             lazy: page(() => import("../pages/mypage/MyPage")),
           },

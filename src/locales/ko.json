@@ -227,5 +227,10 @@
       "ANSWERING": "답변중",
       "CLOSED": "마감됨"
     }
+  },
+  "notification": {
+    "title": "알림",
+    "empty": "알림 내역이 없습니다",
+    "retention": "15일 전 알림까지 확인할 수 있어요"
   }
 }

@@ -227,5 +227,10 @@
       "ANSWERING": "Answering",
       "CLOSED": "Closed"
     }
+  },
+  "notification": {
+    "title": "Notifications",
+    "empty": "No notifications",
+    "retention": "You can see notifications from the last 15 days"
   }
 }
