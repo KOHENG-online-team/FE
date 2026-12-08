@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
+import Alert from "../../../shared/components/Alert";
 import InfoIcon from "../../../assets/imgs/mypage/info.svg?react";
 
 interface LevelSectionProps {
@@ -10,6 +12,8 @@ interface LevelSectionProps {
 
 function LevelSection({ level, points, minPoints, maxPoints }: LevelSectionProps) {
   const { t } = useTranslation();
+  const [showInfo, setShowInfo] = useState(false);
+  const remaining = maxPoints - points;
   const progress = Math.min(1, Math.max(0, (points - minPoints) / (maxPoints - minPoints)));
 
   return (
@@ -22,14 +26,18 @@ function LevelSection({ level, points, minPoints, maxPoints }: LevelSectionProps
           <p className="text-label-1 font-medium text-gray-80">
             <Trans
               i18nKey="mypage.pointsToNextLevel"
-              values={{ points: maxPoints - points }}
+              values={{ points: remaining }}
               components={{ blue: <span className="font-semibold text-[#0091ff]" /> }}
             />
           </p>
-          {/* TODO: 눌렀을 때 레벨 안내 동작이 정해지면 버튼으로 교체 */}
-          <span className="flex items-center justify-center size-5 opacity-80">
+          <button
+            type="button"
+            aria-label={t("mypage.levelInfo")}
+            onClick={() => setShowInfo(true)}
+            className="flex items-center justify-center size-5 opacity-80"
+          >
             <InfoIcon aria-hidden className="size-3.5 text-gray-70" />
-          </span>
+          </button>
         </div>
       </div>
 
@@ -45,6 +53,31 @@ function LevelSection({ level, points, minPoints, maxPoints }: LevelSectionProps
           <span>{maxPoints}</span>
         </div>
       </div>
+
+      {showInfo && (
+        <div className="absolute inset-0 z-10 bg-black/50">
+          <button
+            type="button"
+            aria-label={t("common.close")}
+            onClick={() => setShowInfo(false)}
+            className="absolute inset-0"
+          />
+          <Alert
+            title={
+              <Trans
+                i18nKey="mypage.levelInfoTitle"
+                values={{ points: remaining }}
+                components={{ blue: <span className="text-[#0091ff]" /> }}
+              />
+            }
+            description={t("mypage.levelInfoDescription")}
+            surface="glass"
+            buttons={[
+              { label: t("common.close"), variant: "neutral", onClick: () => setShowInfo(false) },
+            ]}
+          />
+        </div>
+      )}
     </div>
   );
 }

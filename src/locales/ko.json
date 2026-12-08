@@ -195,7 +195,10 @@
     "unblocked": "차단이 해제되었어요",
     "unblockFailed": "차단 해제에 실패했어요.",
     "noBlockedUsers": "차단한 사용자가 없어요",
-    "blockedLoadFailed": "목록을 불러오지 못했어요."
+    "blockedLoadFailed": "목록을 불러오지 못했어요.",
+    "levelInfo": "레벨 안내",
+    "levelInfoTitle": "다음 레벨까지 <blue>{{points}}</blue>점이 필요해요",
+    "levelInfoDescription": "레벨이 높을수록 KOHENG이 운영하는 프로그램 선발에서 우선 고려돼요"
   },
   "helpCategory": {
     "VISA": "비자 ∙ 체류",
