@@ -187,6 +187,16 @@
     "blockedUsers": "已屏蔽的用户",
     "schoolJbnu": "全北大学",
     "verificationReviewing": "审核中",
-    "verificationIncomplete": "未认证"
+    "verificationIncomplete": "未认证",
+    "fieldSummary": "{{first}} 等{{count}}项",
+    "helpNotification": "接收通知",
+    "helpNotificationDescription": "所选领域有新的求助帖时，我们会通知你"
+  },
+  "helpCategory": {
+    "VISA": "签证 ∙ 居留",
+    "LIFE": "生活 ∙ 行政",
+    "SCHOOL": "学校",
+    "WORK": "工作 ∙ 收入",
+    "ETC": "其他"
   }
 }

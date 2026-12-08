@@ -187,6 +187,16 @@
     "blockedUsers": "차단한 사용자",
     "schoolJbnu": "전북대",
     "verificationReviewing": "심사 중",
-    "verificationIncomplete": "미완료"
+    "verificationIncomplete": "미완료",
+    "fieldSummary": "{{first}} 외 {{count}}",
+    "helpNotification": "알림 받기",
+    "helpNotificationDescription": "선택한 분야의 도움 요청 글이 올라오면 알림을 보내드려요"
+  },
+  "helpCategory": {
+    "VISA": "비자 ∙ 체류",
+    "LIFE": "생활 ∙ 행정",
+    "SCHOOL": "학교",
+    "WORK": "일 ∙ 돈",
+    "ETC": "기타"
   }
 }

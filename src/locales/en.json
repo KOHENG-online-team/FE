@@ -187,6 +187,16 @@
     "blockedUsers": "Blocked users",
     "schoolJbnu": "JBNU",
     "verificationReviewing": "In review",
-    "verificationIncomplete": "Not verified"
+    "verificationIncomplete": "Not verified",
+    "fieldSummary": "{{first}} +{{count}}",
+    "helpNotification": "Notifications",
+    "helpNotificationDescription": "We'll notify you when a help request is posted in your fields"
+  },
+  "helpCategory": {
+    "VISA": "Visa ∙ Stay",
+    "LIFE": "Life ∙ Admin",
+    "SCHOOL": "School",
+    "WORK": "Work ∙ Money",
+    "ETC": "Other"
   }
 }

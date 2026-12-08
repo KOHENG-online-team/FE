@@ -11,6 +11,7 @@ import ActivitySummary from "../../features/mypage/components/ActivitySummary";
 import MenuRow from "../../features/mypage/components/MenuRow";
 import AccountActions from "../../features/mypage/components/AccountActions";
 import { ACTIVITY_PLACEHOLDER } from "../../features/mypage/activityPlaceholder";
+import { formatHelpCategories, type HelpCategory } from "../../features/mypage/helpCategories";
 import { ROUTES } from "../../shared/lib/routes";
 
 function SchoolVerificationValue({ status }: { status?: StudentVerificationStatus }) {
@@ -47,9 +48,16 @@ function MyPage() {
     navigate(ROUTES.verify);
   };
 
+  // TODO: 내 분야 API가 생기면 서버 값으로 교체
+  const myFields: HelpCategory[] = [];
+
   const menus = [
-    // TODO: 내 분야 선택 화면 연결
-    { key: "field", label: t("mypage.myField"), value: t("mypage.fieldNotSet") },
+    {
+      key: "field",
+      label: t("mypage.myField"),
+      value: formatHelpCategories(myFields, t),
+      onClick: () => navigate(ROUTES.myFieldSelect),
+    },
     {
       key: "country",
       label: t("mypage.countryLanguage"),

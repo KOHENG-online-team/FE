@@ -13,6 +13,7 @@ export const ROUTE_PATHS = {
   communityPost: "/community/:id",
   mypage: "/mypage",
   countrySelect: "/mypage/country",
+  myFieldSelect: "/mypage/field",
 } as const;
 
 /** navigate·Navigate에 넘기는 실제 경로 */
@@ -28,4 +29,5 @@ export const ROUTES = {
   communityPost: (id: string) => `/community/${encodeURIComponent(id)}`,
   mypage: ROUTE_PATHS.mypage,
   countrySelect: ROUTE_PATHS.countrySelect,
+  myFieldSelect: ROUTE_PATHS.myFieldSelect,
 } as const;
