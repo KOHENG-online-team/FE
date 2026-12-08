@@ -18,10 +18,11 @@
     "uploadFailed": "Upload failed."
   },
   "nav": {
-    "socialing": "Home",
+    "socialing": "Social",
     "help": "Help",
     "community": "Community",
-    "myPage": "My page"
+    "myPage": "My page",
+    "notifications": "Notifications"
   },
   "time": {
     "justNow": "Just now"
@@ -206,5 +207,18 @@
     "SCHOOL": "School",
     "WORK": "Work ∙ Money",
     "ETC": "Other"
+  },
+  "help": {
+    "myLevel": "My level",
+    "filter": {
+      "all": "All",
+      "myField": "My fields",
+      "mine": "My requests"
+    },
+    "empty": "Get help with what you're struggling with",
+    "requestFirst": "Ask for help",
+    "request": "Ask for help",
+    "myFieldEmpty": "Set your fields to see related help requests",
+    "setMyField": "Set my fields"
   }
 }

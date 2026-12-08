@@ -34,9 +34,9 @@ Figma가 정본이다. 코드 토큰은 `src/index.css`의 `@theme`에 정의하
 | `CountryFlag`       | 국기 표시                  |
 | `Toast`, `ToastProvider` | 토스트 메시지         |
 | `Toggle`            | 켜고 끄는 스위치 (48×28). 켜짐 색은 예외 hex `#0091ff` |
-| `HomeBackground`    | 홈·커뮤니티 공통 배경      |
+| `HomeBackground`    | 홈·도움·커뮤니티 공통 배경. 파란 그라데이션 진하기는 `tint` (기본 0.2, 도움 0.4) |
 | `Icon`              | Figma Icon 컴포넌트 (아래 "아이콘" 참고) |
-| `MainGnb`           | Figma GNB main. 소셜링·도움·커뮤니티 탭 + 마이페이지. 소셜링의 월 선택은 `children`으로 넘김 |
+| `MainGnb`           | Figma GNB main. 소셜·도움·커뮤니티 탭 + 알림·마이페이지. 소셜의 월 선택은 `children`으로 넘김. 탭 글자 26px은 토큰에 없어 예외 |
 | `SubGnb`            | Figma GNB sub. 뒤로가기 + `title` + 오른쪽(`onMore`면 더보기, `right`면 `CheckButton` 등). 상단 위치에 직접 붙음 |
 
 컴포넌트를 추가/삭제하면 이 표도 함께 갱신할 것.
@@ -62,6 +62,7 @@ Figma가 정본이다. 코드 토큰은 `src/index.css`의 `@theme`에 정의하
 | L | 40 × 40 | `size-10` (2.5rem) | mypage, more, bell |
 
 - 한 가지 색인 아이콘은 `currentColor`라 `text-*` 클래스로 색을 정한다. 여러 색이 섞인 mypage·user·bell은 Figma 색 그대로
+- bell은 안 읽은 알림 빨간 점을 뺀 모양이다. 알림 API가 생기면 점은 따로 그린다
 - XL back·XL check·L back은 원형 배경이 포함된 버튼이라 Icon에서 뺐다. 뒤로가기는 `BackButton`, 등록은 등록 버튼 컴포넌트로 다룬다
 - 파일 위치: `src/assets/icons/{size}/{name}.svg` (파일 이름은 kebab-case). 추가하면 `Icon.tsx`의 `ICONS`에도 등록
 - Figma에서 내보낸 SVG에는 디자인 시스템 페이지 배경(회색 사각형, 보라 점선 틀)이 같이 들어오므로 지우고, 색을 `currentColor`로 바꾼다

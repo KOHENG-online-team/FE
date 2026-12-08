@@ -18,10 +18,11 @@
     "uploadFailed": "업로드에 실패했습니다."
   },
   "nav": {
-    "socialing": "소셜링",
+    "socialing": "소셜",
     "help": "도움",
     "community": "커뮤니티",
-    "myPage": "마이페이지"
+    "myPage": "마이페이지",
+    "notifications": "알림"
   },
   "time": {
     "justNow": "방금 전"
@@ -206,5 +207,18 @@
     "SCHOOL": "학교",
     "WORK": "일 ∙ 돈",
     "ETC": "기타"
+  },
+  "help": {
+    "myLevel": "내 레벨",
+    "filter": {
+      "all": "전체",
+      "myField": "내 분야",
+      "mine": "내 요청"
+    },
+    "empty": "어려운 점을 도움 받아보세요",
+    "requestFirst": "도움 요청해보기",
+    "request": "도움 요청",
+    "myFieldEmpty": "내 분야를 설정하고 관련 도움 요청을 모아보세요",
+    "setMyField": "내 분야 설정하기"
   }
 }

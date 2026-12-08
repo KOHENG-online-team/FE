@@ -18,10 +18,11 @@
     "uploadFailed": "上传失败。"
   },
   "nav": {
-    "socialing": "聚会",
+    "socialing": "社交",
     "help": "帮助",
     "community": "社区",
-    "myPage": "我的"
+    "myPage": "我的",
+    "notifications": "通知"
   },
   "time": {
     "justNow": "刚刚"
@@ -206,5 +207,18 @@
     "SCHOOL": "学校",
     "WORK": "工作 ∙ 收入",
     "ETC": "其他"
+  },
+  "help": {
+    "myLevel": "我的等级",
+    "filter": {
+      "all": "全部",
+      "myField": "我的领域",
+      "mine": "我的求助"
+    },
+    "empty": "遇到困难就来求助吧",
+    "requestFirst": "发起求助",
+    "request": "求助",
+    "myFieldEmpty": "设置你的领域，查看相关求助",
+    "setMyField": "设置我的领域"
   }
 }
