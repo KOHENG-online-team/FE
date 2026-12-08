@@ -190,7 +190,12 @@
     "verificationIncomplete": "Not verified",
     "fieldSummary": "{{first}} +{{count}}",
     "helpNotification": "Notifications",
-    "helpNotificationDescription": "We'll notify you when a help request is posted in your fields"
+    "helpNotificationDescription": "We'll notify you when a help request is posted in your fields",
+    "unblock": "Unblock",
+    "unblocked": "User unblocked",
+    "unblockFailed": "Couldn't unblock the user.",
+    "noBlockedUsers": "No blocked users",
+    "blockedLoadFailed": "Couldn't load the list."
   },
   "helpCategory": {
     "VISA": "Visa ∙ Stay",

@@ -190,7 +190,12 @@
     "verificationIncomplete": "미완료",
     "fieldSummary": "{{first}} 외 {{count}}",
     "helpNotification": "알림 받기",
-    "helpNotificationDescription": "선택한 분야의 도움 요청 글이 올라오면 알림을 보내드려요"
+    "helpNotificationDescription": "선택한 분야의 도움 요청 글이 올라오면 알림을 보내드려요",
+    "unblock": "해제",
+    "unblocked": "차단이 해제되었어요",
+    "unblockFailed": "차단 해제에 실패했어요.",
+    "noBlockedUsers": "차단한 사용자가 없어요",
+    "blockedLoadFailed": "목록을 불러오지 못했어요."
   },
   "helpCategory": {
     "VISA": "비자 ∙ 체류",

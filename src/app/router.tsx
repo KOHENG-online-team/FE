@@ -66,6 +66,10 @@ export const router = createBrowserRouter([
             lazy: page(() => import("../pages/mypage/MyFieldSelect")),
           },
           {
+            path: ROUTE_PATHS.blockedUsers,
+            lazy: page(() => import("../pages/mypage/BlockedUsers")),
+          },
+          {
             path: ROUTE_PATHS.verify,
             lazy: page(() => import("../pages/auth/SchoolVerify")),
           },

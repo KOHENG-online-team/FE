@@ -14,6 +14,7 @@ export const ROUTE_PATHS = {
   mypage: "/mypage",
   countrySelect: "/mypage/country",
   myFieldSelect: "/mypage/field",
+  blockedUsers: "/mypage/blocked",
 } as const;
 
 /** navigate·Navigate에 넘기는 실제 경로 */
@@ -30,4 +31,5 @@ export const ROUTES = {
   mypage: ROUTE_PATHS.mypage,
   countrySelect: ROUTE_PATHS.countrySelect,
   myFieldSelect: ROUTE_PATHS.myFieldSelect,
+  blockedUsers: ROUTE_PATHS.blockedUsers,
 } as const;

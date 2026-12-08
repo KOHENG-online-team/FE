@@ -190,7 +190,12 @@
     "verificationIncomplete": "未认证",
     "fieldSummary": "{{first}} 等{{count}}项",
     "helpNotification": "接收通知",
-    "helpNotificationDescription": "所选领域有新的求助帖时，我们会通知你"
+    "helpNotificationDescription": "所选领域有新的求助帖时，我们会通知你",
+    "unblock": "解除",
+    "unblocked": "已解除屏蔽",
+    "unblockFailed": "解除屏蔽失败。",
+    "noBlockedUsers": "没有已屏蔽的用户",
+    "blockedLoadFailed": "无法加载列表。"
   },
   "helpCategory": {
     "VISA": "签证 ∙ 居留",

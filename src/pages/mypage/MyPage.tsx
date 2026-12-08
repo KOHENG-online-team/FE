@@ -64,8 +64,11 @@ function MyPage() {
       value: user?.nationalityName || t("mypage.countryNotSelected"),
       onClick: () => navigate(ROUTES.countrySelect),
     },
-    // TODO: 차단한 사용자 목록 화면 연결
-    { key: "blocked", label: t("mypage.blockedUsers") },
+    {
+      key: "blocked",
+      label: t("mypage.blockedUsers"),
+      onClick: () => navigate(ROUTES.blockedUsers),
+    },
     {
       key: "school",
       label: t("mypage.schoolVerification"),
