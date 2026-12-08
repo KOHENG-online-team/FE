@@ -26,7 +26,7 @@ Figma가 정본이다. 코드 토큰은 `src/index.css`의 `@theme`에 정의하
 | ------------------- | -------------------------- |
 | `ActionSheet`       | 하단 액션 시트             |
 | `Alert`             | 확인/취소 알림창           |
-| `BackButton`        | 뒤로가기 버튼              |
+| `BackButton`        | 뒤로가기 버튼 (Figma Icon L back, 40px). 화면에서는 직접 쓰지 않고 `SubGnb`로 씀 |
 | `CheckButton`       | Figma 등록 버튼 (`type=check`). `state=disable`은 `disabled` prop |
 | `CircleGlassButton` | 원형 글래스 버튼           |
 | `GlassButton`       | 글래스 버튼                |
@@ -36,6 +36,7 @@ Figma가 정본이다. 코드 토큰은 `src/index.css`의 `@theme`에 정의하
 | `HomeBackground`    | 홈·커뮤니티 공통 배경      |
 | `Icon`              | Figma Icon 컴포넌트 (아래 "아이콘" 참고) |
 | `MainGnb`           | Figma GNB main. 소셜링·도움·커뮤니티 탭 + 마이페이지. 소셜링의 월 선택은 `children`으로 넘김 |
+| `SubGnb`            | Figma GNB sub. 뒤로가기 + `title` + 오른쪽(`onMore`면 더보기, `right`면 `CheckButton` 등). 상단 위치에 직접 붙음 |
 
 컴포넌트를 추가/삭제하면 이 표도 함께 갱신할 것.
 
@@ -43,8 +44,8 @@ Figma가 정본이다. 코드 토큰은 `src/index.css`의 `@theme`에 정의하
 
 | Figma 컴포넌트 | variant                                                        | 코드 |
 | -------------- | -------------------------------------------------------------- | ---- |
-| GNB            | 스타일=OS / main(socialing, commu, help) / sub(normal, check)   | main: `MainGnb` / sub: 미구현 / OS: 기기 상태 표시줄이라 구현 안 함 |
-| Icon           | size=XS·M·L·XL, name=back, check, more, bell, mypage, user, send, plus, comment, heart, thumb, chevronRight, Circle Close | `Icon` (XL과 L back 제외) |
+| GNB            | 스타일=OS / main(socialing, commu, help) / sub(normal, check)   | main: `MainGnb` / sub: `SubGnb` / OS: 기기 상태 표시줄이라 구현 안 함 |
+| Icon           | size=XS·M·L·XL, name=back, check, more, bell, mypage, user, send, plus, comment, heart, thumb, chevronRight, Circle Close | `Icon` (XL 제외, L back은 `BackButton`) |
 | 버튼 (등록 버튼) | type=check, state=normal·disable                              | `CheckButton` |
 
 ### 아이콘
