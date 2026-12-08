@@ -1,5 +1,5 @@
 import i18n from "i18next";
-import defaultProfileImg from "../../assets/imgs/common/default-profile.svg";
+import { DEFAULT_PROFILE_IMAGE } from "../../shared/lib/defaultProfileImage";
 import { getIntlLocale } from "../../shared/lib/i18n";
 import type { MonthlyFriend } from "./api";
 
@@ -33,7 +33,7 @@ export interface MonthlyAttendance {
 export function mapMonthlyFriendToAttendee(friend: MonthlyFriend): Attendee {
   return {
     name: friend.name ?? i18n.t("common.nameNotSet"),
-    avatar: defaultProfileImg,
+    avatar: DEFAULT_PROFILE_IMAGE,
     nationalityCode: friend.nationalityCode,
   };
 }
