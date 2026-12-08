@@ -37,7 +37,7 @@ feat/*    ← 실제 작업 브랜치 (develop에서 분기)
 - 작업 브랜치 하나당 PR 하나로 `develop`에 올릴 것 (여러 작업을 한 PR로 묶지 않음)
 - PR 생성 시 Claude가 커밋 내역을 보고 `.github/pull_request_template.md`(작업 내용 / 변경 이유) 양식에 맞춰 PR 제목과 설명을 작성해 사용자에게 전달
 - Claude는 브랜치 작업·커밋·push·PR 생성까지만 진행. PR 병합은 사용자가 직접 함
-- 배포 시 `develop`에서 `release/x.y.z` 브랜치를 따서 QA·버그픽스 진행 (네이티브 빌드·TestFlight 확인 순서는 konnect-capacitor 레포 CLAUDE.md 참고)
+- 배포 시 `develop`에서 `release/x.y.z` 브랜치를 따서 QA·버그픽스 진행 (네이티브 빌드·TestFlight 확인 순서는 FE-app 레포 CLAUDE.md 참고)
 - QA 완료 후 `release/x.y.z` → `main` PR로 병합(사용자가 병합)하고 `main`에 태그(`vx.y.z`) 생성
 - 이어서 `main`의 내용을 `develop`에 병합 (QA 중 수정사항 반영). **`main`에서 임시 브랜치 `chore/sync-main-vx.y.z`를 만들어 그 브랜치로 `develop`에 PR**한다
   - `release` → `develop`으로 하지 않는 이유: `main` 병합 때 `release/x.y.z`가 자동 삭제됨

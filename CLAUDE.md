@@ -7,7 +7,7 @@
 
 - React + TypeScript + Vite
 - Tailwind CSS
-- Capacitor (모바일 앱, 네이티브 설정은 konnect-capacitor 레포에서 진행)
+- Capacitor (모바일 앱, 네이티브 설정은 FE-app 레포에서 진행)
 
 ## 규칙 문서 (작업 전 해당 문서를 따를 것)
 

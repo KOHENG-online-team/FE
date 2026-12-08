@@ -76,7 +76,7 @@
 | `vite.config.ts` | `base: './'` → `'/'` (하위 경로에서 JS·CSS·이미지 경로가 깨지지 않게) |
 | `src/shared/lib/backButton.ts` | 현재 경로를 `location.hash` 대신 `location.pathname`으로 판단 |
 | `src/shared/lib/analytics.ts` | 화면 이름 패턴을 `ROUTE_PATHS`로 변경. GA 화면 이름이 새 경로로 기록됨 (예: `/home/community` → `/community`) |
-| Capacitor 설정 (konnect-capacitor 레포) | `server.url`(라이브 리로드) 사용 여부, 앱 시작 경로 확인 필요 |
+| Capacitor 설정 (FE-app 레포) | `server.url`(라이브 리로드) 사용 여부, 앱 시작 경로 확인 필요 |
 
 - 개발 서버(Vite)는 하위 경로에서도 `index.html`을 돌려주므로 별도 설정 불필요
 
