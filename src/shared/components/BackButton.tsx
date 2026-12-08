@@ -16,7 +16,7 @@ function BackButton({ onClick, className = "" }: BackButtonProps) {
     <button
       type="button"
       onClick={onClick ?? (() => navigate(-1))}
-      className={`flex items-center justify-center size-12 rounded-full overflow-hidden ${className}`}
+      className={`flex items-center justify-center size-10 rounded-full overflow-hidden ${className}`}
       style={{ boxShadow: "0px 8px 20px rgba(0,0,0,0.12)" }}
     >
       <GlassSurface variant="secondary" />
