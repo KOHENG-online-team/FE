@@ -176,6 +176,17 @@
     "countryLoadFailed": "Couldn't load the country list.",
     "saveFailed": "Couldn't save.",
     "invalidCountry": "Invalid country.",
-    "userNotFound": "User not found."
+    "userNotFound": "User not found.",
+    "level": "Lv.{{level}}",
+    "pointsToNextLevel": "<blue>{{points}} pts</blue> to next level",
+    "acceptedAnswers": "Accepted answers",
+    "receivedThanks": "Thanks received",
+    "countUnit": "{{count}}",
+    "myField": "My fields",
+    "fieldNotSet": "Set fields",
+    "blockedUsers": "Blocked users",
+    "schoolJbnu": "JBNU",
+    "verificationReviewing": "In review",
+    "verificationIncomplete": "Not verified"
   }
 }

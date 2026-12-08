@@ -176,6 +176,17 @@
     "countryLoadFailed": "국가 목록을 불러오지 못했습니다.",
     "saveFailed": "저장에 실패했습니다.",
     "invalidCountry": "국가 정보가 올바르지 않습니다.",
-    "userNotFound": "사용자 정보를 찾을 수 없습니다."
+    "userNotFound": "사용자 정보를 찾을 수 없습니다.",
+    "level": "Lv.{{level}}",
+    "pointsToNextLevel": "다음 레벨까지 <blue>{{points}}점</blue>",
+    "acceptedAnswers": "채택된 답변",
+    "receivedThanks": "받은 감사",
+    "countUnit": "{{count}}건",
+    "myField": "내 분야 선택",
+    "fieldNotSet": "분야 설정",
+    "blockedUsers": "차단한 사용자",
+    "schoolJbnu": "전북대",
+    "verificationReviewing": "심사 중",
+    "verificationIncomplete": "미완료"
   }
 }

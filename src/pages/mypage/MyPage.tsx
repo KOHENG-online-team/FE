@@ -4,10 +4,23 @@ import { useTranslation } from "react-i18next";
 import SubGnb from "../../shared/components/SubGnb";
 import { useToast } from "../../shared/hooks/useToast";
 import { useAuth } from "../../shared/hooks/useAuth";
-import Icon from "../../shared/components/Icon";
+import type { StudentVerificationStatus } from "../../shared/api";
 import ProfileSection from "../../features/mypage/components/ProfileSection";
+import LevelSection from "../../features/mypage/components/LevelSection";
+import ActivitySummary from "../../features/mypage/components/ActivitySummary";
+import MenuRow from "../../features/mypage/components/MenuRow";
 import AccountActions from "../../features/mypage/components/AccountActions";
+import { ACTIVITY_PLACEHOLDER } from "../../features/mypage/activityPlaceholder";
 import { ROUTES } from "../../shared/lib/routes";
+
+function SchoolVerificationValue({ status }: { status?: StudentVerificationStatus }) {
+  const { t } = useTranslation();
+  // 지금은 전북대만 지원해서 승인되면 학교명을 고정 문구로 표시
+  if (status === "APPROVED") return t("mypage.schoolJbnu");
+  if (status === "PENDING") return t("mypage.verificationReviewing");
+  // 빨간색은 아직 색상 토큰이 없어 Figma 값을 예외로 사용 (docs/design-system.md)
+  return <span className="text-[#ff0004]">{t("mypage.verificationIncomplete")}</span>;
+}
 
 function MyPage() {
   const { user, refreshUser } = useAuth();
@@ -34,36 +47,58 @@ function MyPage() {
     navigate(ROUTES.verify);
   };
 
+  const menus = [
+    // TODO: 내 분야 선택 화면 연결
+    { key: "field", label: t("mypage.myField"), value: t("mypage.fieldNotSet") },
+    {
+      key: "country",
+      label: t("mypage.countryLanguage"),
+      value: user?.nationalityName || t("mypage.countryNotSelected"),
+      onClick: () => navigate(ROUTES.countrySelect),
+    },
+    // TODO: 차단한 사용자 목록 화면 연결
+    { key: "blocked", label: t("mypage.blockedUsers") },
+    {
+      key: "school",
+      label: t("mypage.schoolVerification"),
+      value: <SchoolVerificationValue status={user?.studentVerificationStatus} />,
+      // 온보딩에서 가입만 하고 나간 사용자가 학교 인증을 다시 찾을 수 있도록 추가
+      onClick: handleSchoolVerify,
+    },
+  ];
+
   return (
-    <div className="relative w-full h-full bg-gray-10 overflow-hidden">
+    // 스크롤 영역에 position을 주지 않아야 편집 메뉴·확인 창(absolute)이 화면 전체를 덮음
+    <div className="relative flex flex-col w-full h-full bg-gray-10 overflow-hidden">
       <SubGnb />
 
-      <ProfileSection />
+      <div className="flex-1 min-h-0 mt-29.75 mb-[calc(max(2.5rem,calc(env(safe-area-inset-bottom)+1rem))+3rem)] overflow-y-auto scrollbar-hide">
+        <div className="flex flex-col gap-5 px-4">
+          <ProfileSection />
+          <div className="flex flex-col gap-3">
+            <LevelSection
+              level={ACTIVITY_PLACEHOLDER.level}
+              points={ACTIVITY_PLACEHOLDER.points}
+              minPoints={ACTIVITY_PLACEHOLDER.levelMinPoints}
+              maxPoints={ACTIVITY_PLACEHOLDER.levelMaxPoints}
+            />
+            <ActivitySummary
+              acceptedAnswerCount={ACTIVITY_PLACEHOLDER.acceptedAnswerCount}
+              receivedThanksCount={ACTIVITY_PLACEHOLDER.receivedThanksCount}
+            />
+          </div>
+        </div>
 
-      <div className="absolute inset-x-4 top-59.5 flex flex-col items-center bg-white rounded-[1.625rem] overflow-hidden">
-        <button
-          type="button"
-          onClick={() => navigate(ROUTES.countrySelect)}
-          className="flex h-13 items-center justify-between w-full px-4"
-        >
-          <span className="text-body text-black">{t("mypage.countryLanguage")}</span>
-          <span className="flex items-center gap-4">
-            <span className="text-body text-black/60">
-              {user?.nationalityName || t("mypage.countryNotSelected")}
-            </span>
-            <Icon name="chevronRight" size="XS" className="text-gray-60" />
-          </span>
-        </button>
-        <div className="h-px self-stretch mx-4 bg-gray-30" />
-        {/* 온보딩에서 가입만 하고 나간 사용자가 학교 인증을 다시 찾을 수 있도록 추가 */}
-        <button
-          type="button"
-          onClick={handleSchoolVerify}
-          className="flex h-13 items-center justify-between w-full px-4"
-        >
-          <span className="text-body text-black">{t("mypage.schoolVerification")}</span>
-          <Icon name="chevronRight" size="XS" className="text-gray-60" />
-        </button>
+        <div className="h-2 mt-6 bg-gray-20" />
+
+        <div className="flex flex-col mx-4 mt-4 py-0.5 bg-white rounded-[1.375rem] overflow-hidden">
+          {menus.map(({ key, label, value, onClick }, i) => (
+            <div key={key}>
+              {i > 0 && <div className="h-px mx-4 bg-gray-30" />}
+              <MenuRow label={label} value={value} onClick={onClick} />
+            </div>
+          ))}
+        </div>
       </div>
 
       <AccountActions />

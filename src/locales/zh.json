@@ -176,6 +176,17 @@
     "countryLoadFailed": "无法加载国家列表。",
     "saveFailed": "保存失败。",
     "invalidCountry": "国家信息无效。",
-    "userNotFound": "找不到用户信息。"
+    "userNotFound": "找不到用户信息。",
+    "level": "Lv.{{level}}",
+    "pointsToNextLevel": "距下一级还差 <blue>{{points}}分</blue>",
+    "acceptedAnswers": "被采纳的回答",
+    "receivedThanks": "收到的感谢",
+    "countUnit": "{{count}}次",
+    "myField": "我的领域",
+    "fieldNotSet": "设置领域",
+    "blockedUsers": "已屏蔽的用户",
+    "schoolJbnu": "全北大学",
+    "verificationReviewing": "审核中",
+    "verificationIncomplete": "未认证"
   }
 }
