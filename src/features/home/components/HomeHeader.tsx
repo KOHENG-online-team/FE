@@ -1,19 +1,17 @@
 import { useEffect, useRef, type RefObject } from "react";
 import { formatMonth, months } from "../homeData";
-import SocialTabs from "../../../shared/components/SocialTabs";
+import MainGnb from "../../../shared/components/MainGnb";
 
 interface HomeHeaderProps {
   selectedMonth: number;
   onSelectMonth: (month: number) => void;
   monthRefs: RefObject<Record<number, HTMLButtonElement | null>>;
-  onOpenMyPage?: () => void;
 }
 
 function HomeHeader({
   selectedMonth,
   onSelectMonth,
   monthRefs,
-  onOpenMyPage,
 }: HomeHeaderProps) {
   const tabsRef = useRef<HTMLDivElement>(null);
 
@@ -30,8 +28,7 @@ function HomeHeader({
   }, [selectedMonth, monthRefs]);
 
   return (
-    <div className="absolute inset-x-4 top-20.5 flex flex-col gap-6">
-      <SocialTabs active="social" onOpenMyPage={onOpenMyPage} />
+    <MainGnb active="socialing" className="absolute inset-x-4 top-20.5">
       <div
         ref={tabsRef}
         className="month-tabs flex items-center gap-12 w-full overflow-x-auto text-heading-2 font-semibold text-center"
@@ -52,7 +49,7 @@ function HomeHeader({
           </button>
         ))}
       </div>
-    </div>
+    </MainGnb>
   );
 }
 
