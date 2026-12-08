@@ -2,9 +2,8 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import BackButton from "../../shared/components/BackButton";
-import CircleGlassButton from "../../shared/components/CircleGlassButton";
+import CheckButton from "../../shared/components/CheckButton";
 import { useToast } from "../../shared/hooks/useToast";
-import Icon from "../../shared/components/Icon";
 import { useCreatePost } from "../../features/community/hooks/useCreatePost";
 import { getFeatureLockedMessage } from "../../features/community/featureLockedMessage";
 import { ROUTES } from "../../shared/lib/routes";
@@ -18,10 +17,10 @@ function CommunityWrite() {
   const { t } = useTranslation();
   const { showToast } = useToast();
   const createPost = useCreatePost();
-  const submitting = createPost.isPending;
+  const canSubmit = !!title.trim() && !!body.trim() && !createPost.isPending;
 
   const handleSubmit = async () => {
-    if (!title.trim() || !body.trim() || submitting) return;
+    if (!canSubmit) return;
     try {
       await createPost.mutateAsync({ title: title.trim(), body });
       navigate(ROUTES.community);
@@ -39,13 +38,12 @@ function CommunityWrite() {
         {body.length}/{MAX_LENGTH}
       </p>
 
-      <CircleGlassButton
-        ariaLabel={t("community.publish")}
+      <CheckButton
+        label={t("community.publish")}
         onClick={handleSubmit}
-        className="absolute right-4 top-13.75 size-12"
-      >
-        <Icon name="check" size="M" className="text-white" />
-      </CircleGlassButton>
+        disabled={!canSubmit}
+        className="absolute right-4 top-14.75"
+      />
 
       <div className="absolute inset-x-4 top-34.75 bottom-8 flex flex-col gap-2">
         <input
