@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import BackButton from "../../shared/components/BackButton";
+import SubGnb from "../../shared/components/SubGnb";
 import CheckButton from "../../shared/components/CheckButton";
 import { useToast } from "../../shared/hooks/useToast";
 import { useAuth } from "../../shared/hooks/useAuth";
@@ -45,15 +45,16 @@ function CountrySelect() {
 
   return (
     <div className="relative w-full h-full bg-gray-10 overflow-hidden">
-      <BackButton className="absolute left-4 top-13.75" />
-      <p className="absolute left-1/2 -translate-x-1/2 top-15.25 text-headline-3 font-bold text-gray-80 whitespace-nowrap">
-        {t("mypage.countryLanguage")}
-      </p>
-      <CheckButton
-        label={t("common.save")}
-        onClick={handleConfirm}
-        disabled={!canSave}
-        className="absolute right-4 top-14.75"
+      <SubGnb
+        title={t("mypage.countryLanguage")}
+        right={
+          <CheckButton
+            label={t("common.save")}
+            onClick={handleConfirm}
+            disabled={!canSave}
+            className="relative"
+          />
+        }
       />
 
       <div className="absolute inset-x-4 top-35.75 bottom-8 flex flex-col items-center bg-white rounded-[1.625rem] overflow-y-auto">

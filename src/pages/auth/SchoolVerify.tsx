@@ -1,7 +1,7 @@
 import { useRef, type ChangeEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import BackButton from "../../shared/components/BackButton";
+import SubGnb from "../../shared/components/SubGnb";
 import GlassButton from "../../shared/components/GlassButton";
 import { useToast } from "../../shared/hooks/useToast";
 import { ApiError } from "../../shared/api";
@@ -72,7 +72,7 @@ function SchoolVerify() {
 
   return (
     <div className="absolute inset-0 z-30 bg-gray-10 overflow-hidden">
-      <BackButton className="absolute left-4 top-13.75" />
+      <SubGnb />
 
       <div className="absolute left-4 top-35.75 flex flex-col gap-3.5">
         <div className="flex flex-col text-title-2 font-bold text-gray-90 whitespace-nowrap">
