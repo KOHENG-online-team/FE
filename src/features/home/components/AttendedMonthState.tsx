@@ -1,6 +1,7 @@
 import type { Attendee } from "../homeData";
 import FriendSummary from "./FriendSummary";
 import CountryFlag from "../../../shared/components/CountryFlag";
+import ProfileImage from "../../../shared/components/ProfileImage";
 
 interface AttendedMonthStateProps {
   month: number;
@@ -27,10 +28,9 @@ function AttendedMonthState({
         {attendees.map((attendee, i) => (
           <div key={i} className="flex gap-2.75 items-center w-full">
             <div className="relative shrink-0 size-13">
-              <img
+              <ProfileImage
                 src={attendee.avatar}
-                alt=""
-                className="absolute inset-0 size-full rounded-full object-cover"
+                className="absolute inset-0 size-full"
               />
               <CountryFlag
                 nationalityCode={attendee.nationalityCode}

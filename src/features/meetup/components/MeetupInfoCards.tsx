@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import type { MeetupDetail } from "../meetupData";
 import InfoCard from "./InfoCard";
 import CountryFlag from "../../../shared/components/CountryFlag";
+import ProfileImage from "../../../shared/components/ProfileImage";
 
 function MapLinkButton({ href, label }: { href: string; label: string }) {
   return (
@@ -37,10 +38,10 @@ function MeetupInfoCards({ detail }: MeetupInfoCardsProps) {
         <div className="flex flex-col items-center gap-1">
           <div className="flex flex-col gap-1 items-center">
             <div className="relative shrink-0 size-10">
-              <img
+              <ProfileImage
                 src={detail.host.avatar}
                 alt={`${detail.host.name}`}
-                className="absolute inset-0 size-full rounded-full object-cover"
+                className="absolute inset-0 size-full"
               />
               <CountryFlag
                 nationalityCode={detail.host.nationalityCode}
