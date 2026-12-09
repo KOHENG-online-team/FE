@@ -260,6 +260,7 @@
     "delete": "삭제",
     "edit": "수정",
     "report": "신고",
+    "block": "차단",
     "deleteFailed": "삭제하지 못했어요.",
     "deleteRequestTitle": "도움 요청을 삭제할까요?",
     "deleteAnswerTitle": "답변을 삭제할까요?"

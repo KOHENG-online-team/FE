@@ -112,6 +112,14 @@ export function deleteHelpAnswer(id: string): Promise<void> {
   return request(answerPath(id), { method: "DELETE" });
 }
 
+export function blockHelpRequestAuthor(id: string): Promise<void> {
+  return request(`${requestPath(id)}/author-block`, { method: "POST" });
+}
+
+export function blockHelpAnswerAuthor(id: string): Promise<void> {
+  return request(`${answerPath(id)}/author-block`, { method: "POST" });
+}
+
 export function reportHelpAnswer(id: string, reason: string): Promise<void> {
   return request(`${answerPath(id)}/reports`, { method: "POST", body: { reason } });
 }

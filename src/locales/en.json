@@ -260,6 +260,7 @@
     "delete": "Delete",
     "edit": "Edit",
     "report": "Report",
+    "block": "Block",
     "deleteFailed": "Couldn't delete.",
     "deleteRequestTitle": "Delete this help request?",
     "deleteAnswerTitle": "Delete this answer?"

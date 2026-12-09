@@ -7,10 +7,18 @@ interface HelpContentMenuProps {
   onDelete: () => void;
   onEdit: () => void;
   onReport: () => void;
+  onBlock: () => void;
 }
 
-// 도움 요청·답변 공통 메뉴. 내 글이면 삭제·수정, 남의 글이면 신고
-function HelpContentMenu({ isMine, onClose, onDelete, onEdit, onReport }: HelpContentMenuProps) {
+// 도움 요청·답변 공통 메뉴. 내 글이면 삭제·수정, 남의 글이면 신고·차단
+function HelpContentMenu({
+  isMine,
+  onClose,
+  onDelete,
+  onEdit,
+  onReport,
+  onBlock,
+}: HelpContentMenuProps) {
   const { t } = useTranslation();
   const cancelButton = { label: t("common.cancel"), onClick: onClose };
 
@@ -31,7 +39,11 @@ function HelpContentMenu({ isMine, onClose, onDelete, onEdit, onReport }: HelpCo
                 { label: t("help.edit"), onClick: onEdit },
                 cancelButton,
               ]
-            : [{ label: t("help.report"), variant: "destructive", onClick: onReport }, cancelButton]
+            : [
+                { label: t("help.report"), variant: "destructive", onClick: onReport },
+                { label: t("help.block"), variant: "destructive", onClick: onBlock },
+                cancelButton,
+              ]
         }
       />
     </>

@@ -17,6 +17,7 @@ import {
   useHelpAnswers,
   useHelpRequest,
   useReportHelpAnswer,
+  useBlockHelpAuthor,
   useReportHelpRequest,
   type HelpAnswer,
 } from "../../features/help";
@@ -44,6 +45,7 @@ function HelpDetail() {
   const deleteAnswer = useDeleteHelpAnswer();
   const reportRequest = useReportHelpRequest();
   const reportAnswer = useReportHelpAnswer();
+  const blockAuthor = useBlockHelpAuthor();
   const [showRequestMenu, setShowRequestMenu] = useState(false);
   const [confirmDeleteRequest, setConfirmDeleteRequest] = useState(false);
   const [menuAnswer, setMenuAnswer] = useState<HelpAnswer | null>(null);
@@ -60,12 +62,17 @@ function HelpDetail() {
   });
 
   const goAnswerWrite = () => navigate(ROUTES.helpAnswerWrite(id));
+  // 목록에서 들어왔으면 뒤로 가서 기록에 목록이 두 번 쌓이지 않게 함
+  const leaveToList = () => {
+    if ((window.history.state?.idx ?? 0) > 0) navigate(-1);
+    else navigate(ROUTES.help, { replace: true });
+  };
 
   const handleDeleteRequest = async () => {
     setConfirmDeleteRequest(false);
     try {
       await deleteRequest.mutateAsync(id);
-      navigate(ROUTES.help, { replace: true });
+      leaveToList();
     } catch {
       showToast(t("help.deleteFailed"));
     }
@@ -88,6 +95,19 @@ function HelpDetail() {
       showToast(t("community.reported"));
     } catch {
       showToast(t("community.reportFailed"));
+    }
+  };
+
+  const handleBlock = async (target: "request" | "answer", targetId: string) => {
+    setShowRequestMenu(false);
+    setMenuAnswer(null);
+    try {
+      await blockAuthor.mutateAsync({ target, id: targetId });
+      showToast(t("community.blocked"));
+      // 차단한 사람의 글은 더 볼 수 없으므로 목록으로 돌아감
+      if (target === "request") leaveToList();
+    } catch {
+      showToast(t("community.blockFailed"));
     }
   };
 
@@ -183,6 +203,7 @@ function HelpDetail() {
               }),
             )
           }
+          onBlock={() => handleBlock("request", id)}
         />
       )}
 
@@ -203,6 +224,7 @@ function HelpDetail() {
               }),
             )
           }
+          onBlock={() => handleBlock("answer", menuAnswer.id)}
         />
       )}
 

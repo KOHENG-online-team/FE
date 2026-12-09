@@ -24,3 +24,4 @@ export { useCreateHelpAnswer } from "./hooks/useCreateHelpAnswer";
 export { useDeleteHelpRequest } from "./hooks/useDeleteHelpRequest";
 export { useDeleteHelpAnswer } from "./hooks/useDeleteHelpAnswer";
 export { useReportHelpRequest, useReportHelpAnswer } from "./hooks/useReportHelp";
+export { useBlockHelpAuthor } from "./hooks/useBlockHelpAuthor";
