@@ -5,15 +5,17 @@ interface ContentMenuSheetProps {
   isOwner: boolean;
   onClose: () => void;
   onDelete: () => void;
+  onEdit: () => void;
   onReport: () => void;
   onBlock: () => void;
 }
 
-// 게시글·댓글 공통 메뉴. 내 글이면 삭제, 남의 글이면 신고·차단
+// 게시글·댓글 공통 메뉴. 내 글이면 삭제·수정, 남의 글이면 신고·차단
 function ContentMenuSheet({
   isOwner,
   onClose,
   onDelete,
+  onEdit,
   onReport,
   onBlock,
 }: ContentMenuSheetProps) {
@@ -38,6 +40,7 @@ function ContentMenuSheet({
           isOwner
             ? [
                 { label: t("community.delete"), variant: "destructive", onClick: onDelete },
+                { label: t("community.editMenu"), variant: "default", onClick: onEdit },
                 cancelButton,
               ]
             : [
