@@ -198,6 +198,8 @@
     "unblocked": "已解除屏蔽",
     "unblockFailed": "解除屏蔽失败。",
     "noBlockedUsers": "没有已屏蔽的用户",
+    "hiddenAnonymousRequest": "已隐藏的匿名提问",
+    "blockedHelpAuthor": "已屏蔽的求助作者",
     "blockedLoadFailed": "无法加载列表。",
     "levelInfo": "等级说明",
     "levelInfoTitle": "距下一级还需要 <blue>{{points}}</blue> 分",

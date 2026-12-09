@@ -25,3 +25,6 @@ export { useDeleteHelpRequest } from "./hooks/useDeleteHelpRequest";
 export { useDeleteHelpAnswer } from "./hooks/useDeleteHelpAnswer";
 export { useReportHelpRequest, useReportHelpAnswer } from "./hooks/useReportHelp";
 export { useBlockHelpAuthor } from "./hooks/useBlockHelpAuthor";
+export type { HelpAuthorBlock } from "./api";
+export { useHelpAuthorBlocks } from "./hooks/useHelpAuthorBlocks";
+export { useUnblockHelpAuthor } from "./hooks/useUnblockHelpAuthor";

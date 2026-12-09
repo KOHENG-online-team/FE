@@ -198,6 +198,8 @@
     "unblocked": "User unblocked",
     "unblockFailed": "Couldn't unblock the user.",
     "noBlockedUsers": "No blocked users",
+    "hiddenAnonymousRequest": "Hidden anonymous question",
+    "blockedHelpAuthor": "Blocked help author",
     "blockedLoadFailed": "Couldn't load the list.",
     "levelInfo": "About levels",
     "levelInfoTitle": "You need <blue>{{points}}</blue> more points to level up",

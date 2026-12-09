@@ -124,6 +124,25 @@ export function reportHelpAnswer(id: string, reason: string): Promise<void> {
   return request(`${answerPath(id)}/reports`, { method: "POST", body: { reason } });
 }
 
+// 도움 차단은 익명 글 때문에 사용자 정보 없이 서버가 정한 이름표만 줌
+export interface HelpAuthorBlock {
+  id: string;
+  label: string;
+  scope: "REQUEST" | "AUTHOR";
+  createdAt: string;
+}
+
+export function getHelpAuthorBlocks(
+  page: number,
+  limit: number,
+): Promise<PaginatedResult<HelpAuthorBlock>> {
+  return request("/help/author-blocks", { query: { page, limit } });
+}
+
+export function unblockHelpAuthor(id: string): Promise<void> {
+  return request(`/help/author-blocks/${encodeURIComponent(id)}`, { method: "DELETE" });
+}
+
 // 첨부 사진은 토큰이 있어야 열려서 img 주소로 바로 못 쓰고 파일로 받아옴
 export async function getHelpAttachment(id: string): Promise<Blob> {
   const token = getAccessToken();
