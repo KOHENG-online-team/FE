@@ -239,6 +239,7 @@
     "optional": "(optional)",
     "addPhoto": "Add photo",
     "removePhoto": "Remove photo",
+    "photoLimit": "You can attach up to {{max}} photos",
     "postAnonymously": "Post anonymously",
     "fillRequired": "Please fill in all fields",
     "posted": "Your post is up",

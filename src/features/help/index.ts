@@ -13,7 +13,7 @@ export { default as HelpCategorySelect } from "./components/HelpCategorySelect";
 export { default as HelpPhotoPicker } from "./components/HelpPhotoPicker";
 export { useCreateHelpRequest } from "./hooks/useCreateHelpRequest";
 export type { HelpAnswer } from "./api";
-export { HELP_BODY_MAX, HELP_PHOTO_MAX, measureHelpBody, getHelpPhotoError } from "./write";
+export { HELP_BODY_MAX, HELP_PHOTO_MAX, measureHelpBody, addHelpPhotos } from "./write";
 export { default as HelpRequestDetail } from "./components/HelpRequestDetail";
 export { default as HelpAnswerItem } from "./components/HelpAnswerItem";
 export { default as HelpAnswerPrompt } from "./components/HelpAnswerPrompt";

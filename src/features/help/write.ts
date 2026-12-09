@@ -7,9 +7,26 @@ const HELP_PHOTO_MAX_SIZE = 5 * 1024 * 1024;
 export const measureHelpBody = (value: string) =>
   value.length + (value.match(/\n/g)?.length ?? 0);
 
-/** 첨부할 수 없는 사진이면 안내 문구 키, 괜찮으면 null */
-export function getHelpPhotoError(file: File): "auth.imageOnly" | "auth.imageTooLarge" | null {
+type HelpPhotoError = "auth.imageOnly" | "auth.imageTooLarge" | "help.photoLimit";
+
+function getHelpPhotoError(file: File): HelpPhotoError | null {
   if (!file.type.startsWith("image/")) return "auth.imageOnly";
   if (file.size > HELP_PHOTO_MAX_SIZE) return "auth.imageTooLarge";
   return null;
+}
+
+/** 고른 사진 중 첨부할 수 있는 것만 남은 칸만큼 더함. 빠진 사진이 있으면 첫 안내 문구 키를 함께 돌려줌 */
+export function addHelpPhotos(
+  current: File[],
+  files: File[],
+): { photos: File[]; error: HelpPhotoError | null } {
+  let error: HelpPhotoError | null = null;
+  const valid = files.filter((file) => {
+    const fileError = getHelpPhotoError(file);
+    error ??= fileError;
+    return !fileError;
+  });
+  const room = HELP_PHOTO_MAX - current.length;
+  if (valid.length > room) error ??= "help.photoLimit";
+  return { photos: [...current, ...valid.slice(0, room)], error };
 }

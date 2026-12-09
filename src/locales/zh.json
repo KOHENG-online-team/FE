@@ -239,6 +239,7 @@
     "optional": "（可选）",
     "addPhoto": "添加照片",
     "removePhoto": "删除照片",
+    "photoLimit": "最多可添加{{max}}张照片",
     "postAnonymously": "匿名发布",
     "fillRequired": "请填写内容",
     "posted": "发布完成",

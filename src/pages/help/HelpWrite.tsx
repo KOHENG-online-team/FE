@@ -14,7 +14,7 @@ import {
   HELP_PHOTO_MAX,
   HelpCategorySelect,
   HelpPhotoPicker,
-  getHelpPhotoError,
+  addHelpPhotos,
   measureHelpBody,
   useCreateHelpRequest,
   type HelpCategory,
@@ -37,13 +37,10 @@ function HelpWrite() {
 
   const isFilled = !!title.trim() && !!category && !!body.trim();
 
-  const handleAddPhoto = (file: File) => {
-    const error = getHelpPhotoError(file);
-    if (error) {
-      showToast(t(error));
-      return;
-    }
-    setPhotos((prev) => [...prev, file].slice(0, HELP_PHOTO_MAX));
+  const handleAddPhotos = (files: File[]) => {
+    const { photos: next, error } = addHelpPhotos(photos, files);
+    setPhotos(next);
+    if (error) showToast(t(error, { max: HELP_PHOTO_MAX }));
   };
 
   const handleSubmit = async () => {
@@ -117,7 +114,7 @@ function HelpWrite() {
         <HelpPhotoPicker
           photos={photos}
           max={HELP_PHOTO_MAX}
-          onAdd={handleAddPhoto}
+          onAdd={handleAddPhotos}
           onRemove={(index) => setPhotos((prev) => prev.filter((_, i) => i !== index))}
         />
 

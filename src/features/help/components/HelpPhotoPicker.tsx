@@ -6,7 +6,7 @@ import { useObjectUrl } from "../../../shared/hooks/useObjectUrl";
 interface HelpPhotoPickerProps {
   photos: File[];
   max: number;
-  onAdd: (file: File) => void;
+  onAdd: (files: File[]) => void;
   onRemove: (index: number) => void;
 }
 
@@ -27,10 +27,10 @@ function HelpPhotoPicker({
   const inputRef = useRef<HTMLInputElement>(null);
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
+    const files = Array.from(e.target.files ?? []);
     // 같은 사진을 지웠다가 다시 고를 수 있도록 값 초기화
     e.target.value = "";
-    if (file) onAdd(file);
+    if (files.length > 0) onAdd(files);
   };
 
   return (
@@ -71,6 +71,7 @@ function HelpPhotoPicker({
         ref={inputRef}
         type="file"
         accept="image/*"
+        multiple
         className="hidden"
         onChange={handleChange}
       />
