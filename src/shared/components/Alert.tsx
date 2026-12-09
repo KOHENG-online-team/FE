@@ -28,7 +28,7 @@ const buttonStyle: Record<AlertButton["variant"], string> = {
 
 function Alert({ title, description, buttons, surface = "solid" }: AlertProps) {
   return (
-    <div className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100%-2.5rem)] max-w-75 flex flex-col gap-2.5 items-start p-3.5 ${surfaceStyle[surface]} rounded-[2.125rem] shadow-[0px_0.5rem_2.5rem_0px_rgba(0,0,0,0.12)]`}>
+    <div className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100%-2.5rem)] max-w-75 flex flex-col gap-2.5 items-start p-3.5 ${surfaceStyle[surface]} rounded-[2.125rem] shadow-[0_0.5rem_2.5rem_0_rgba(0,0,0,0.12)]`}>
       <div className="flex flex-col items-center gap-2.5 w-full pt-2 pb-6 px-2">
         <p className="w-full text-[1.0625rem] font-semibold text-black leading-[1.375rem] tracking-[-0.02688rem]">
           {title}

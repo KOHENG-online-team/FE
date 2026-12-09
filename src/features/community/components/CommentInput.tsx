@@ -47,7 +47,7 @@ function CommentInput({ postId }: CommentInputProps) {
       {/* 디자인의 왼쪽 + 버튼은 다음 버전 기능이라 제외 */}
       <div
         className="relative flex items-end gap-1 w-full min-h-12 px-5 py-1.5 rounded-[1.5rem] overflow-hidden text-left"
-        style={{ boxShadow: "0px 8px 40px 0px rgba(0,0,0,0.12)" }}
+        style={{ boxShadow: "0 0.5rem 2.5rem 0 rgba(0,0,0,0.12)" }}
       >
         <GlassSurface variant="secondary" />
         <textarea

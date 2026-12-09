@@ -16,7 +16,7 @@ function EmptyMonthState({ month, onJoinCurrentMonth }: EmptyMonthStateProps) {
 
   return (
     <div className="flex flex-col gap-10 items-center w-full">
-      <div className="flex flex-col gap-3.25 items-start w-full pt-5 pb-7 px-5 rounded-4xl bg-white/60 backdrop-blur-[20px] backdrop-saturate-180 border border-white/40 shadow-[0px_8px_40px_0px_rgba(0,0,0,0.08)]">
+      <div className="flex flex-col gap-3.25 items-start w-full pt-5 pb-7 px-5 rounded-4xl bg-white/60 backdrop-blur-[20px] backdrop-saturate-180 border border-white/40 shadow-[0_0.5rem_2.5rem_0_rgba(0,0,0,0.08)]">
         <p className="text-body font-bold text-gray-80">
           {t("home.othersExperience")}
         </p>
@@ -56,7 +56,7 @@ function EmptyMonthState({ month, onJoinCurrentMonth }: EmptyMonthStateProps) {
           type="button"
           onClick={onJoinCurrentMonth}
           className="flex items-center justify-center gap-1 w-50 h-12 px-5 py-1.5 rounded-[1.25rem] bg-[rgba(0,145,255,0.85)] backdrop-blur-[20px] backdrop-saturate-180 text-white text-body font-medium"
-          style={{ boxShadow: "0px 8px 40px 0px rgba(0,0,0,0.12)" }}
+          style={{ boxShadow: "0 0.5rem 2.5rem 0 rgba(0,0,0,0.12)" }}
         >
           {t("home.joinSocialing")}
         </button>

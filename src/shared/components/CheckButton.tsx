@@ -25,7 +25,7 @@ function CheckButton({
       aria-disabled={disabled}
       aria-label={label}
       className={`flex items-center justify-center size-10 rounded-full overflow-hidden ${
-        disabled ? "bg-gray-20" : "shadow-[0px_8px_40px_0px_rgba(0,0,0,0.12)]"
+        disabled ? "bg-gray-20" : "shadow-[0_0.5rem_2.5rem_0_rgba(0,0,0,0.12)]"
       } ${className}`}
     >
       {!disabled && <GlassSurface variant="primary" />}

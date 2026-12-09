@@ -30,7 +30,7 @@ function ActionSheet({
 }: ActionSheetProps) {
   return (
     <div
-      className={`action-sheet absolute left-[4.4%] right-[4.4%] bottom-[max(3%,calc(env(safe-area-inset-bottom)+1rem))] p-[0.875rem] flex flex-col gap-[0.625rem] rounded-[2.125rem] shadow-[0px_0.5rem_2.5rem_0px_rgba(0,0,0,0.12)] ${exiting ? 'exiting' : ''}`}
+      className={`action-sheet absolute left-[4.4%] right-[4.4%] bottom-[max(3%,calc(env(safe-area-inset-bottom)+1rem))] p-[0.875rem] flex flex-col gap-[0.625rem] rounded-[2.125rem] shadow-[0_0.5rem_2.5rem_0_rgba(0,0,0,0.12)] ${exiting ? 'exiting' : ''}`}
       style={
         instant
           ? { animation: "none", opacity: 1 }

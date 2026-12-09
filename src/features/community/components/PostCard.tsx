@@ -20,7 +20,7 @@ function PostCard({
     <button
       type="button"
       onClick={onClick}
-      className="flex flex-col gap-3.25 items-start w-full p-5 rounded-4xl bg-white/60 backdrop-blur-[20px] backdrop-saturate-180 border border-white/40 shadow-[0px_8px_40px_0px_rgba(0,0,0,0.08)] text-left"
+      className="flex flex-col gap-3.25 items-start w-full p-5 rounded-4xl bg-white/60 backdrop-blur-[20px] backdrop-saturate-180 border border-white/40 shadow-[0_0.5rem_2.5rem_0_rgba(0,0,0,0.08)] text-left"
     >
       <div className="flex flex-col gap-2.5 items-start w-full">
         <div className="flex items-center justify-between w-full">

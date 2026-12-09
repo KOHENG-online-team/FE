@@ -91,7 +91,6 @@ Figma가 정본이다. 코드 토큰은 `src/index.css`의 `@theme`에 정의하
 - Display·Title 단계는 좁은 화면에서 한 줄 제목이 넘치지 않도록 `clamp(최소rem, 디자인rem×4.1vw, 디자인rem)`으로 추가 축소한다
 - 토큰 하나에 크기와 행간을 함께 정의한다 (`--text-{이름}`, `--text-{이름}--line-height`). 클래스 하나로 둘 다 적용됨
 - 그림자도 rem으로 쓴다 (예: `shadow-[0_0.5rem_2.5rem_0_rgba(0,0,0,0.12)]`)
-- TODO: 기존 px 그림자를 별도 브랜치에서 rem으로 정리. `shadow-[0px_…]` 클래스(PostCard, EmptyMonthState, InfoCard, Onboarding4·5·6, ActionSheet, Alert, CheckButton, Toast)와 `style={{ boxShadow: "0px …" }}`(CommentInput, EmptyMonthState, MeetupCard, meetup Detail, BackButton, CircleGlassButton, GlassButton)
 
 ### 단계
 
