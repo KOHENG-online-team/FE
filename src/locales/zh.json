@@ -149,7 +149,8 @@
     "block": "屏蔽",
     "deletePostTitle": "要删除这条帖子吗？",
     "deletePostDescription": "删除后无法恢复",
-    "deleteCommentTitle": "要删除这条评论吗？"
+    "deleteCommentTitle": "要删除这条评论吗？",
+    "editMenu": "修改"
   },
   "mypage": {
     "edit": "编辑",
@@ -226,7 +227,8 @@
     "state": {
       "WAITING": "等待中",
       "ANSWERING": "回答中",
-      "CLOSED": "已结束"
+      "CLOSED": "已结束",
+      "ACCEPTED": "已采纳"
     },
     "write": "发帖",
     "post": "发布",
@@ -239,8 +241,26 @@
     "removePhoto": "删除照片",
     "postAnonymously": "匿名发布",
     "fillRequired": "请填写内容",
-    "posted": "求助已发布",
-    "postFailed": "求助发布失败。"
+    "posted": "发布完成",
+    "postFailed": "求助发布失败。",
+    "firstAnswer": "来做第一个回答的人吧！",
+    "noAnswersYet": "还没有回答",
+    "closedNoAnswers": "该求助已结束",
+    "leaveAnswer": "写回答",
+    "answerPlaceholder": "请输入内容",
+    "answerBodyPlaceholder": "请详细填写回答。\n（最多{{max}}字）",
+    "answerFailed": "回答发布失败。",
+    "answersLoadFailed": "无法加载回答。",
+    "acceptGuide": "请采纳最有帮助的回答",
+    "accept": "采纳",
+    "answerHelpful": "这个回答有帮助吗？",
+    "markHelpful": "有帮助",
+    "delete": "删除",
+    "edit": "修改",
+    "report": "举报",
+    "deleteFailed": "删除失败。",
+    "deleteRequestTitle": "要删除这条求助吗？",
+    "deleteAnswerTitle": "要删除这条回答吗？"
   },
   "notification": {
     "title": "通知",

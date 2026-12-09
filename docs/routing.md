@@ -59,6 +59,8 @@
 | `home`       | `/home`                 | `home`             | 로그인 |
 | `help`       | `/help`                 | `help`             | 로그인 |
 | `help`       | `/help/write`           | `helpWrite`        | 로그인 |
+| `help`       | `/help/:id`             | `helpDetail`       | 로그인 |
+| `help`       | `/help/:id/answer`      | `helpAnswerWrite`  | 로그인 |
 | `meetup`     | `/meetup/:id`           | `meetupDetail`     | 로그인 |
 | `community`  | `/community`            | `community`        | 로그인 |
 | `community`  | `/community/write`      | `communityWrite`   | 로그인 |

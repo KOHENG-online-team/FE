@@ -149,7 +149,8 @@
     "block": "Block",
     "deletePostTitle": "Delete this post?",
     "deletePostDescription": "Deleted posts can't be recovered",
-    "deleteCommentTitle": "Delete this comment?"
+    "deleteCommentTitle": "Delete this comment?",
+    "editMenu": "Edit"
   },
   "mypage": {
     "edit": "Edit",
@@ -226,7 +227,8 @@
     "state": {
       "WAITING": "Waiting",
       "ANSWERING": "Answering",
-      "CLOSED": "Closed"
+      "CLOSED": "Closed",
+      "ACCEPTED": "Accepted"
     },
     "write": "Write",
     "post": "Post",
@@ -239,8 +241,26 @@
     "removePhoto": "Remove photo",
     "postAnonymously": "Post anonymously",
     "fillRequired": "Please fill in all fields",
-    "posted": "Your help request was posted",
-    "postFailed": "Couldn't post your help request."
+    "posted": "Your post is up",
+    "postFailed": "Couldn't post your help request.",
+    "firstAnswer": "Be the first to answer!",
+    "noAnswersYet": "No answers yet",
+    "closedNoAnswers": "This request is closed",
+    "leaveAnswer": "Leave an answer",
+    "answerPlaceholder": "Write something",
+    "answerBodyPlaceholder": "Write your answer in detail.\n(Up to {{max}} characters)",
+    "answerFailed": "Couldn't post your answer.",
+    "answersLoadFailed": "Couldn't load answers.",
+    "acceptGuide": "Choose the most helpful answer",
+    "accept": "Accept",
+    "answerHelpful": "Was this answer helpful?",
+    "markHelpful": "Helpful",
+    "delete": "Delete",
+    "edit": "Edit",
+    "report": "Report",
+    "deleteFailed": "Couldn't delete.",
+    "deleteRequestTitle": "Delete this help request?",
+    "deleteAnswerTitle": "Delete this answer?"
   },
   "notification": {
     "title": "Notifications",

@@ -149,7 +149,8 @@
     "block": "차단하기",
     "deletePostTitle": "게시글을 삭제할까요?",
     "deletePostDescription": "삭제하면 복구할 수 없어요",
-    "deleteCommentTitle": "댓글을 삭제할까요?"
+    "deleteCommentTitle": "댓글을 삭제할까요?",
+    "editMenu": "수정하기"
   },
   "mypage": {
     "edit": "편집",
@@ -226,7 +227,8 @@
     "state": {
       "WAITING": "대기중",
       "ANSWERING": "답변중",
-      "CLOSED": "마감됨"
+      "CLOSED": "마감됨",
+      "ACCEPTED": "채택됨"
     },
     "write": "글쓰기",
     "post": "올리기",
@@ -239,8 +241,26 @@
     "removePhoto": "사진 삭제",
     "postAnonymously": "익명으로 올리기",
     "fillRequired": "내용을 입력해주세요",
-    "posted": "도움 요청을 올렸어요",
-    "postFailed": "도움 요청을 올리지 못했어요."
+    "posted": "작성이 완료되었어요",
+    "postFailed": "도움 요청을 올리지 못했어요.",
+    "firstAnswer": "첫 번째로 답변을 남겨보세요!",
+    "noAnswersYet": "아직 답변이 없어요",
+    "closedNoAnswers": "마감된 답변입니다",
+    "leaveAnswer": "답변 남기기",
+    "answerPlaceholder": "텍스트를 입력해주세요",
+    "answerBodyPlaceholder": "답변을 자세히 작성해주세요.\n(최대 {{max}}자)",
+    "answerFailed": "답변을 올리지 못했어요.",
+    "answersLoadFailed": "답변을 불러오지 못했어요.",
+    "acceptGuide": "가장 도움이 된 답변을 채택해 주세요",
+    "accept": "이 답변 채택",
+    "answerHelpful": "이 답변이 도움 됐나요?",
+    "markHelpful": "도움 됐어요",
+    "delete": "삭제",
+    "edit": "수정",
+    "report": "신고",
+    "deleteFailed": "삭제하지 못했어요.",
+    "deleteRequestTitle": "도움 요청을 삭제할까요?",
+    "deleteAnswerTitle": "답변을 삭제할까요?"
   },
   "notification": {
     "title": "알림",

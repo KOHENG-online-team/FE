@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useRef, type ChangeEvent } from "react";
+import { useRef, type ChangeEvent } from "react";
 import { useTranslation } from "react-i18next";
 import Icon from "../../../shared/components/Icon";
+import { useObjectUrl } from "../../../shared/hooks/useObjectUrl";
 
 interface HelpPhotoPickerProps {
   photos: File[];
@@ -9,12 +10,21 @@ interface HelpPhotoPickerProps {
   onRemove: (index: number) => void;
 }
 
-function HelpPhotoPicker({ photos, max, onAdd, onRemove }: HelpPhotoPickerProps) {
+function PhotoThumbnail({ photo }: { photo: File }) {
+  const url = useObjectUrl(photo);
+  return url ? (
+    <img src={url} alt="" className="size-full rounded-xl object-cover" />
+  ) : null;
+}
+
+function HelpPhotoPicker({
+  photos,
+  max,
+  onAdd,
+  onRemove,
+}: HelpPhotoPickerProps) {
   const { t } = useTranslation();
   const inputRef = useRef<HTMLInputElement>(null);
-  const urls = useMemo(() => photos.map((photo) => URL.createObjectURL(photo)), [photos]);
-
-  useEffect(() => () => urls.forEach((url) => URL.revokeObjectURL(url)), [urls]);
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -40,9 +50,12 @@ function HelpPhotoPicker({ photos, max, onAdd, onRemove }: HelpPhotoPickerProps)
             <Icon name="plus" size="M" className="text-white" />
           </button>
         )}
-        {urls.map((url, i) => (
-          <div key={url} className="relative size-20 shrink-0">
-            <img src={url} alt="" className="size-full rounded-xl object-cover" />
+        {photos.map((photo, i) => (
+          <div
+            key={`${photo.name}-${photo.lastModified}-${i}`}
+            className="relative size-20 shrink-0"
+          >
+            <PhotoThumbnail photo={photo} />
             <button
               type="button"
               aria-label={t("help.removePhoto")}
@@ -54,7 +67,13 @@ function HelpPhotoPicker({ photos, max, onAdd, onRemove }: HelpPhotoPickerProps)
           </div>
         ))}
       </div>
-      <input ref={inputRef} type="file" accept="image/*" className="hidden" onChange={handleChange} />
+      <input
+        ref={inputRef}
+        type="file"
+        accept="image/*"
+        className="hidden"
+        onChange={handleChange}
+      />
     </div>
   );
 }

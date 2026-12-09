@@ -10,19 +10,17 @@ import RoundCheckbox from "../../shared/components/RoundCheckbox";
 import { useToast } from "../../shared/hooks/useToast";
 import { ROUTES } from "../../shared/lib/routes";
 import {
+  HELP_BODY_MAX,
+  HELP_PHOTO_MAX,
   HelpCategorySelect,
   HelpPhotoPicker,
+  getHelpPhotoError,
+  measureHelpBody,
   useCreateHelpRequest,
   type HelpCategory,
 } from "../../features/help";
 
 const TITLE_MAX = 40;
-const BODY_MAX = 500;
-const PHOTO_MAX = 3;
-const PHOTO_MAX_SIZE = 5 * 1024 * 1024;
-
-// multipart로 보내면 브라우저가 줄바꿈을 \r\n(2글자)로 바꿔 서버 500자 검사에 걸리므로 줄바꿈을 2글자로 셈
-const measureBody = (value: string) => value.length + (value.match(/\n/g)?.length ?? 0);
 
 function HelpWrite() {
   const navigate = useNavigate();
@@ -40,28 +38,26 @@ function HelpWrite() {
   const isFilled = !!title.trim() && !!category && !!body.trim();
 
   const handleAddPhoto = (file: File) => {
-    if (!file.type.startsWith("image/")) {
-      showToast(t("auth.imageOnly"));
+    const error = getHelpPhotoError(file);
+    if (error) {
+      showToast(t(error));
       return;
     }
-    if (file.size > PHOTO_MAX_SIZE) {
-      showToast(t("auth.imageTooLarge"));
-      return;
-    }
-    setPhotos((prev) => [...prev, file].slice(0, PHOTO_MAX));
+    setPhotos((prev) => [...prev, file].slice(0, HELP_PHOTO_MAX));
   };
 
   const handleSubmit = async () => {
     if (!category || createRequest.isPending) return;
     try {
-      await createRequest.mutateAsync({
+      const created = await createRequest.mutateAsync({
         title: title.trim(),
         body,
         category,
         isAnonymous,
         images: photos,
       });
-      navigate(ROUTES.help);
+      // 뒤로 가기가 글쓰기가 아니라 도움 홈으로 가도록 글쓰기 기록을 상세로 바꿈
+      navigate(ROUTES.helpDetail(created.id), { replace: true });
       showToast(t("help.posted"));
     } catch {
       showToast(t("help.postFailed"));
@@ -112,15 +108,15 @@ function HelpWrite() {
         <BodyTextarea
           value={body}
           onChange={setBody}
-          maxLength={BODY_MAX}
-          placeholder={t("help.bodyPlaceholder", { max: BODY_MAX })}
+          maxLength={HELP_BODY_MAX}
+          placeholder={t("help.bodyPlaceholder", { max: HELP_BODY_MAX })}
           forceError={submitAttempted}
-          measure={measureBody}
+          measure={measureHelpBody}
         />
 
         <HelpPhotoPicker
           photos={photos}
-          max={PHOTO_MAX}
+          max={HELP_PHOTO_MAX}
           onAdd={handleAddPhoto}
           onRemove={(index) => setPhotos((prev) => prev.filter((_, i) => i !== index))}
         />

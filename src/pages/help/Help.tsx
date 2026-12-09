@@ -81,9 +81,12 @@ function Help() {
           <div className="flex justify-center mx-4 mt-38">{renderEmpty()}</div>
         ) : (
           <div className="flex-1 min-h-0 flex flex-col gap-4 mt-3 px-4 pt-0.5 pb-30 overflow-y-auto scrollbar-hide">
-            {/* TODO: 도움 요청 상세 화면 연결 */}
             {requests.map((request) => (
-              <HelpRequestCard key={request.id} request={request} />
+              <HelpRequestCard
+                key={request.id}
+                request={request}
+                onClick={() => navigate(ROUTES.helpDetail(request.id))}
+              />
             ))}
             <div ref={loadMoreRef} className="h-px shrink-0" />
           </div>
