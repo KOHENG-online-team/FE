@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { getRandomExperienceReview } from "../review";
 import { formatMonth } from "../homeData";
 import CountryFlag from "../../../shared/components/CountryFlag";
+import ProfileImage from "../../../shared/components/ProfileImage";
 
 interface EmptyMonthStateProps {
   month: number;
@@ -22,10 +23,9 @@ function EmptyMonthState({ month, onJoinCurrentMonth }: EmptyMonthStateProps) {
         <div className="flex flex-col gap-2.5 items-start w-full">
           <div className="flex gap-2 items-center">
             <div className="relative shrink-0 size-10">
-              <img
+              <ProfileImage
                 src={review.avatar}
-                alt=""
-                className="absolute inset-0 size-full rounded-full object-cover"
+                className="absolute inset-0 size-full"
               />
               <CountryFlag
                 nationalityCode={review.nationalityCode}

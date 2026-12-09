@@ -3,8 +3,8 @@ import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import Icon from "./Icon";
 import { ROUTES } from "../lib/routes";
-import { DEFAULT_PROFILE_IMAGE } from "../lib/defaultProfileImage";
 import { useAuth } from "../hooks/useAuth";
+import ProfileImage from "./ProfileImage";
 
 type MainTab = "socialing" | "help" | "community";
 
@@ -59,10 +59,9 @@ function MainGnb({ active, children, className = "" }: MainGnbProps) {
             className="flex items-center justify-center size-10"
           >
             {/* 기존 마이페이지 아이콘의 원 크기(40칸 안 32)에 맞춤 */}
-            <img
-              src={profileImageUrl ?? DEFAULT_PROFILE_IMAGE}
-              alt=""
-              className="size-8 rounded-full object-cover bg-gray-20"
+            <ProfileImage
+              src={profileImageUrl}
+              className="size-8 bg-gray-20"
             />
           </button>
         </div>

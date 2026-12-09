@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { DEFAULT_PROFILE_IMAGE } from "../../../shared/lib/defaultProfileImage";
+import ProfileImage from "../../../shared/components/ProfileImage";
 
 interface BlockedUserRowProps {
   name: string;
@@ -14,10 +14,9 @@ function BlockedUserRow({ name, profileImageUrl, onUnblock, disabled }: BlockedU
   return (
     <div className="flex items-center justify-between gap-3">
       <div className="flex min-w-0 items-center gap-3">
-        <img
-          src={profileImageUrl ?? DEFAULT_PROFILE_IMAGE}
-          alt=""
-          className="size-13 shrink-0 rounded-full object-cover"
+        <ProfileImage
+          src={profileImageUrl}
+          className="size-13 shrink-0"
         />
         <p className="min-w-0 truncate text-body font-medium text-gray-80">
           {name}

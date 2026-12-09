@@ -4,10 +4,10 @@ import CountryFlag from "../../../shared/components/CountryFlag";
 import { useAuth } from "../../../shared/hooks/useAuth";
 import { useToast } from "../../../shared/hooks/useToast";
 import { ApiError } from "../../../shared/api";
-import { DEFAULT_PROFILE_IMAGE } from "../../../shared/lib/defaultProfileImage";
 import { useUploadProfileImage } from "../hooks/useUploadProfileImage";
 import { useDeleteProfileImage } from "../hooks/useDeleteProfileImage";
 import ProfileEditSheet from "./ProfileEditSheet";
+import ProfileImage from "../../../shared/components/ProfileImage";
 
 function getPhotoUploadErrorKey(error: ApiError) {
   if (error.status === 400) return "mypage.photoFormat" as const;
@@ -73,10 +73,9 @@ function ProfileSection() {
       <div className="flex items-center justify-between w-full">
         <div className="flex gap-4 items-center">
           <div className="relative shrink-0 size-15">
-            <img
-              src={previewPhoto ?? user?.profileImageUrl ?? DEFAULT_PROFILE_IMAGE}
-              alt=""
-              className="absolute inset-0 size-full rounded-full object-cover"
+            <ProfileImage
+              src={previewPhoto ?? user?.profileImageUrl}
+              className="absolute inset-0 size-full"
             />
             <CountryFlag
               nationalityCode={user?.nationalityCode ?? null}

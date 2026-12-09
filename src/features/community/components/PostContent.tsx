@@ -6,6 +6,7 @@ import Icon from "../../../shared/components/Icon";
 import type { CommunityPost } from "../communityData";
 import { useToggleLike } from "../hooks/useToggleLike";
 import { getFeatureLockedMessage } from "../featureLockedMessage";
+import ProfileImage from "../../../shared/components/ProfileImage";
 
 interface PostContentProps {
   post: CommunityPost;
@@ -44,10 +45,9 @@ function PostContent({ post }: PostContentProps) {
       <div className="flex h-10 items-center justify-between w-full">
         <div className="flex gap-2 items-center">
           <div className="relative shrink-0 size-10">
-            <img
+            <ProfileImage
               src={post.author.avatar}
-              alt=""
-              className="absolute inset-0 size-full rounded-full object-cover"
+              className="absolute inset-0 size-full"
             />
             <CountryFlag
               nationalityCode={post.author.nationalityCode}

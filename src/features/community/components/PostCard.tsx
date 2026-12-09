@@ -1,6 +1,7 @@
 import Icon from "../../../shared/components/Icon";
 import CountryFlag from "../../../shared/components/CountryFlag";
 import type { CommunityPost } from "../communityData";
+import ProfileImage from "../../../shared/components/ProfileImage";
 
 interface PostCardProps extends CommunityPost {
   onClick?: () => void;
@@ -25,10 +26,9 @@ function PostCard({
         <div className="flex items-center justify-between w-full">
           <div className="flex gap-2 items-center">
             <div className="relative shrink-0 size-10">
-              <img
+              <ProfileImage
                 src={author.avatar}
-                alt=""
-                className="absolute inset-0 size-full rounded-full object-cover"
+                className="absolute inset-0 size-full"
               />
               <CountryFlag
                 nationalityCode={author.nationalityCode}

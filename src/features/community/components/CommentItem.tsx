@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import CountryFlag from "../../../shared/components/CountryFlag";
 import Icon from "../../../shared/components/Icon";
 import type { Comment } from "../communityData";
+import ProfileImage from "../../../shared/components/ProfileImage";
 
 interface CommentItemProps {
   comment: Comment;
@@ -17,10 +18,9 @@ function CommentItem({ comment, onOpenMenu }: CommentItemProps) {
         <div className="flex items-center justify-between w-full">
           <div className="flex gap-2 items-center">
             <div className="relative shrink-0 size-8">
-              <img
+              <ProfileImage
                 src={comment.author.avatar}
-                alt=""
-                className="absolute inset-0 size-full rounded-full object-cover"
+                className="absolute inset-0 size-full"
               />
               <CountryFlag
                 nationalityCode={comment.author.nationalityCode}
