@@ -36,6 +36,7 @@ Figma가 정본이다. 코드 토큰은 `src/index.css`의 `@theme`에 정의하
 | `BodyTextarea`      | Figma Input `type=body` (글쓰기 내용). 높이 고정, 아래 글자 수 |
 | `RoundCheckbox`     | Figma Round Checkbox. 모양만 그리고 누르는 영역은 라벨을 포함한 바깥 요소 |
 | `EmptyMessage`      | 목록이 비었을 때 SubGnb 아래 가운데 문구 (Figma 알림 빈 화면 기준) |
+| `ImageViewer`       | 사진 전체 화면 보기. 옆으로 밀어 넘김 (디자인 없이 임시로 정한 모양) |
 | `Toast`, `ToastProvider` | 토스트 메시지         |
 | `Toggle`            | 켜고 끄는 스위치 (48×28). 켜짐 색은 예외 hex `#0091ff` |
 | `HomeBackground`    | 홈·도움·커뮤니티 공통 배경. 파란 그라데이션 진하기는 `tint` (기본 0.2, 도움 0.4) |

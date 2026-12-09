@@ -240,6 +240,7 @@
     "addPhoto": "사진 추가",
     "removePhoto": "사진 삭제",
     "photoLimit": "사진은 최대 {{max}}장까지 첨부할 수 있어요",
+    "viewPhoto": "사진 크게 보기",
     "postAnonymously": "익명으로 올리기",
     "fillRequired": "내용을 입력해주세요",
     "posted": "작성이 완료되었어요",
