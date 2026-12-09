@@ -3,6 +3,8 @@ import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import Icon from "./Icon";
 import { ROUTES } from "../lib/routes";
+import { DEFAULT_PROFILE_IMAGE } from "../lib/defaultProfileImage";
+import { useAuth } from "../hooks/useAuth";
 
 type MainTab = "socialing" | "help" | "community";
 
@@ -22,6 +24,7 @@ interface MainGnbProps {
 function MainGnb({ active, children, className = "" }: MainGnbProps) {
   const navigate = useNavigate();
   const { t } = useTranslation();
+  const profileImageUrl = useAuth().user?.profileImageUrl;
 
   return (
     <div className={`flex flex-col gap-7 ${className}`}>
@@ -52,9 +55,15 @@ function MainGnb({ active, children, className = "" }: MainGnbProps) {
           <button
             type="button"
             onClick={() => navigate(ROUTES.mypage)}
+            aria-label={t("nav.myPage")}
             className="flex items-center justify-center size-10"
           >
-            <Icon name="mypage" size="L" label={t("nav.myPage")} />
+            {/* 기존 마이페이지 아이콘의 원 크기(40칸 안 32)에 맞춤 */}
+            <img
+              src={profileImageUrl ?? DEFAULT_PROFILE_IMAGE}
+              alt=""
+              className="size-8 rounded-full object-cover bg-gray-20"
+            />
           </button>
         </div>
       </div>
