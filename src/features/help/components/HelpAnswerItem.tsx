@@ -26,6 +26,8 @@ function HelpAnswerItem({
   const level = 1;
   // TODO: "도움 됐나요" API가 생기면 서버 값과 요청으로 교체 (계정당 답변별 1회). 지금은 화면에서만 바뀜
   const [isHelpful, setIsHelpful] = useState(false);
+  const othersHelpfulCount = 0;
+  const helpfulCount = othersHelpfulCount + 1;
 
   return (
     <div>
@@ -81,12 +83,15 @@ function HelpAnswerItem({
               aria-label={t("help.markHelpful")}
               aria-pressed={isHelpful}
               onClick={() => setIsHelpful((prev) => !prev)}
+              className={`flex items-center gap-0.5 ${isHelpful ? "text-[#0091ff]" : "text-gray-50"}`}
             >
-              <Icon
-                name="thumb"
-                size="M"
-                className={isHelpful ? "text-[#0091ff]" : "text-gray-50"}
-              />
+              {/* 기획: 누른 사람 수는 내가 눌렀을 때만 보여줌 */}
+              {isHelpful && (
+                <span className="text-caption-1 font-semibold leading-5">
+                  {helpfulCount > 99 ? "99+" : helpfulCount}
+                </span>
+              )}
+              <Icon name="thumb" size="M" />
             </button>
           </div>
         )}
