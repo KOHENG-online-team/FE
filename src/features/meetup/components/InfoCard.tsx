@@ -9,7 +9,7 @@ interface InfoCardProps {
 function InfoCard({ title, children, noBorderTop }: InfoCardProps) {
   return (
     <div
-      className={`flex flex-col gap-3.25 items-center w-full pt-5 pb-7 px-5 rounded-4xl bg-white/10 backdrop-blur-[20px] backdrop-saturate-180 border border-white/40 shadow-[0px_8px_40px_0px_rgba(0,0,0,0.08)] ${
+      className={`flex flex-col gap-3.25 items-center w-full pt-5 pb-7 px-5 rounded-4xl bg-white/10 backdrop-blur-[20px] backdrop-saturate-180 border border-white/40 shadow-[0_0.5rem_2.5rem_0_rgba(0,0,0,0.08)] ${
         noBorderTop ? "border-t-0" : ""
       }`}
     >

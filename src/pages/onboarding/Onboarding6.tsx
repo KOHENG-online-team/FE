@@ -16,7 +16,7 @@ function Onboarding6({ onNext }: Pick<OnboardingStepProps, "onNext">) {
         {t("onboarding.party")}
       </p>
 
-      <div className="onboarding5-photo absolute left-1/2 -translate-x-1/2 top-[43%] w-[12.5rem] h-[15rem] rounded-[1.625rem] overflow-hidden shadow-[0px_8px_40px_0px_rgba(0,0,0,0.12)]">
+      <div className="onboarding5-photo absolute left-1/2 -translate-x-1/2 top-[43%] w-[12.5rem] h-[15rem] rounded-[1.625rem] overflow-hidden shadow-[0_0.5rem_2.5rem_0_rgba(0,0,0,0.12)]">
         <img
           src={partyImg}
           alt={t("onboarding.party")}

@@ -17,7 +17,7 @@ function BackButton({ onClick, className = "" }: BackButtonProps) {
       type="button"
       onClick={onClick ?? (() => navigate(-1))}
       className={`flex items-center justify-center size-10 rounded-full overflow-hidden ${className}`}
-      style={{ boxShadow: "0px 8px 20px rgba(0,0,0,0.12)" }}
+      style={{ boxShadow: "0 0.5rem 1.25rem rgba(0,0,0,0.12)" }}
     >
       <GlassSurface variant="secondary" />
       <img src={chevronLeft} alt={t("common.back")} className="relative size-8" />

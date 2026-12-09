@@ -133,7 +133,7 @@ function Detail({ meetup, onBack }: DetailProps) {
             onClick={isClosed ? undefined : handleShare}
             disabled={isClosed}
             className="relative flex-[8.5_1_0%] min-w-0 max-w-[8.5rem] h-[3rem] flex items-center justify-center gap-1 px-5 py-1.5 rounded-full overflow-hidden backdrop-blur-[20px] backdrop-saturate-180 text-body font-medium"
-            style={{ boxShadow: "0px 8px 40px 0px rgba(0,0,0,0.12)" }}
+            style={{ boxShadow: "0 0.5rem 2.5rem 0 rgba(0,0,0,0.12)" }}
           >
             <GlassSurface variant="secondary" />
             <span
@@ -147,7 +147,7 @@ function Detail({ meetup, onBack }: DetailProps) {
             onClick={applyDisabled ? undefined : handleApply}
             disabled={applyDisabled}
             className="relative isolate flex-[13.5_1_0%] min-w-0 max-w-[13.5rem] h-[3rem] flex items-center justify-center gap-1 px-4 py-1.5 rounded-[62.5rem] overflow-hidden backdrop-blur-[20px] backdrop-saturate-180 text-body font-medium"
-            style={{ boxShadow: "0px 8px 40px 0px rgba(0,0,0,0.12)" }}
+            style={{ boxShadow: "0 0.5rem 2.5rem 0 rgba(0,0,0,0.12)" }}
           >
             <GlassSurface variant="primary" />
             <span

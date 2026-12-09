@@ -31,7 +31,7 @@ function MeetupCard({
     <div
       className="relative flex flex-col justify-between items-start w-full h-89.5 p-5 rounded-[1.875rem] shrink-0"
       style={{
-        boxShadow: "0px 4px 8px rgba(0,0,0,0.15), 0px 4px 6px rgba(0,0,0,0.05)",
+        boxShadow: "0 0.25rem 0.5rem rgba(0,0,0,0.15), 0 0.25rem 0.375rem rgba(0,0,0,0.05)",
       }}
     >
       <div
