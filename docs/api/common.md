@@ -4,6 +4,7 @@
 
 - 인증 흐름·기능 잠금: [auth-flow.md](./auth-flow.md)
 - 공통 코드(Enum): [enums.md](./enums.md)
+- 백엔드 요청 목록: [backend-requests.md](./backend-requests.md)
 
 ## Swagger 접근
 
