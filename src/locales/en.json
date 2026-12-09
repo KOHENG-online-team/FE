@@ -15,13 +15,15 @@
     "connectionDescription": "We'll reload automatically once you're back online",
     "schoolVerificationRequired": "School verification is required.",
     "profileIncomplete": "Please complete your profile first.",
-    "uploadFailed": "Upload failed."
+    "uploadFailed": "Upload failed.",
+    "clear": "Clear"
   },
   "nav": {
-    "socialing": "Home",
+    "socialing": "Social",
     "help": "Help",
     "community": "Community",
-    "myPage": "My page"
+    "myPage": "My page",
+    "notifications": "Notifications"
   },
   "time": {
     "justNow": "Just now"
@@ -147,7 +149,8 @@
     "block": "Block",
     "deletePostTitle": "Delete this post?",
     "deletePostDescription": "Deleted posts can't be recovered",
-    "deleteCommentTitle": "Delete this comment?"
+    "deleteCommentTitle": "Delete this comment?",
+    "editMenu": "Edit"
   },
   "mypage": {
     "edit": "Edit",
@@ -195,6 +198,8 @@
     "unblocked": "User unblocked",
     "unblockFailed": "Couldn't unblock the user.",
     "noBlockedUsers": "No blocked users",
+    "hiddenAnonymousRequest": "Hidden anonymous question",
+    "blockedHelpAuthor": "Blocked help author",
     "blockedLoadFailed": "Couldn't load the list.",
     "levelInfo": "About levels",
     "levelInfoTitle": "You need <blue>{{points}}</blue> more points to level up",
@@ -206,5 +211,65 @@
     "SCHOOL": "School",
     "WORK": "Work ∙ Money",
     "ETC": "Other"
+  },
+  "help": {
+    "myLevel": "My level",
+    "filter": {
+      "all": "All",
+      "myField": "My fields",
+      "mine": "My requests"
+    },
+    "empty": "Get help with what you're struggling with",
+    "requestFirst": "Ask for help",
+    "request": "Ask for help",
+    "myFieldEmpty": "Set your fields to see related help requests",
+    "setMyField": "Set my fields",
+    "anonymous": "Anonymous",
+    "loadFailed": "Couldn't load the list.",
+    "state": {
+      "WAITING": "Waiting",
+      "ANSWERING": "Answering",
+      "CLOSED": "Closed",
+      "ACCEPTED": "Accepted"
+    },
+    "write": "Write",
+    "post": "Post",
+    "titlePlaceholder": "What do you need help with? ({{max}} chars)",
+    "selectCategory": "Select a field",
+    "bodyPlaceholder": "Describe what you need help with in detail.\n(Up to {{max}} chars)",
+    "photoGuide": "Attach up to {{max}} photos",
+    "optional": "(optional)",
+    "addPhoto": "Add photo",
+    "removePhoto": "Remove photo",
+    "photoLimit": "You can attach up to {{max}} photos",
+    "viewPhoto": "View photo",
+    "postAnonymously": "Post anonymously",
+    "fillRequired": "Please fill in all fields",
+    "posted": "Your post is up",
+    "postFailed": "Couldn't post your help request.",
+    "firstAnswer": "Be the first to answer!",
+    "noAnswersYet": "No answers yet",
+    "closedNoAnswers": "This request is closed",
+    "leaveAnswer": "Leave an answer",
+    "answerPlaceholder": "Write something",
+    "answerBodyPlaceholder": "Write your answer in detail.\n(Up to {{max}} characters)",
+    "answerFailed": "Couldn't post your answer.",
+    "answersLoadFailed": "Couldn't load answers.",
+    "acceptGuide": "Choose the most helpful answer",
+    "accept": "Accept",
+    "answerHelpful": "Was this answer helpful?",
+    "markHelpful": "Helpful",
+    "delete": "Delete",
+    "edit": "Edit",
+    "report": "Report",
+    "block": "Block",
+    "deleteFailed": "Couldn't delete.",
+    "deleteRequestTitle": "Delete this help request?",
+    "deleteAnswerTitle": "Delete this answer?"
+  },
+  "notification": {
+    "title": "Notifications",
+    "empty": "No notifications",
+    "retention": "You can see notifications from the last 15 days"
   }
 }

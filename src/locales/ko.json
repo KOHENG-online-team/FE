@@ -15,13 +15,15 @@
     "connectionDescription": "연결되면 자동으로 다시 불러와요",
     "schoolVerificationRequired": "학교 인증이 필요합니다.",
     "profileIncomplete": "프로필을 먼저 완성해주세요.",
-    "uploadFailed": "업로드에 실패했습니다."
+    "uploadFailed": "업로드에 실패했습니다.",
+    "clear": "지우기"
   },
   "nav": {
-    "socialing": "소셜링",
+    "socialing": "소셜",
     "help": "도움",
     "community": "커뮤니티",
-    "myPage": "마이페이지"
+    "myPage": "마이페이지",
+    "notifications": "알림"
   },
   "time": {
     "justNow": "방금 전"
@@ -147,7 +149,8 @@
     "block": "차단하기",
     "deletePostTitle": "게시글을 삭제할까요?",
     "deletePostDescription": "삭제하면 복구할 수 없어요",
-    "deleteCommentTitle": "댓글을 삭제할까요?"
+    "deleteCommentTitle": "댓글을 삭제할까요?",
+    "editMenu": "수정하기"
   },
   "mypage": {
     "edit": "편집",
@@ -194,7 +197,9 @@
     "unblock": "해제",
     "unblocked": "차단이 해제되었어요",
     "unblockFailed": "차단 해제에 실패했어요.",
-    "noBlockedUsers": "차단한 사용자가 없어요",
+    "noBlockedUsers": "차단한 사용자가 없습니다",
+    "hiddenAnonymousRequest": "숨긴 익명 질문",
+    "blockedHelpAuthor": "차단한 도움 작성자",
     "blockedLoadFailed": "목록을 불러오지 못했어요.",
     "levelInfo": "레벨 안내",
     "levelInfoTitle": "다음 레벨까지 <blue>{{points}}</blue>점이 필요해요",
@@ -206,5 +211,65 @@
     "SCHOOL": "학교",
     "WORK": "일 ∙ 돈",
     "ETC": "기타"
+  },
+  "help": {
+    "myLevel": "내 레벨",
+    "filter": {
+      "all": "전체",
+      "myField": "내 분야",
+      "mine": "내 요청"
+    },
+    "empty": "어려운 점을 도움 받아보세요",
+    "requestFirst": "도움 요청해보기",
+    "request": "도움 요청",
+    "myFieldEmpty": "내 분야를 설정하고 관련 도움 요청을 모아보세요",
+    "setMyField": "내 분야 설정하기",
+    "anonymous": "익명",
+    "loadFailed": "목록을 불러오지 못했어요.",
+    "state": {
+      "WAITING": "대기중",
+      "ANSWERING": "답변중",
+      "CLOSED": "마감됨",
+      "ACCEPTED": "채택됨"
+    },
+    "write": "글쓰기",
+    "post": "올리기",
+    "titlePlaceholder": "어떤 도움이 필요한가요? ({{max}}자)",
+    "selectCategory": "분야 선택",
+    "bodyPlaceholder": "도움이 필요한 내용을 자세히 작성해주세요.\n(최대 {{max}}자)",
+    "photoGuide": "사진 최대 {{max}}장까지 첨부 가능",
+    "optional": "(선택)",
+    "addPhoto": "사진 추가",
+    "removePhoto": "사진 삭제",
+    "photoLimit": "사진은 최대 {{max}}장까지 첨부할 수 있어요",
+    "viewPhoto": "사진 크게 보기",
+    "postAnonymously": "익명으로 올리기",
+    "fillRequired": "내용을 입력해주세요",
+    "posted": "작성이 완료되었어요",
+    "postFailed": "도움 요청을 올리지 못했어요.",
+    "firstAnswer": "첫 번째로 답변을 남겨보세요!",
+    "noAnswersYet": "아직 답변이 없어요",
+    "closedNoAnswers": "마감된 답변입니다",
+    "leaveAnswer": "답변 남기기",
+    "answerPlaceholder": "텍스트를 입력해주세요",
+    "answerBodyPlaceholder": "답변을 자세히 작성해주세요.\n(최대 {{max}}자)",
+    "answerFailed": "답변을 올리지 못했어요.",
+    "answersLoadFailed": "답변을 불러오지 못했어요.",
+    "acceptGuide": "가장 도움이 된 답변을 채택해 주세요",
+    "accept": "이 답변 채택",
+    "answerHelpful": "이 답변이 도움 됐나요?",
+    "markHelpful": "도움 됐어요",
+    "delete": "삭제",
+    "edit": "수정",
+    "report": "신고",
+    "block": "차단",
+    "deleteFailed": "삭제하지 못했어요.",
+    "deleteRequestTitle": "도움 요청을 삭제할까요?",
+    "deleteAnswerTitle": "답변을 삭제할까요?"
+  },
+  "notification": {
+    "title": "알림",
+    "empty": "알림 내역이 없습니다",
+    "retention": "15일 전 알림까지 확인할 수 있어요"
   }
 }

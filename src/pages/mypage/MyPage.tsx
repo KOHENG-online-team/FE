@@ -5,14 +5,16 @@ import SubGnb from "../../shared/components/SubGnb";
 import { useToast } from "../../shared/hooks/useToast";
 import { useAuth } from "../../shared/hooks/useAuth";
 import type { StudentVerificationStatus } from "../../shared/api";
-import ProfileSection from "../../features/mypage/components/ProfileSection";
-import LevelSection from "../../features/mypage/components/LevelSection";
-import ActivitySummary from "../../features/mypage/components/ActivitySummary";
-import MenuRow from "../../features/mypage/components/MenuRow";
-import AccountActions from "../../features/mypage/components/AccountActions";
-import { ACTIVITY_PLACEHOLDER } from "../../features/mypage/activityPlaceholder";
-import { formatHelpCategories, type HelpCategory } from "../../features/mypage/helpCategories";
 import { ROUTES } from "../../shared/lib/routes";
+import {
+  ProfileSection,
+  LevelSection,
+  ActivitySummary,
+  MenuRow,
+  AccountActions,
+  ACTIVITY_PLACEHOLDER,
+} from "../../features/mypage";
+import { formatHelpCategories, type HelpCategory } from "../../features/help";
 
 function SchoolVerificationValue({ status }: { status?: StudentVerificationStatus }) {
   const { t } = useTranslation();

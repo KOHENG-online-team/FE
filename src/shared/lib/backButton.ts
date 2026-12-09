@@ -17,6 +17,23 @@ const SWIPE_EDGE_WIDTH = 24;
 const SWIPE_MIN_DISTANCE = 80;
 
 let lastBackPressedAt = 0;
+// 사진 보기처럼 화면 위에 띄운 창. 뒤로가기는 화면을 떠나지 않고 맨 위 창부터 닫음
+const overlayCloseHandlers: (() => void)[] = [];
+
+/** 띄운 창의 닫기 함수를 등록하고, 창이 사라질 때 호출할 해제 함수를 돌려줌 */
+export function registerBackOverlay(close: () => void): () => void {
+  overlayCloseHandlers.push(close);
+  return () => {
+    const index = overlayCloseHandlers.lastIndexOf(close);
+    if (index >= 0) overlayCloseHandlers.splice(index, 1);
+  };
+}
+
+function closeTopOverlay(): boolean {
+  const close = overlayCloseHandlers.at(-1);
+  close?.();
+  return !!close;
+}
 let showExitToast: ((message: string) => void) | null = null;
 
 /** 토스트는 React(ToastProvider) 안에서만 띄울 수 있어서, 화면 쪽에서 토스트 함수를 등록해 둔다 */
@@ -36,6 +53,7 @@ function isRootPath(): boolean {
 
 function initAndroidBackButton(): void {
   App.addListener("backButton", ({ canGoBack }) => {
+    if (closeTopOverlay()) return;
     if (canGoBack && !isRootPath()) {
       window.history.back();
       return;
@@ -60,8 +78,11 @@ function initIosSwipeBack(): void {
     "touchstart",
     (e) => {
       const touch = e.touches[0];
+      // 사진 보기처럼 옆으로 넘기는 영역에서는 오른쪽으로 미는 동작이 이전 사진 보기라서 뒤로가기로 보지 않음
+      const inSwipeArea =
+        e.target instanceof Element && !!e.target.closest("[data-horizontal-swipe]");
       start =
-        e.touches.length === 1 && touch.clientX <= SWIPE_EDGE_WIDTH
+        e.touches.length === 1 && !inSwipeArea && touch.clientX <= SWIPE_EDGE_WIDTH
           ? { x: touch.clientX, y: touch.clientY }
           : null;
     },
@@ -79,6 +100,7 @@ function initIosSwipeBack(): void {
 
       // 세로 스크롤과 구분하기 위해 가로로 충분히, 세로보다 확실히 더 움직였을 때만 인식
       if (dx < SWIPE_MIN_DISTANCE || dy > dx / 2) return;
+      if (closeTopOverlay()) return;
       // iOS는 앱을 코드로 종료하면 안 되므로(애플 가이드라인) 최상위 화면에서는 아무것도 안 함
       if (isRootPath() || window.history.length <= 1) return;
       window.history.back();

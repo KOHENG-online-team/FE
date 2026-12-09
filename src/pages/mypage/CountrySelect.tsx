@@ -6,8 +6,10 @@ import CheckButton from "../../shared/components/CheckButton";
 import { useToast } from "../../shared/hooks/useToast";
 import { useAuth } from "../../shared/hooks/useAuth";
 import { ApiError } from "../../shared/api";
-import { useCountries } from "../../features/mypage/hooks/useCountries";
-import { useUpdateProfile } from "../../features/mypage/hooks/useUpdateProfile";
+import {
+  useCountries,
+  useUpdateProfile,
+} from "../../features/mypage";
 
 function CountrySelect() {
   const navigate = useNavigate();

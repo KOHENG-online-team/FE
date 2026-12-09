@@ -1,16 +1,12 @@
-import { useInfiniteQuery } from "@tanstack/react-query";
-import { usersApi } from "../../../shared/api";
+import { useQuery } from "@tanstack/react-query";
+import { fetchAllPages, usersApi } from "../../../shared/api";
 import { userKeys } from "../../../shared/api/queryKeys";
 
-const PAGE_SIZE = 20;
-
+// 도움 차단 목록과 섞어 시간순으로 보여줘야 해서 끝까지 받아옴
 export function useBlockedUsers() {
-  return useInfiniteQuery({
+  return useQuery({
     queryKey: userKeys.blocks,
-    queryFn: ({ pageParam }) => usersApi.getBlockedUsers(pageParam, PAGE_SIZE),
-    initialPageParam: 1,
-    getNextPageParam: (last) =>
-      last.page * last.limit < last.total ? last.page + 1 : undefined,
+    queryFn: () => fetchAllPages(usersApi.getBlockedUsers),
     // 다른 기기나 커뮤니티에서 차단한 결과를 들어올 때마다 반영
     staleTime: 0,
   });

@@ -58,10 +58,14 @@
 | `auth`       | `/auth/verify/complete` | `verifyComplete`   | 로그인 |
 | `home`       | `/home`                 | `home`             | 로그인 |
 | `help`       | `/help`                 | `help`             | 로그인 |
+| `help`       | `/help/write`           | `helpWrite`        | 로그인 |
+| `help`       | `/help/:id`             | `helpDetail`       | 로그인 |
+| `help`       | `/help/:id/answer`      | `helpAnswerWrite`  | 로그인 |
 | `meetup`     | `/meetup/:id`           | `meetupDetail`     | 로그인 |
 | `community`  | `/community`            | `community`        | 로그인 |
 | `community`  | `/community/write`      | `communityWrite`   | 로그인 |
 | `community`  | `/community/:id`        | `communityPost`    | 로그인 |
+| `notification` | `/notifications`      | `notifications`    | 로그인 |
 | `mypage`     | `/mypage`               | `mypage`           | 로그인 |
 | `mypage`     | `/mypage/country`       | `countrySelect`    | 로그인 |
 | `mypage`     | `/mypage/field`         | `myFieldSelect`    | 로그인 |

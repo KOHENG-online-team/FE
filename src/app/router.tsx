@@ -38,6 +38,18 @@ export const router = createBrowserRouter([
             lazy: page(() => import("../pages/help/Help")),
           },
           {
+            path: ROUTE_PATHS.helpWrite,
+            lazy: page(() => import("../pages/help/HelpWrite")),
+          },
+          {
+            path: ROUTE_PATHS.helpDetail,
+            lazy: page(() => import("../pages/help/HelpDetail")),
+          },
+          {
+            path: ROUTE_PATHS.helpAnswerWrite,
+            lazy: page(() => import("../pages/help/HelpAnswerWrite")),
+          },
+          {
             path: ROUTE_PATHS.meetupDetail,
             lazy: page(() => import("../pages/meetup/MeetupDetailRoute")),
           },
@@ -52,6 +64,10 @@ export const router = createBrowserRouter([
           {
             path: ROUTE_PATHS.communityPost,
             lazy: page(() => import("../pages/community/CommunityPostDetail")),
+          },
+          {
+            path: ROUTE_PATHS.notifications,
+            lazy: page(() => import("../pages/notification/Notifications")),
           },
           {
             path: ROUTE_PATHS.mypage,

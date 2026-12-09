@@ -120,6 +120,12 @@ function CommunityPostDetail() {
     }
   };
 
+  // TODO: 게시글·댓글 수정 API가 생기면 수정 화면(댓글은 입력창)으로 연결 (docs/api/backend-requests.md)
+  const handleEdit = () => {
+    setShowPostMenu(false);
+    setMenuComment(null);
+  };
+
   const handleDeleteComment = async (commentId: string) => {
     setDeletingCommentId(null);
     try {
@@ -191,6 +197,7 @@ function CommunityPostDetail() {
             setShowPostMenu(false);
             setShowDeletePostConfirm(true);
           }}
+          onEdit={handleEdit}
           onReport={handleReportPost}
           onBlock={() => handleBlockUser(post.authorId)}
         />
@@ -204,6 +211,7 @@ function CommunityPostDetail() {
             setMenuComment(null);
             setDeletingCommentId(menuComment.id);
           }}
+          onEdit={handleEdit}
           onReport={() => handleReportComment(menuComment.id)}
           onBlock={() => handleBlockUser(menuComment.authorId)}
         />

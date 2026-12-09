@@ -27,16 +27,21 @@ Figma가 정본이다. 코드 토큰은 `src/index.css`의 `@theme`에 정의하
 | `ActionSheet`       | 하단 액션 시트             |
 | `Alert`             | 확인/취소 알림창           |
 | `BackButton`        | 뒤로가기 버튼 (Figma Icon L back, 40px). 화면에서는 직접 쓰지 않고 `SubGnb`로 씀 |
-| `CheckButton`       | Figma 등록 버튼 (`type=check`). `state=disable`은 `disabled` prop |
+| `CheckButton`       | Figma 등록 버튼 (`type=check`). `state=disable`은 `disabled` prop. 비활성이어도 눌렀을 때 안내가 필요하면 `onDisabledClick` |
 | `CircleGlassButton` | 원형 글래스 버튼           |
 | `GlassButton`       | 글래스 버튼                |
 | `GlassSurface`      | 글래스 효과 배경 레이어 (`primary` 파란 유리, `secondary` 밝은 유리). 색이 확정되면 여기만 수정 |
 | `CountryFlag`       | 국기 표시                  |
+| `TitleInput`        | Figma Input `type=title` (글쓰기 제목). 입력 중 지우기·글자 수, 비운 채 벗어나면 빨간 밑줄 |
+| `BodyTextarea`      | Figma Input `type=body` (글쓰기 내용). 높이 고정, 아래 글자 수 |
+| `RoundCheckbox`     | Figma Round Checkbox. 모양만 그리고 누르는 영역은 라벨을 포함한 바깥 요소 |
+| `EmptyMessage`      | 목록이 비었을 때 SubGnb 아래 가운데 문구 (Figma 알림 빈 화면 기준) |
+| `ImageViewer`       | 사진 전체 화면 보기. 옆으로 밀어 넘김 (디자인 없이 임시로 정한 모양) |
 | `Toast`, `ToastProvider` | 토스트 메시지         |
 | `Toggle`            | 켜고 끄는 스위치 (48×28). 켜짐 색은 예외 hex `#0091ff` |
-| `HomeBackground`    | 홈·커뮤니티 공통 배경      |
+| `HomeBackground`    | 홈·도움·커뮤니티 공통 배경. 파란 그라데이션 진하기는 `tint` (기본 0.2, 도움 0.4) |
 | `Icon`              | Figma Icon 컴포넌트 (아래 "아이콘" 참고) |
-| `MainGnb`           | Figma GNB main. 소셜링·도움·커뮤니티 탭 + 마이페이지. 소셜링의 월 선택은 `children`으로 넘김 |
+| `MainGnb`           | Figma GNB main. 소셜·도움·커뮤니티 탭 + 알림·마이페이지. 소셜의 월 선택은 `children`으로 넘김. 탭 글자 26px은 토큰에 없어 예외 |
 | `SubGnb`            | Figma GNB sub. 뒤로가기 + `title` + 오른쪽(`onMore`면 더보기, `right`면 `CheckButton` 등). 상단 위치에 직접 붙음 |
 
 컴포넌트를 추가/삭제하면 이 표도 함께 갱신할 것.
@@ -48,6 +53,9 @@ Figma가 정본이다. 코드 토큰은 `src/index.css`의 `@theme`에 정의하
 | GNB            | 스타일=OS / main(socialing, commu, help) / sub(normal, check)   | main: `MainGnb` / sub: `SubGnb` / OS: 기기 상태 표시줄이라 구현 안 함 |
 | Icon           | size=XS·M·L·XL, name=back, check, more, bell, mypage, user, send, plus, comment, heart, thumb, chevronRight, Circle Close | `Icon` (XL 제외, L back은 `BackButton`) |
 | 버튼 (등록 버튼) | type=check, state=normal·disable                              | `CheckButton` |
+| Input          | type=title·body (state=default·focus·done·error)               | `TitleInput`, `BodyTextarea` (둥근 유리 입력창 `type1=text`는 댓글 입력용, 미구현) |
+| Round Checkbox | state=Checked·Unchecked                                        | `RoundCheckbox` |
+| Tag_Status     | tagStatus=panding·progress·done                                | `HelpStateTag` (`features/help`, 도움 전용) |
 
 ### 아이콘
 
@@ -62,6 +70,7 @@ Figma가 정본이다. 코드 토큰은 `src/index.css`의 `@theme`에 정의하
 | L | 40 × 40 | `size-10` (2.5rem) | mypage, more, bell |
 
 - 한 가지 색인 아이콘은 `currentColor`라 `text-*` 클래스로 색을 정한다. 여러 색이 섞인 mypage·user·bell은 Figma 색 그대로
+- bell은 안 읽은 알림 빨간 점을 뺀 모양이다. 알림 API가 생기면 점은 따로 그린다
 - XL back·XL check·L back은 원형 배경이 포함된 버튼이라 Icon에서 뺐다. 뒤로가기는 `BackButton`, 등록은 등록 버튼 컴포넌트로 다룬다
 - 파일 위치: `src/assets/icons/{size}/{name}.svg` (파일 이름은 kebab-case). 추가하면 `Icon.tsx`의 `ICONS`에도 등록
 - Figma에서 내보낸 SVG에는 디자인 시스템 페이지 배경(회색 사각형, 보라 점선 틀)이 같이 들어오므로 지우고, 색을 `currentColor`로 바꾼다
@@ -80,6 +89,8 @@ Figma가 정본이다. 코드 토큰은 `src/index.css`의 `@theme`에 정의하
 - 그래서 글자 크기·행간은 **rem**으로 정의한다 (Figma px ÷ 16). px로 고정하지 않는다
 - Display·Title 단계는 좁은 화면에서 한 줄 제목이 넘치지 않도록 `clamp(최소rem, 디자인rem×4.1vw, 디자인rem)`으로 추가 축소한다
 - 토큰 하나에 크기와 행간을 함께 정의한다 (`--text-{이름}`, `--text-{이름}--line-height`). 클래스 하나로 둘 다 적용됨
+- 그림자도 rem으로 쓴다 (예: `shadow-[0_0.5rem_2.5rem_0_rgba(0,0,0,0.12)]`)
+- TODO: 기존 px 그림자를 별도 브랜치에서 rem으로 정리. `shadow-[0px_…]` 클래스(PostCard, EmptyMonthState, InfoCard, Onboarding4·5·6, ActionSheet, Alert, CheckButton, Toast)와 `style={{ boxShadow: "0px …" }}`(CommentInput, EmptyMonthState, MeetupCard, meetup Detail, BackButton, CircleGlassButton, GlassButton)
 
 ### 단계
 
@@ -101,7 +112,7 @@ Figma가 정본이다. 코드 토큰은 `src/index.css`의 `@theme`에 정의하
 | Caption 2      | 10 / 14          | `text-caption-2`       | 0.625rem              |
 
 - 위 표에 없는 글자 크기(`text-[15px]` 같은 임의 값)는 쓰지 않는다
-- 행간은 토큰에 포함돼 있으므로 `leading-*`를 따로 주지 않는다. 버튼 글자 세로 정렬용 `leading-none`만 예외
+- 행간은 토큰에 포함돼 있으므로 `leading-*`를 따로 주지 않는다. 예외: 버튼 글자 세로 정렬용 `leading-none`, Figma 줄 높이가 토큰 행간과 다른 곳 (아래 예외 표)
 - 자간은 0이므로 `tracking-*`를 주지 않는다
 - 게시글 본문, 댓글, 모임 소개처럼 여러 줄인 긴 글은 Reading(`text-body-reading`, `text-label-1-reading`), 나머지는 Normal
 - Display·Title clamp 최소값은 디자인 크기의 약 75~83% (`src/index.css`)
@@ -118,6 +129,8 @@ Figma가 정본이다. 코드 토큰은 `src/index.css`의 `@theme`에 정의하
 | --- | --- | --- |
 | `ActionSheet`, `Alert` | 17px, 자간 포함 | iOS 시스템 화면 기본 크기를 따름 |
 | 홈 모임 카드 주차 숫자 (`text-display`) | 최대 48px | 어느 단계로 바꿀지 디자이너 확인 중. 답을 받으면 교체 후 토큰 삭제 |
+| 도움 답변 입력 안내 (`HelpAnswerPrompt`) | 17px | Figma 값. iOS 입력창 기본 크기를 따름 |
+| 도움 화면(홈 카드·필터·상세·답변·글쓰기 입력), 알림 항목, `MainGnb` 탭 | `leading-5`(20px), `leading-[1.5]` 등 Figma 줄 높이 | Figma 줄 높이가 토큰 행간과 달라 디자인과 맞추려고 지정. 예: 16px 제목 줄 높이 20(토큰 24), 12px 작성자·시간 20(토큰 16) |
 
 ## 3. 색상
 
@@ -135,7 +148,9 @@ Figma가 정본이다. 코드 토큰은 `src/index.css`의 `@theme`에 정의하
 | 위치 | 값 | 용도 |
 | --- | --- | --- |
 | 마이페이지 학교 인증 "미완료" | `#ff0004` | 경고 빨강 |
-| 마이페이지 레벨 "N점", 댓글 전송 아이콘, 선택 체크, `Toggle` 켜짐 | `#0091ff` | 강조 파랑 |
+| 마이페이지 레벨 "N점", 댓글 전송 아이콘, 선택 체크, `Toggle` 켜짐, 도움 요청·채택 버튼, "도움 됐어요" 켜짐 | `#0091ff` | 강조 파랑 |
+| 입력 오류 (글자 수·밑줄) | `#ff5f57` | 오류 빨강 |
+| 도움 상태 태그 대기중·답변중·채택됨, 채택 안내 띠 배경 | 배경 `#c4ebfe`, 글자 `#0090fe` | 진행 중·채택 상태 |
 | 마이페이지 레벨 진행 바 | `#71c3f3` → `#53a0ff`(27%) → `#5627ff` | 그라데이션 |
 
 ## 4. 기본 프로필 이미지
