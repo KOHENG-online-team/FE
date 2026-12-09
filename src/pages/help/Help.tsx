@@ -3,7 +3,6 @@ import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import HomeBackground from "../../shared/components/HomeBackground";
 import MainGnb from "../../shared/components/MainGnb";
-import CircleGlassButton from "../../shared/components/CircleGlassButton";
 import { useLoadMoreOnScroll } from "../../shared/hooks/useLoadMoreOnScroll";
 import { ROUTES } from "../../shared/lib/routes";
 import {
@@ -92,16 +91,14 @@ function Help() {
       </div>
 
       {!isEmpty && (
-        <CircleGlassButton
-          ariaLabel={t("help.request")}
+        <button
+          type="button"
           onClick={() => navigate(ROUTES.helpWrite)}
-          className="absolute right-4 bottom-[max(2.5rem,calc(env(safe-area-inset-bottom)+1rem))] h-13 px-5 gap-2"
+          className="absolute right-4 bottom-[max(2.5rem,calc(env(safe-area-inset-bottom)+1rem))] flex items-center gap-2 h-13 px-5.5 rounded-full bg-[#0091ff] shadow-[0_0.625rem_3.125rem_0_rgba(0,0,0,0.12)]"
         >
-          <img src={writeIcon} alt="" className="relative size-6" />
-          <span className="relative text-body font-semibold text-white">
-            {t("help.request")}
-          </span>
-        </CircleGlassButton>
+          <img src={writeIcon} alt="" className="size-6" />
+          <span className="text-body font-semibold text-white">{t("help.request")}</span>
+        </button>
       )}
     </div>
   );
