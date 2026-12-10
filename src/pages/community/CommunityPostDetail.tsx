@@ -120,7 +120,7 @@ function CommunityPostDetail() {
     }
   };
 
-  // TODO: 게시글·댓글 수정 API가 생기면 수정 화면(댓글은 입력창)으로 연결 (docs/api/backend-requests.md)
+  // TODO: 게시글·댓글 수정 API가 생기면 수정 화면(댓글은 입력창)으로 연결
   const handleEdit = () => {
     setShowPostMenu(false);
     setMenuComment(null);
