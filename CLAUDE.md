@@ -20,7 +20,7 @@
 | `docs/commit-convention.md` | 커밋 메시지 형식, 커밋 단위 |
 | `docs/code-style.md` | 주석 등 코드 작성 규칙 |
 | `docs/i18n.md` | 다국어(폰 언어 기준 ko/en/zh), 번역 키·날짜/숫자 포맷 규칙 |
-| `docs/api/` | API 공통 규칙, TanStack Query 사용 규칙 (명세는 Swagger 확인). `common.md`, `auth-flow.md`, `enums.md`, `backend-requests.md`(백엔드 요청 목록) |
+| `docs/api/` | API 공통 규칙, TanStack Query 사용 규칙 (명세는 Swagger 확인). `common.md`, `auth-flow.md`, `enums.md` |
 
 ## 작업 방식
 

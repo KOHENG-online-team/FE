@@ -6,7 +6,7 @@ interface HelpAvatarProps {
   className: string;
 }
 
-// TODO: 작성자 국가 코드가 응답에 생기면 프로필 오른쪽 아래에 국기 표시 (docs/api/backend-requests.md)
+// TODO: 작성자 국가 코드가 응답에 생기면 프로필 오른쪽 아래에 국기 표시
 function HelpAvatar({ profileImageUrl, isAnonymous, className }: HelpAvatarProps) {
   return (
     <ProfileImage
